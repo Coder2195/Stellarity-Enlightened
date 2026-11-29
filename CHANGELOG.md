@@ -29,6 +29,10 @@ the [wiki](https://stellarity-enlightened.coder2195.dev) and the [datapack](http
 **[+] Altar of The Accursed**
 - Respawns dragonblade
 
+## Biomes
+**[*] Warped Marsh**
+- Fixes a bug where dead coral would not generate waterlogged
+
 ## Items
 **[*] End Village Map**
 - Has its own decoration now

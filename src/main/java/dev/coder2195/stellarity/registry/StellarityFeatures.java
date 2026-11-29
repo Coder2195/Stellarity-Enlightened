@@ -263,7 +263,7 @@ public interface StellarityFeatures {
 		final var coralAndFans = Stream.of(
 			DEAD_TUBE_CORAL, DEAD_HORN_CORAL, DEAD_FIRE_CORAL, DEAD_BUBBLE_CORAL, DEAD_BRAIN_CORAL,
 			DEAD_TUBE_CORAL_FAN, DEAD_HORN_CORAL_FAN, DEAD_FIRE_CORAL_FAN, DEAD_BUBBLE_CORAL_FAN, DEAD_BRAIN_CORAL_FAN
-		).map(b -> property(b, CoralFanBlock.WATERLOGGED, false)).toArray(BlockState[]::new);
+		).map(ValueUtil::from).toArray(BlockState[]::new);
 
 		context.register(STALACTITES, new VegetationPatchFeature(
 			tag(WORLDGEN_STALACTITE_REPLACEABLE), block(END_STONE),
@@ -1081,7 +1081,7 @@ public interface StellarityFeatures {
 		context.register(THE_NEST_DRAGON_EGG, new DragonEggFeature(weightedBlocks(
 			new Block[]{OBSIDIAN, CRYING_OBSIDIAN}, new int[]{15, 1}
 		)));
-		context.register(THE_NEST_DEAD_CORAL, new SimpleBlockFeature(blocksRaw(coralAndFans)));
+		context.register(THE_NEST_DEAD_CORAL, new SimpleBlockFeature(blocksRaw(Arrays.stream(coralAndFans).map(b -> property(b, CoralFanBlock.WATERLOGGED, false)).toArray(BlockState[]::new))));
 		context.register(THE_NEST_TRANSITION, new ScatteredOreFeature(
 			new BlockMatchTest(END_STONE), from(COBBLED_DEEPSLATE), 64, 0
 		));

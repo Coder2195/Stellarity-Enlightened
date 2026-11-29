@@ -17,7 +17,7 @@ import java.util.Objects;
 @Mixin(DamageSource.class)
 public abstract class DamageSourceMixin {
 	@Unique
-	private final RandomSource random = RandomSource.create();
+	private static final RandomSource random = RandomSource.create();
 
 	@Unique
 	private final Map<String, Integer> deathMessageLines = ImmutableMap.<String, Integer>builder()
