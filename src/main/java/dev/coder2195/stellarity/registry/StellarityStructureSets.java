@@ -19,7 +19,8 @@ public interface StellarityStructureSets {
 	ResourceKey<StructureSet> END_VILLAGES = id("end_villages");
 	ResourceKey<StructureSet> FLOATING_TREASURES = id("floating_treasures");
 	ResourceKey<StructureSet> END_SHIPWRECKS = id("end_shipwrecks");
-	ResourceKey<StructureSet> CHAPEL_OF_LIGHT = id("chapel_of_light");
+	ResourceKey<StructureSet> CHAPEL_OF_LIGHTS = id("chapel_of_lights");
+	ResourceKey<StructureSet> WARPED_MARSH_FISHING_HUTS = id("warped_marsh_fishing_huts");
 
 	@SuppressWarnings("deprecation")
 	static void bootstrap(BootstrapContext<StructureSet> context) {
@@ -34,7 +35,8 @@ public interface StellarityStructureSets {
 		)));
 
 		context.register(SMALL_STRUCTURES, new StructureSet(List.of(
-			new StructureSet.StructureSelectionEntry(structures.getOrThrow(StellarityStructures.CAMPSITE), 1)
+			new StructureSet.StructureSelectionEntry(structures.getOrThrow(StellarityStructures.CAMPSITE), 1),
+			new StructureSet.StructureSelectionEntry(structures.getOrThrow(StellarityStructures.FISHING_HUT), 1)
 		), new RandomSpreadStructurePlacement(
 			Vec3i.ZERO, AbstractSpreadingStructurePlacement.FrequencyReductionMethod.DEFAULT, 1f, 278609929,
 
@@ -59,13 +61,18 @@ public interface StellarityStructureSets {
 			Optional.of(new AbstractSpreadingStructurePlacement.ExclusionZone(structureSets.getOrThrow(BuiltinStructureSets.END_CITIES), 8)), 27, 20, RandomSpreadType.LINEAR
 		)));
 
-		context.register(CHAPEL_OF_LIGHT, new StructureSet(
+		context.register(CHAPEL_OF_LIGHTS, new StructureSet(
 			List.of(new StructureSet.StructureSelectionEntry(structures.getOrThrow(StellarityStructures.CHAPEL_OF_LIGHT), 1)),
 			new RandomSpreadStructurePlacement(
-			Vec3i.ZERO, AbstractSpreadingStructurePlacement.FrequencyReductionMethod.DEFAULT, 1f, 100801420,
-			Optional.of(new AbstractSpreadingStructurePlacement.ExclusionZone(structureSets.getOrThrow(BuiltinStructureSets.END_CITIES), 10)),
-			21, 20, RandomSpreadType.LINEAR
-		)
+				Vec3i.ZERO, AbstractSpreadingStructurePlacement.FrequencyReductionMethod.DEFAULT, 1f, 100801420,
+				Optional.of(new AbstractSpreadingStructurePlacement.ExclusionZone(structureSets.getOrThrow(BuiltinStructureSets.END_CITIES), 10)),
+				21, 20, RandomSpreadType.LINEAR
+			)
+		));
+
+		context.register(WARPED_MARSH_FISHING_HUTS, new StructureSet(
+			List.of(new StructureSet.StructureSelectionEntry(structures.getOrThrow(StellarityStructures.WARPED_MARSH_FISHING_HUT), 1)),
+			new RandomSpreadStructurePlacement(8, 4, RandomSpreadType.LINEAR, 48201947)
 		));
 
 

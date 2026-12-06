@@ -3,9 +3,11 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:end_village/entities/1_bee",
+        "location": "stellarity:end_village/entity/1_bee",
         "override_liquid_settings": "ignore_waterlogging",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 5
@@ -13,9 +15,11 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:end_village/entities/2_bees",
+        "location": "stellarity:end_village/entity/2_bees",
         "override_liquid_settings": "ignore_waterlogging",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 3
@@ -23,9 +27,11 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:end_village/entities/3_bees",
+        "location": "stellarity:end_village/entity/3_bees",
         "override_liquid_settings": "ignore_waterlogging",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1

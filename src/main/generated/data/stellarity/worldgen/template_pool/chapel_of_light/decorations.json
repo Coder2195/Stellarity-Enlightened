@@ -3,7 +3,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:chapel/decorations/lamp_1",
+        "location": "stellarity:chapel/decoration/lamp_1",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": "stellarity:ignore_structure_blocks",
         "projection": "rigid"
@@ -13,7 +13,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:chapel/decorations/lamp_2",
+        "location": "stellarity:chapel/decoration/lamp_2",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": "stellarity:ignore_structure_blocks",
         "projection": "rigid"
@@ -23,7 +23,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:chapel/decorations/lamp_3",
+        "location": "stellarity:chapel/decoration/lamp_3",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": "stellarity:ignore_structure_blocks",
         "projection": "rigid"
@@ -33,7 +33,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:chapel/decorations/rock_1",
+        "location": "stellarity:chapel/decoration/rock_1",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": "stellarity:ignore_structure_blocks",
         "projection": "rigid"
@@ -43,7 +43,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:chapel/decorations/rock_2",
+        "location": "stellarity:chapel/decoration/rock_2",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": "stellarity:ignore_structure_blocks",
         "projection": "rigid"
@@ -53,7 +53,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:chapel/decorations/fountain",
+        "location": "stellarity:chapel/decoration/fountain",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": "stellarity:ignore_structure_blocks",
         "projection": "rigid"
@@ -63,7 +63,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:chapel/decorations/pots_1",
+        "location": "stellarity:chapel/decoration/pots_1",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": "stellarity:ignore_structure_blocks",
         "projection": "rigid"
@@ -73,7 +73,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:chapel/decorations/pots_2",
+        "location": "stellarity:chapel/decoration/pots_2",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": "stellarity:ignore_structure_blocks",
         "projection": "rigid"
@@ -83,7 +83,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:chapel/decorations/pots_3",
+        "location": "stellarity:chapel/decoration/pots_3",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": "stellarity:ignore_structure_blocks",
         "projection": "rigid"
@@ -93,7 +93,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:chapel/decorations/pots_4",
+        "location": "stellarity:chapel/decoration/pots_4",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": "stellarity:ignore_structure_blocks",
         "projection": "rigid"

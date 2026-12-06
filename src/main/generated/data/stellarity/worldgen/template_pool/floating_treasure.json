@@ -4,7 +4,9 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "stellarity:floating_treasure",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1

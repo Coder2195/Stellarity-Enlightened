@@ -3,9 +3,11 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:end_village/entities/golem",
+        "location": "stellarity:end_village/entity/golem",
         "override_liquid_settings": "ignore_waterlogging",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1

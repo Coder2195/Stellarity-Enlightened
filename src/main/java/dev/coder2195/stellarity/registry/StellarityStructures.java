@@ -31,7 +31,9 @@ public interface StellarityStructures {
 	ResourceKey<Structure> FLOATING_TREASURE = id("floating_treasure");
 	ResourceKey<Structure> END_SHIPWRECK = id("end_shipwreck");
 	ResourceKey<Structure> END_SHIPWRECK_DUNES = id("end_shipwreck_dunes");
-	ResourceKey<Structure> CHAPEL_OF_LIGHT= id("chapel_of_light");
+	ResourceKey<Structure> CHAPEL_OF_LIGHT = id("chapel_of_light");
+	ResourceKey<Structure> FISHING_HUT = id("fishing_hut");
+	ResourceKey<Structure> WARPED_MARSH_FISHING_HUT = id("warped_marsh_fishing_hut");
 
 	static void bootstrap(BootstrapContext<Structure> context) {
 		var templatePools = context.lookup(Registries.TEMPLATE_POOL);
@@ -56,25 +58,39 @@ public interface StellarityStructures {
 		context.register(END_VILLAGE, new JigsawStructure(
 			new Structure.StructureSettings(
 				biomes.getOrThrow(HAS_STRUCTURE_END_VILLAGE), villageSpawns, GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.BEARD_BOX
-			), templatePools.getOrThrow(StellarityTemplatePools.END_VILLAGE_LAYOUTS), Optional.empty(), 6, height(absolute(0)),
-			false, Optional.of(Heightmap.Types.OCEAN_FLOOR), new JigsawStructure.MaxDistance(116), List.of(),
+			), templatePools.getOrThrow(StellarityTemplatePools.END_VILLAGE_LAYOUTS), Optional.empty(), 6, height(absolute(0)), false,
+			Optional.of(Heightmap.Types.OCEAN_FLOOR), new JigsawStructure.MaxDistance(116), List.of(),
 			new DimensionPadding(30, 0), JigsawStructure.DEFAULT_LIQUID_SETTINGS
 		));
 
-		for (var endShipwreck: List.of(
+		for (var endShipwreck : List.of(
 			new Tuple3<>(END_SHIPWRECK, HAS_STRUCTURE_END_SHIPWRECK, StellarityTemplatePools.END_SHIPWRECK),
 			new Tuple3<>(END_SHIPWRECK_DUNES, HAS_STRUCTURE_END_SHIPWRECK_DUNES, StellarityTemplatePools.END_SHIPWRECK_DUNES)
-		)) context.register(endShipwreck._1(), new JigsawStructure(
-			new Structure.StructureSettings(
-				biomes.getOrThrow(endShipwreck._2()), new HashMap<>(), GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.NONE
-			), templatePools.getOrThrow(endShipwreck._3()), Optional.empty(), 1, height(absolute(-20), absolute(-15)), false, Optional.of(Heightmap.Types.WORLD_SURFACE), new JigsawStructure.MaxDistance(40), List.of(), new DimensionPadding(30, 0), LiquidSettings.APPLY_WATERLOGGING)
-		);
+		))
+			context.register(endShipwreck._1(), new JigsawStructure(
+				new Structure.StructureSettings(
+					biomes.getOrThrow(endShipwreck._2()), new HashMap<>(), GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.NONE
+				), templatePools.getOrThrow(endShipwreck._3()), Optional.empty(), 1, height(absolute(-20), absolute(-15)), false,
+				Optional.of(Heightmap.Types.WORLD_SURFACE), new JigsawStructure.MaxDistance(40), List.of(), new DimensionPadding(30, 0), LiquidSettings.APPLY_WATERLOGGING)
+			);
 
 		context.register(CHAPEL_OF_LIGHT, new JigsawStructure(
 			new Structure.StructureSettings(
 				biomes.getOrThrow(HAS_STRUCTURE_CHAPEL_OF_LIGHT), new HashMap<>(), GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.BEARD_THIN
-			), templatePools.getOrThrow(StellarityTemplatePools.CHAPEL_OF_LIGHT_CENTER), Optional.empty(), 6, height(absolute(0)), false, Optional.of(Heightmap.Types.WORLD_SURFACE_WG), new JigsawStructure.MaxDistance(80), List.of(), new DimensionPadding(4, 0), LiquidSettings.APPLY_WATERLOGGING
+			), templatePools.getOrThrow(StellarityTemplatePools.CHAPEL_OF_LIGHT_CENTER), Optional.empty(), 6, height(absolute(0)), false,
+			Optional.of(Heightmap.Types.WORLD_SURFACE_WG), new JigsawStructure.MaxDistance(80), List.of(), new DimensionPadding(4, 0), LiquidSettings.APPLY_WATERLOGGING
 		));
+
+		var fishingHut = context.register(FISHING_HUT, new JigsawStructure(
+			new Structure.StructureSettings(
+				biomes.getOrThrow(HAS_STRUCTURE_FISHING_HUT), new HashMap<>(), GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.BEARD_THIN
+			), templatePools.getOrThrow(StellarityTemplatePools.FISHING_HUT_BASEPLATE), Optional.empty(), 1, height(absolute(0)), false,
+			Optional.of(Heightmap.Types.WORLD_SURFACE_WG), new JigsawStructure.MaxDistance(80), List.of(), JigsawStructure.DEFAULT_DIMENSION_PADDING, JigsawStructure.DEFAULT_LIQUID_SETTINGS
+		));
+
+		context.register(WARPED_MARSH_FISHING_HUT, fishingHut.value());
+
+
 	}
 
 	private static ResourceKey<Structure> id(String id) {

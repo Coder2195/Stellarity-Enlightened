@@ -106,6 +106,8 @@ Awaiting @void76767676-gif to push changes, nullscape is not supported at the mo
 
 **[+] Chapel of Light**
 
+**[+] Fishing Hut**
+
 
 ## Versions
 **[*] 26.3 → 26.4**``

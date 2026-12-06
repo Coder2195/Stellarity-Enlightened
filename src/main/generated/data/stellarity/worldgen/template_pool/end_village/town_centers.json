@@ -5,7 +5,9 @@
         "element_type": "minecraft:single_pool_element",
         "location": "stellarity:end_village/town_center_1",
         "override_liquid_settings": "ignore_waterlogging",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1
@@ -15,7 +17,9 @@
         "element_type": "minecraft:single_pool_element",
         "location": "stellarity:end_village/town_center_2",
         "override_liquid_settings": "ignore_waterlogging",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1
@@ -25,7 +29,9 @@
         "element_type": "minecraft:single_pool_element",
         "location": "stellarity:end_village/town_center_3",
         "override_liquid_settings": "ignore_waterlogging",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1

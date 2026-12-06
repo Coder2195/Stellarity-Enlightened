@@ -3,7 +3,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:chapel/trees/1",
+        "location": "stellarity:chapel/tree/1",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": "stellarity:ignore_structure_blocks",
         "projection": "rigid"
@@ -13,7 +13,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:chapel/trees/2",
+        "location": "stellarity:chapel/tree/2",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": "stellarity:ignore_structure_blocks",
         "projection": "rigid"
@@ -23,7 +23,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:chapel/trees/3",
+        "location": "stellarity:chapel/tree/3",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": "stellarity:ignore_structure_blocks",
         "projection": "rigid"
@@ -33,7 +33,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:chapel/trees/4",
+        "location": "stellarity:chapel/tree/4",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": "stellarity:ignore_structure_blocks",
         "projection": "rigid"
@@ -43,7 +43,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:chapel/trees/5",
+        "location": "stellarity:chapel/tree/5",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": "stellarity:ignore_structure_blocks",
         "projection": "rigid"
@@ -53,7 +53,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:chapel/trees/6",
+        "location": "stellarity:chapel/tree/6",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": "stellarity:ignore_structure_blocks",
         "projection": "rigid"
@@ -63,7 +63,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:chapel/trees/7",
+        "location": "stellarity:chapel/tree/7",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": "stellarity:ignore_structure_blocks",
         "projection": "rigid"
@@ -73,7 +73,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:chapel/trees/8",
+        "location": "stellarity:chapel/tree/8",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": "stellarity:ignore_structure_blocks",
         "projection": "rigid"
@@ -83,7 +83,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:chapel/trees/9",
+        "location": "stellarity:chapel/tree/9",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": "stellarity:ignore_structure_blocks",
         "projection": "rigid"

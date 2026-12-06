@@ -3,9 +3,11 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:end_village/entities/1_villager",
+        "location": "stellarity:end_village/entity/1_villager",
         "override_liquid_settings": "ignore_waterlogging",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 2
@@ -13,9 +15,11 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:end_village/entities/2_villagers",
+        "location": "stellarity:end_village/entity/2_villagers",
         "override_liquid_settings": "ignore_waterlogging",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 3
@@ -23,9 +27,11 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:end_village/entities/3_villagers",
+        "location": "stellarity:end_village/entity/3_villagers",
         "override_liquid_settings": "ignore_waterlogging",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1

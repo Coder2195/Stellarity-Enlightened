@@ -3,9 +3,11 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:end_village/respawn_anchors/0",
+        "location": "stellarity:end_village/respawn_anchor/0",
         "override_liquid_settings": "ignore_waterlogging",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1
@@ -13,9 +15,11 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:end_village/respawn_anchors/1",
+        "location": "stellarity:end_village/respawn_anchor/1",
         "override_liquid_settings": "ignore_waterlogging",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 2
@@ -23,9 +27,11 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:end_village/respawn_anchors/2",
+        "location": "stellarity:end_village/respawn_anchor/2",
         "override_liquid_settings": "ignore_waterlogging",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 3
@@ -33,9 +39,11 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:end_village/respawn_anchors/3",
+        "location": "stellarity:end_village/respawn_anchor/3",
         "override_liquid_settings": "ignore_waterlogging",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 3
@@ -43,9 +51,11 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:end_village/respawn_anchors/4",
+        "location": "stellarity:end_village/respawn_anchor/4",
         "override_liquid_settings": "ignore_waterlogging",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1
