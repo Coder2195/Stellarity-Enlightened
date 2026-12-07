@@ -3,7 +3,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:fishing_hut/huts/1",
+        "location": "stellarity:fishing_hut/hut/1",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": {
           "processors": []
@@ -15,7 +15,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:fishing_hut/huts/2",
+        "location": "stellarity:fishing_hut/hut/2",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": {
           "processors": []
@@ -27,7 +27,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:fishing_hut/huts/3",
+        "location": "stellarity:fishing_hut/hut/3",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": {
           "processors": []
@@ -39,7 +39,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "stellarity:fishing_hut/huts/4",
+        "location": "stellarity:fishing_hut/hut/4",
         "override_liquid_settings": "ignore_waterlogging",
         "processors": {
           "processors": []

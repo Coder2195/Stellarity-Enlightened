@@ -76,6 +76,10 @@ public interface StellarityLootTables {
 	ResourceKey<LootTable> CHAPEL_OF_LIGHT_GARDEN = id("chapel_of_light/garden");
 	ResourceKey<LootTable> CHAPEL_OF_LIGHT_POT = id("chapel_of_light/pot");
 
+	ResourceKey<LootTable> FISHING_HUT_BARREL = id("fishing_hut/barrel");
+	ResourceKey<LootTable> FISHING_HUT_TREASURE = id("fishing_hut/treasure");
+
+	
 
 
 	static ResourceKey<LootTable> id(String id) {

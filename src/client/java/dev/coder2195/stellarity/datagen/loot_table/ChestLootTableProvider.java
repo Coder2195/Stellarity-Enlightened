@@ -43,6 +43,7 @@ public class ChestLootTableProvider extends SimpleFabricLootTableSubProvider {
 		var lootTables = DatagenUtil.FAKE_LOOT_TABLES;
 		var itemModifiers = lookup.lookupOrThrow(Registries.ITEM_MODIFIER);
 
+
 		consumer.accept(FLOATING_TREASURE, lootTable()
 			.withPool(pool()
 				.add(item(BOOK_OF_CONVEYANCE))

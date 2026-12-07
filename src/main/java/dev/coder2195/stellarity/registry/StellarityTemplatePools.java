@@ -193,7 +193,7 @@ public interface StellarityTemplatePools {
 		)));
 
 		context.register(FISHING_HUT_HUTS, new StructureTemplatePool(EMPTY, Stream.of(1, 2, 3, 4).map(n -> new Pair<>(
-			(StructurePoolElement) StructurePoolElement.single("stellarity:fishing_hut/huts/" + n, LiquidSettings.IGNORE_WATERLOGGING).apply(StructureTemplatePool.Projection.RIGID), 1
+			(StructurePoolElement) StructurePoolElement.single("stellarity:fishing_hut/hut/" + n, LiquidSettings.IGNORE_WATERLOGGING).apply(StructureTemplatePool.Projection.RIGID), 1
 		)).toList()));
 
 		context.register(FISHING_HUT_BASEPLATE, new StructureTemplatePool(EMPTY, List.of(new Pair<>(

@@ -24,6 +24,7 @@ public interface StellarityBiomeTags {
 	TagKey<Biome> HAS_STRUCTURE_FLOATING_TREASURE = id("has_structure/floating_treasure");
 	TagKey<Biome> HAS_STRUCTURE_END_SHIPWRECK = id("has_structure/end_shipwreck");
 	TagKey<Biome> HAS_STRUCTURE_END_SHIPWRECK_DUNES = id("has_structure/end_shipwreck_dunes");
+	TagKey<Biome> HAS_STRUCTURE_EXTRA_FISHING_HUT = id("has_structure/extra_fishing_hut");
 
 	TagKey<Biome> NO_VOID_FISHING = id("no_void_fishing");
 	TagKey<Biome> ALLOWS_CONSECRATION = id("allows_consecration");

@@ -13,6 +13,10 @@
     {
       "structure": "stellarity:campsite",
       "weight": 1
+    },
+    {
+      "structure": "stellarity:fishing_hut",
+      "weight": 1
     }
   ]
 }

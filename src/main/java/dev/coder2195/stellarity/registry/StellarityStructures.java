@@ -33,7 +33,7 @@ public interface StellarityStructures {
 	ResourceKey<Structure> END_SHIPWRECK_DUNES = id("end_shipwreck_dunes");
 	ResourceKey<Structure> CHAPEL_OF_LIGHT = id("chapel_of_light");
 	ResourceKey<Structure> FISHING_HUT = id("fishing_hut");
-	ResourceKey<Structure> WARPED_MARSH_FISHING_HUT = id("warped_marsh_fishing_hut");
+	ResourceKey<Structure> EXTRA_FISHING_HUT = id("extra_fishing_hut");
 
 	static void bootstrap(BootstrapContext<Structure> context) {
 		var templatePools = context.lookup(Registries.TEMPLATE_POOL);
@@ -81,14 +81,19 @@ public interface StellarityStructures {
 			Optional.of(Heightmap.Types.WORLD_SURFACE_WG), new JigsawStructure.MaxDistance(80), List.of(), new DimensionPadding(4, 0), LiquidSettings.APPLY_WATERLOGGING
 		));
 
-		var fishingHut = context.register(FISHING_HUT, new JigsawStructure(
+
+		context.register(FISHING_HUT, new JigsawStructure(
 			new Structure.StructureSettings(
 				biomes.getOrThrow(HAS_STRUCTURE_FISHING_HUT), new HashMap<>(), GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.BEARD_THIN
 			), templatePools.getOrThrow(StellarityTemplatePools.FISHING_HUT_BASEPLATE), Optional.empty(), 1, height(absolute(0)), false,
 			Optional.of(Heightmap.Types.WORLD_SURFACE_WG), new JigsawStructure.MaxDistance(80), List.of(), JigsawStructure.DEFAULT_DIMENSION_PADDING, JigsawStructure.DEFAULT_LIQUID_SETTINGS
 		));
-
-		context.register(WARPED_MARSH_FISHING_HUT, fishingHut.value());
+		context.register(EXTRA_FISHING_HUT, new JigsawStructure(
+			new Structure.StructureSettings(
+				biomes.getOrThrow(HAS_STRUCTURE_EXTRA_FISHING_HUT), new HashMap<>(), GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.BEARD_THIN
+			), templatePools.getOrThrow(StellarityTemplatePools.FISHING_HUT_BASEPLATE), Optional.empty(), 1, height(absolute(0)), false,
+			Optional.of(Heightmap.Types.WORLD_SURFACE_WG), new JigsawStructure.MaxDistance(70), List.of(), JigsawStructure.DEFAULT_DIMENSION_PADDING, JigsawStructure.DEFAULT_LIQUID_SETTINGS
+		));
 
 
 	}

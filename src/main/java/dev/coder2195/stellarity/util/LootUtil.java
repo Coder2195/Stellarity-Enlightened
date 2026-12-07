@@ -36,6 +36,7 @@ import net.minecraft.world.level.storage.loot.predicates.*;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -322,8 +323,14 @@ public interface LootUtil {
 		return EmptyLootItem.emptyItem();
 	}
 
-	static LootItemCondition.Builder biome(Holder<Biome> biome) {
-		return LocationCheck.checkLocation(LocationPredicate.Builder.inBiome(biome));
+	@SafeVarargs
+	static LootItemCondition.Builder biome(Holder<Biome> ...biome) {
+		return LocationCheck.checkLocation(LocationPredicate.Builder.location().setBiomes(HolderSet.direct(biome)));
+	}
+
+	@SafeVarargs
+	static LootItemCondition.Builder biome(HolderGetter<Biome> biomes, ResourceKey<Biome> ...biomeKeys) {
+		return LocationCheck.checkLocation(LocationPredicate.Builder.location().setBiomes(HolderSet.direct(Arrays.stream(biomeKeys).map(biomes::getOrThrow).toList())));
 	}
 
 	@SafeVarargs

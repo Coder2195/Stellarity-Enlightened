@@ -71,7 +71,7 @@ public interface StellarityStructureSets {
 		));
 
 		context.register(WARPED_MARSH_FISHING_HUTS, new StructureSet(
-			List.of(new StructureSet.StructureSelectionEntry(structures.getOrThrow(StellarityStructures.WARPED_MARSH_FISHING_HUT), 1)),
+			List.of(new StructureSet.StructureSelectionEntry(structures.getOrThrow(StellarityStructures.EXTRA_FISHING_HUT), 1)),
 			new RandomSpreadStructurePlacement(8, 4, RandomSpreadType.LINEAR, 48201947)
 		));
 

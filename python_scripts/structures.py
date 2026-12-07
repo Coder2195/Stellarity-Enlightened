@@ -8,9 +8,9 @@ loot_tables = ["dungeon", "exit_portal", "campsite/trash", "campsite/food", "cam
                "void_fishing/fish", "void_fishing/junk", "void_fishing/treasure", "void_fishing/fisher_of_voids", "void_fishing/event", "void_fishing/location/amethyst_biomes", "void_fishing/location/fiery_hills", "void_fishing/location/flesh_tundra", "void_fishing/location/frozen_spikes", "void_fishing/location/vanilla_biomes", "void_fishing/location/prismarine_forest", "void_fishing/location/the_hallow", "void_fishing/location/warped_marsh", "void_fishing/location/endless_dunes",
                "end_village/apiary", "end_village/archer_tower", "end_village/armorer", "end_village/butcher", "end_village/cartographer", "end_village/cartographer_shulker_box", "end_village/cleric", "end_village/fisherman", "end_village/fisherman_shulker_box", "end_village/fletcher", "end_village/fletcher_shulker_box", "end_village/leatherworker", "end_village/librarian", "end_village/market", "end_village/mason", "end_village/shepherd", "end_village/shepherd_shulker_box",
                "end_village/toolsmith", "end_village/tree_farm_1", "end_village/tree_farm_2", "end_village/weaponsmith",
-               "end_village/house/bookworm", "end_village/house/common", "end_village/house/lush", "end_village/house/music", "end_village/house/regular", "end_village/house/regular_shulker_box", "end_village/house/warped", "end_village/center/aether", "end_village/center/town_hall", "end_village/center/market/baker", "end_village/center/market/enchants", "end_village/center/market/explorer", "end_shipwreck/maps", "end_shipwreck/supplies", "end_shipwreck/treasure", "end_shipwreck/archaeology/dunes/common", "end_shipwreck/archaeology/dunes/rare", "end_shipwreck/archaeology/normal/common", "end_shipwreck/archaeology/normal/rare", "chapel_of_light/pot", "chapel_of_light/garden", "chapel_of_light/equipment"]
+               "end_village/house/bookworm", "end_village/house/common", "end_village/house/lush", "end_village/house/music", "end_village/house/regular", "end_village/house/regular_shulker_box", "end_village/house/warped", "end_village/center/aether", "end_village/center/town_hall", "end_village/center/market/baker", "end_village/center/market/enchants", "end_village/center/market/explorer", "end_shipwreck/maps", "end_shipwreck/supplies", "end_shipwreck/treasure", "end_shipwreck/archaeology/dunes/common", "end_shipwreck/archaeology/dunes/rare", "end_shipwreck/archaeology/normal/common", "end_shipwreck/archaeology/normal/rare", "chapel_of_light/pot", "chapel_of_light/garden", "chapel_of_light/equipment", "fishing_hut/barrel", "fishing_hut/treasure"]
 
-for (root, dirs, files) in os.walk("../src/main/resources/data/stellarity/structure/chapel_of_light"):
+for (root, dirs, files) in os.walk("../src/main/resources/data/stellarity/structure/fishing_hut"):
 	for file in files:
 		resolved_path = os.path.join(root, file)
 		print("tested: " + str(resolved_path))
@@ -28,7 +28,7 @@ for (root, dirs, files) in os.walk("../src/main/resources/data/stellarity/struct
 
 				print(f"loot table in {resolved_path}: {loot_table}")
 
-				nbt["LootTable"] = StringTag(loot_table.replace("stellarity:chapel", "stellarity:chapel_of_light"))
+				nbt["LootTable"] = StringTag(loot_table.replace("stellarity:fisherman_hut", "stellarity:fishing_hut"))
 				save = True
 
 				print(f"broken loot table in {resolved_path}: {loot_table}")
@@ -37,9 +37,9 @@ for (root, dirs, files) in os.walk("../src/main/resources/data/stellarity/struct
 				pool = str(nbt.get_string("pool"))
 
 				print(f"pool in {resolved_path}: {pool}")
-				if "stellarity:chapel" not in pool: continue
+				if "stellarity:fisherman_hut" not in pool: continue
 
-				nbt["pool"] = StringTag(pool.replace("stellarity:chapel", "stellarity:chapel_of_light"))
+				nbt["pool"] = StringTag(pool.replace("stellarity:fisherman_hut", "stellarity:fishing_hut"))
 				save = True
 
 				print(f"broken pool in {resolved_path}: {pool}")
@@ -48,9 +48,9 @@ for (root, dirs, files) in os.walk("../src/main/resources/data/stellarity/struct
 				name = str(nbt.get_string("name"))
 
 				print(f"jigsaw name in {resolved_path}: {name}")
-				if "stellarity:chapel" not in name: continue
+				if "stellarity:fisherman_hut" not in name: continue
 
-				nbt["name"] = StringTag(name.replace("stellarity:chapel", "stellarity:chapel_of_light"))
+				nbt["name"] = StringTag(name.replace("stellarity:fisherman_hut", "stellarity:fishing_hut"))
 				save = True
 
 				print(f"broken structure name in {resolved_path}: {name}")

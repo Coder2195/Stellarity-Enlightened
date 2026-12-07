@@ -1,0 +1,170 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "stellarity:ender_koi",
+          "weight": 13
+        },
+        {
+          "type": "minecraft:item",
+          "name": "stellarity:goosh",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "stellarity:amethyst_forest"
+            }
+          },
+          "name": "stellarity:amethyst_budfish",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "stellarity:flesh_tundra"
+            }
+          },
+          "name": "stellarity:crimson_tigerfish",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "stellarity:flesh_tundra"
+            }
+          },
+          "name": "stellarity:fleshy_piranha",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "stellarity:crystal_heartfish",
+          "quality": 1
+        },
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "stellarity:the_hallow"
+            }
+          },
+          "name": "stellarity:prismite",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "stellarity:fiery_hills"
+            }
+          },
+          "name": "stellarity:flarefin_koi",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": [
+                "minecraft:the_end",
+                "minecraft:end_highlands",
+                "minecraft:end_midlands",
+                "minecraft:end_barrens"
+              ]
+            }
+          },
+          "name": "stellarity:overgrown_cod",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "stellarity:frozen_spikes"
+            }
+          },
+          "name": "stellarity:frost_minnow",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "stellarity:prismarine_forest"
+            }
+          },
+          "name": "stellarity:bubblefish",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "stellarity:endless_dunes"
+            }
+          },
+          "name": "stellarity:potassifish",
+          "weight": 5
+        }
+      ],
+      "rolls": {
+        "type": "minecraft:from_float",
+        "input": {
+          "type": "minecraft:from_int",
+          "input": {
+            "type": "minecraft:binomial",
+            "n": 8,
+            "p": 0.5
+          }
+        }
+      }
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:water_bucket"
+        }
+      ],
+      "rolls": {
+        "type": "minecraft:uniform",
+        "max": 1,
+        "min": -1
+      }
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:seagrass"
+        }
+      ],
+      "rolls": {
+        "type": "minecraft:from_float",
+        "input": {
+          "type": "minecraft:from_int",
+          "input": {
+            "type": "minecraft:binomial",
+            "n": 8,
+            "p": 0.7
+          }
+        }
+      }
+    }
+  ]
+}
