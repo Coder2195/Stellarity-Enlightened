@@ -1,6 +1,7 @@
 package dev.coder2195.stellarity.registry;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.LootTable;
 import dev.coder2195.stellarity.Stellarity;
@@ -85,4 +86,7 @@ public interface StellarityLootTables {
 	static ResourceKey<LootTable> id(String id) {
 		return Stellarity.key(Registries.LOOT_TABLE, id);
 	}
+
+  static void bootstrap(BootstrapContext<LootTable> context) {
+  }
 }

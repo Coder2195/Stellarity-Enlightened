@@ -58,6 +58,7 @@ public class DynamicRegistriesProvider extends FabricDynamicRegistryProvider {
 		builder.add(STRUCTURE_SET, StellarityStructureSets::bootstrap);
 		builder.add(VILLAGER_TRADE, StellarityVillagerTrades::bootstrap);
 		builder.add(TRADE_SET, StellarityVillagerTradeSets::bootstrap);
+		builder.add(LOOT_TABLE, StellarityLootTables::bootstrap);
 
 	}
 
