@@ -19,6 +19,10 @@ import static dev.coder2195.stellarity.registry.StellarityBlocks.*;
 import static dev.coder2195.stellarity.registry.StellarityItems.ENDERITE_SHARD;
 import static dev.coder2195.stellarity.util.LootUtil.*;
 
+/**
+ * THIS FILE EXISTS FOR THE SOLE EASE OF USE WITH THIS OVER DYN REG
+ * MANY UTILITIES FOR BLOCK STUFF
+ */
 public class BlockLootTableProvider extends FabricBlockLootSubProvider {
 
 	public BlockLootTableProvider(FabricPackOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {

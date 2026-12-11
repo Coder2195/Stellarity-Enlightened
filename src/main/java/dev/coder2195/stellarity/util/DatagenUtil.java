@@ -7,14 +7,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
 import net.minecraft.world.level.levelgen.densityfunction.DensityFunctions;
-import net.minecraft.world.level.storage.loot.LootTable;
 
 import java.util.Optional;
 
-import static dev.coder2195.stellarity.util.LootUtil.lootTable;
-
 public interface DatagenUtil {
-	FakeHolderGetter<LootTable> FAKE_LOOT_TABLES = new FakeHolderGetter<>(Registries.LOOT_TABLE, lootTable().build());
 	FakeHolderGetter<DensityFunction> FAKE_DENSITY_FUNCTIONS = new FakeHolderGetter<>(Registries.DENSITY_FUNCTION, DensityFunctions.constant(0));
 
 	class FakeHolderGetter<T> implements HolderGetter<T> {
@@ -56,4 +52,6 @@ public interface DatagenUtil {
 		}
 
 	}
+
+
 }

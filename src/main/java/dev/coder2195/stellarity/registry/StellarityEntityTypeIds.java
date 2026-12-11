@@ -39,7 +39,7 @@ public interface StellarityEntityTypeIds {
 	ResourceKey<EntityType<?>> SPIRIT = id("spirit");
 	ResourceKey<EntityType<?>> REMOVABLE_ITEM_DISPLAY = id("removeable_item_display");
 
-	static ResourceKey<EntityType<?>> id(String id) {
+	private static ResourceKey<EntityType<?>> id(String id) {
 		return Stellarity.key(Registries.ENTITY_TYPE, id);
 	}
 }

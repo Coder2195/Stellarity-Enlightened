@@ -58,7 +58,6 @@ public class DynamicRegistriesProvider extends FabricDynamicRegistryProvider {
 		builder.add(STRUCTURE_SET, StellarityStructureSets::bootstrap);
 		builder.add(VILLAGER_TRADE, StellarityVillagerTrades::bootstrap);
 		builder.add(TRADE_SET, StellarityVillagerTradeSets::bootstrap);
-		builder.add(LOOT_TABLE, StellarityLootTables::bootstrap);
 
 	}
 
@@ -69,11 +68,12 @@ public class DynamicRegistriesProvider extends FabricDynamicRegistryProvider {
 
 	public static void buildReloableRegistry(RegistrySetBuilder builder) {
 		builder.add(ITEM_MODIFIER, StellarityItemModifiers::bootstrap);
+		builder.add(LOOT_TABLE, StellarityLootTables::bootstrap);
 	}
 
 	@Override
 	public void configure(HolderLookup.Provider provider, Entries entries) {
-		for (var registry : List.of(TIMELINE, NOISE, DENSITY_FUNCTION, ITEM_MODIFIER, JUKEBOX_SONG, PAINTING_VARIANT, COW_VARIANT, FROG_VARIANT, CAT_VARIANT, WOLF_VARIANT, PIG_VARIANT, CHICKEN_VARIANT, VOIDED_SKELETON_VARIANT, CARVER, FEATURE, PLACED_FEATURE, BIOME, PROCESSOR_LIST, TEMPLATE_POOL, ENCHANTMENT, STRUCTURE, STRUCTURE_SET, VILLAGER_TRADE, TRADE_SET, DAMAGE_TYPE)) {
+		for (var registry : List.of(TIMELINE, NOISE, DENSITY_FUNCTION, ITEM_MODIFIER, JUKEBOX_SONG, PAINTING_VARIANT, COW_VARIANT, FROG_VARIANT, CAT_VARIANT, WOLF_VARIANT, PIG_VARIANT, CHICKEN_VARIANT, VOIDED_SKELETON_VARIANT, CARVER, FEATURE, PLACED_FEATURE, BIOME, PROCESSOR_LIST, TEMPLATE_POOL, ENCHANTMENT, STRUCTURE, STRUCTURE_SET, VILLAGER_TRADE, TRADE_SET, DAMAGE_TYPE, LOOT_TABLE)) {
 			addAll(provider.lookupOrThrow(registry), entries);
 		}
 	}

@@ -350,8 +350,8 @@ public interface LootUtil {
 		return new EnchantedCountIncreaseFunction.Builder(enchant, count);
 	}
 
-	static EnchantedCountIncreaseFunction.Builder enchantCount(HolderLookup.Provider provider, Holder<ContextFloatProvider> count) {
-		return EnchantedCountIncreaseFunction.lootingMultiplier( provider.lookupOrThrow(Registries.ENCHANTMENT), count);
+	static EnchantedCountIncreaseFunction.Builder enchantCount(HolderGetter<Enchantment> provider, Holder<ContextFloatProvider> count) {
+		return EnchantedCountIncreaseFunction.lootingMultiplier( provider, count);
 	}
 
 	static LootItemCondition.Builder playerKill() {
