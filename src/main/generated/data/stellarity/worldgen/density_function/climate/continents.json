@@ -11,7 +11,7 @@
         0
       ]
     },
-    "max_exclusive": 700.0,
+    "max_exclusive": 925.0,
     "min_inclusive": 0.0,
     "when_in_range": -2.0,
     "when_out_of_range": {

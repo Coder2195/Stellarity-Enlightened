@@ -106,12 +106,12 @@ public interface StellarityDensityFunctions {
 				).abs()
 			)));
 
-		var mainIslandAvg = densityFunction(context.register(MAIN_ISLAND_AVG,
+		context.register(MAIN_ISLAND_AVG,
 			add(
 				add(mainIslandD.get(1), mainIslandD.get(2)),
 				add(mainIslandD.get(3), mainIslandD.get(4))
 			).mul(0.25f)
-		));
+		);
 
 		context.register(MAIN_ISLAND_3D_NOISE, cache(new BlendedNoise(0.25, 0.25, 80, 160, 4)));
 		context.register(MAIN_ISLAND_END_ISLAND_EXTRA_SIZE, cache(endOuterIslands().add(0.3f)));
@@ -133,16 +133,16 @@ public interface StellarityDensityFunctions {
 		var mcShiftZ = densityFunction(densityFunctions, NoiseRouterData.SHIFT_Z);
 		var distanceToZero = distanceToPoint(Vec3i.ZERO, DistanceMetric.EUCLIDEAN);
 		var climateContinents = densityFunction(context.register(CLIMATE_CONTINENTS, cache(rangeChoice(
-			distanceToZero, 0, 700,
+			distanceToZero, 0, 925,
 			constant(-2), new NoiseFunction(
 				noises.getOrThrow(StellarityNoises.CLIMATE_CONTINENTALNESS), 0.2, 0,
 				mcShiftX, zero(), mcShiftZ
 			)
 		))));
 		var climateErosion = densityFunction(context.register(CLIMATE_EROSION, cache(rangeChoice(
-			distanceToZero, 0, 650,
+			distanceToZero, 0, 850,
 			constant(-2), rangeChoice(
-				distanceToZero, 650, 700,
+				distanceToZero, 850, 925,
 				constant(2), new NoiseFunction(
 					noises.getOrThrow(StellarityNoises.CLIMATE_EROSION), 0.2, 0,
 					mcShiftX, zero(), mcShiftZ
