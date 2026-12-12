@@ -1,26 +1,22 @@
 {
-  "type": "minecraft:square",
+  "type": "minecraft:abs",
   "input": {
-    "type": "minecraft:mul",
+    "type": "minecraft:add",
     "left": {
-      "type": "minecraft:add",
+      "type": "minecraft:noise",
+      "noise": "stellarity:main_island/n3",
+      "xz_scale": 1.0,
+      "y_scale": 0.0
+    },
+    "right": {
+      "type": "minecraft:mul",
       "left": {
         "type": "minecraft:noise",
         "noise": "stellarity:main_island/n3",
-        "xz_scale": 1.0,
+        "xz_scale": 0.95,
         "y_scale": 0.0
       },
-      "right": {
-        "type": "minecraft:mul",
-        "left": {
-          "type": "minecraft:noise",
-          "noise": "stellarity:main_island/n3",
-          "xz_scale": 0.95,
-          "y_scale": 0.0
-        },
-        "right": -1.0
-      }
-    },
-    "right": 345.0
+      "right": -1.0
+    }
   }
 }

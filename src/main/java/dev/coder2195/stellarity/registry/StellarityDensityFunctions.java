@@ -3,12 +3,14 @@ package dev.coder2195.stellarity.registry;
 import dev.coder2195.stellarity.Stellarity;
 import dev.coder2195.stellarity.util.tuple.Tuple3;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.NoiseRouterData;
 import net.minecraft.world.level.levelgen.Noises;
 import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
+import net.minecraft.world.level.levelgen.densityfunction.DistanceMetric;
 import net.minecraft.world.level.levelgen.densityfunction.TilingMode;
 import net.minecraft.world.level.levelgen.densityfunction.generator.NoiseFunction;
 import net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction;
@@ -23,6 +25,7 @@ import static dev.coder2195.stellarity.util.WorldgenUtil.spline;
 import static net.minecraft.world.level.levelgen.densityfunction.DensityFunctions.*;
 import static net.minecraft.world.level.levelgen.densityfunction.DensityFunctions.spline;
 
+@SuppressWarnings("DuplicatedCode")
 public interface StellarityDensityFunctions {
 	ResourceKey<DensityFunction> BASE_3D_NOISE = id("base_3d_noise");
 	ResourceKey<DensityFunction> MAIN_ISLAND_ISLAND_BUILDER = id("main_island/island_builder");
@@ -30,22 +33,9 @@ public interface StellarityDensityFunctions {
 	ResourceKey<DensityFunction> MAIN_ISLAND_D2 = id("main_island/d2");
 	ResourceKey<DensityFunction> MAIN_ISLAND_D3 = id("main_island/d3");
 	ResourceKey<DensityFunction> MAIN_ISLAND_D4 = id("main_island/d4");
-	ResourceKey<DensityFunction> MAIN_ISLAND_D5 = id("main_island/d5");
-	ResourceKey<DensityFunction> MAIN_ISLAND_D6 = id("main_island/d6");
-	ResourceKey<DensityFunction> MAIN_ISLAND_D7 = id("main_island/d7");
-	ResourceKey<DensityFunction> MAIN_ISLAND_D8 = id("main_island/d8");
-	ResourceKey<DensityFunction> MAIN_ISLAND_D9 = id("main_island/d9");
-	ResourceKey<DensityFunction> MAIN_ISLAND_D10 = id("main_island/d10");
-	ResourceKey<DensityFunction> MAIN_ISLAND_D11 = id("main_island/d11");
-	ResourceKey<DensityFunction> MAIN_ISLAND_D12 = id("main_island/d12");
-	ResourceKey<DensityFunction> MAIN_ISLAND_D13 = id("main_island/d13");
-	ResourceKey<DensityFunction> MAIN_ISLAND_D14 = id("main_island/d14");
-	ResourceKey<DensityFunction> MAIN_ISLAND_D15 = id("main_island/d15");
-	ResourceKey<DensityFunction> MAIN_ISLAND_D16 = id("main_island/d16");
 	ResourceKey<DensityFunction> MAIN_ISLAND_3D_NOISE = id("main_island/3d_noise");
 	ResourceKey<DensityFunction> MAIN_ISLAND_AVG = id("main_island/avg");
 	ResourceKey<DensityFunction> MAIN_ISLAND_END_ISLAND_EXTRA_SIZE = id("main_island/end_island_extra_size");
-	ResourceKey<DensityFunction> MAIN_ISLAND_FARLANDS_TAPER = id("main_island/farlands_taper");
 	ResourceKey<DensityFunction> MAIN_ISLAND_SHAPER_1 = id("main_island/shaper_1");
 	ResourceKey<DensityFunction> MAIN_ISLAND_SHAPER_2 = id("main_island/shaper_2");
 	ResourceKey<DensityFunction> MAIN_ISLAND_ISLAND = id("main_island/island");
@@ -70,7 +60,6 @@ public interface StellarityDensityFunctions {
 
 	ResourceKey<DensityFunction> NULLSCAPE_COMPAT_INITIAL_DENSITY = compatId("initial_density");
 	ResourceKey<DensityFunction> NULLSCAPE_COMPAT_FINAL_DENSITY = compatId("final_density");
-	ResourceKey<DensityFunction> NULLSCAPE_COMPAT_CLIMATE_DEPTH = compatId("climate/depth");
 
 	static ResourceKey<DensityFunction> id(String id) {
 		return Stellarity.key(Registries.DENSITY_FUNCTION, id);
@@ -110,57 +99,22 @@ public interface StellarityDensityFunctions {
 			new Tuple3<>(MAIN_ISLAND_D1, StellarityNoises.MAIN_ISLAND_N1, 1),
 			new Tuple3<>(MAIN_ISLAND_D2, StellarityNoises.MAIN_ISLAND_N2, 2),
 			new Tuple3<>(MAIN_ISLAND_D3, StellarityNoises.MAIN_ISLAND_N3, 3),
-			new Tuple3<>(MAIN_ISLAND_D4, StellarityNoises.MAIN_ISLAND_N4, 4),
-			new Tuple3<>(MAIN_ISLAND_D5, StellarityNoises.MAIN_ISLAND_N5, 5),
-			new Tuple3<>(MAIN_ISLAND_D6, StellarityNoises.MAIN_ISLAND_N6, 6),
-			new Tuple3<>(MAIN_ISLAND_D7, StellarityNoises.MAIN_ISLAND_N7, 7),
-			new Tuple3<>(MAIN_ISLAND_D8, StellarityNoises.MAIN_ISLAND_N8, 8),
-			new Tuple3<>(MAIN_ISLAND_D9, StellarityNoises.MAIN_ISLAND_N9, 9),
-			new Tuple3<>(MAIN_ISLAND_D10, StellarityNoises.MAIN_ISLAND_N10, 10),
-			new Tuple3<>(MAIN_ISLAND_D11, StellarityNoises.MAIN_ISLAND_N11, 11),
-			new Tuple3<>(MAIN_ISLAND_D12, StellarityNoises.MAIN_ISLAND_N12, 12),
-			new Tuple3<>(MAIN_ISLAND_D13, StellarityNoises.MAIN_ISLAND_N13, 13),
-			new Tuple3<>(MAIN_ISLAND_D14, StellarityNoises.MAIN_ISLAND_N14, 14),
-			new Tuple3<>(MAIN_ISLAND_D15, StellarityNoises.MAIN_ISLAND_N15, 15),
-			new Tuple3<>(MAIN_ISLAND_D16, StellarityNoises.MAIN_ISLAND_N16, 16)
+			new Tuple3<>(MAIN_ISLAND_D4, StellarityNoises.MAIN_ISLAND_N4, 4)
 		))
-			mainIslandD.add(islandD._3(), new HolderHolder(context.register(islandD._1(), square(
+			mainIslandD.add(islandD._3(), new HolderHolder(context.register(islandD._1(),
 				noise(noises.getOrThrow(islandD._2()), 1, 0).add(noise(noises.getOrThrow(islandD._2()), 0.95, 0).mul(-1)
-				).mul(345)
-			))));
+				).abs()
+			)));
 
 		var mainIslandAvg = densityFunction(context.register(MAIN_ISLAND_AVG,
 			add(
-				add(
-					add(
-						add(mainIslandD.get(1), mainIslandD.get(2)),
-						add(mainIslandD.get(3), mainIslandD.get(4))
-					),
-					add(
-						add(mainIslandD.get(5), mainIslandD.get(6)),
-						add(mainIslandD.get(7), mainIslandD.get(8))
-					)
-				),
-				add(add(
-						add(mainIslandD.get(9), mainIslandD.get(10)),
-						add(mainIslandD.get(11), mainIslandD.get(12))
-					),
-					add(
-						add(mainIslandD.get(13), mainIslandD.get(14)),
-						add(mainIslandD.get(15), mainIslandD.get(16)
-						)
-					)
-				)
-			).mul(0.0625f)
+				add(mainIslandD.get(1), mainIslandD.get(2)),
+				add(mainIslandD.get(3), mainIslandD.get(4))
+			).mul(0.25f)
 		));
 
 		context.register(MAIN_ISLAND_3D_NOISE, cache(new BlendedNoise(0.25, 0.25, 80, 160, 4)));
 		context.register(MAIN_ISLAND_END_ISLAND_EXTRA_SIZE, cache(endOuterIslands().add(0.3f)));
-		var farlandsTaper = densityFunction(context.register(MAIN_ISLAND_FARLANDS_TAPER, spline(spline(splineCoord(mainIslandAvg), List.of(
-			splinePoint(0.4f, -0.5f, 0),
-			splinePoint(0.65f, -0.5f, 0),
-			splinePoint(1.05f, 0, 0)
-		)))));
 		context.register(MAIN_ISLAND_SHAPER_1, new NoiseFunction(
 			noises.getOrThrow(StellarityNoises.MAIN_ISLAND_SHAPER_2),
 			2, 1,
@@ -177,17 +131,18 @@ public interface StellarityDensityFunctions {
 		).mul(2));
 		var mcShiftX = densityFunction(densityFunctions, NoiseRouterData.SHIFT_X);
 		var mcShiftZ = densityFunction(densityFunctions, NoiseRouterData.SHIFT_Z);
+		var distanceToZero = distanceToPoint(Vec3i.ZERO, DistanceMetric.EUCLIDEAN);
 		var climateContinents = densityFunction(context.register(CLIMATE_CONTINENTS, cache(rangeChoice(
-			mainIslandAvg, -1000000, 1.05f,
+			distanceToZero, 0, 700,
 			constant(-2), new NoiseFunction(
 				noises.getOrThrow(StellarityNoises.CLIMATE_CONTINENTALNESS), 0.2, 0,
 				mcShiftX, zero(), mcShiftZ
 			)
 		))));
 		var climateErosion = densityFunction(context.register(CLIMATE_EROSION, cache(rangeChoice(
-			mainIslandAvg, -1000000, 0.45f,
+			distanceToZero, 0, 650,
 			constant(-2), rangeChoice(
-				mainIslandAvg, 0.45f, 1.05f,
+				distanceToZero, 650, 700,
 				constant(2), new NoiseFunction(
 					noises.getOrThrow(StellarityNoises.CLIMATE_EROSION), 0.2, 0,
 					mcShiftX, zero(), mcShiftZ
@@ -434,27 +389,43 @@ public interface StellarityDensityFunctions {
 		).add(-0.2f).mul(0.1111111f)));
 
 		context.register(FINAL_DENSITY, rangeChoice(
-			mainIslandAvg, -1000000, 0.45f,
+			distanceToZero, 0, 650,
 			mainIslandIsland,
 			add(
-				add(
-					min(slopedCheese, caveNoodle),
-					farlandsTaper
-				),
-				clamp(beardifier(), -0.15f, 1)
+				min(slopedCheese, caveNoodle),
+				spline(spline(splineCoord(distanceToZero), List.of(
+					splinePoint(700, -0.5f, 0),
+					splinePoint(1000, 0f, 0)
+				)))
 			)
+		).add(beardifier()));
+
+		context.register(NULLSCAPE_COMPAT_FINAL_DENSITY, add(
+			lerp(
+				spline(spline(
+					splineCoord(densityFunction(FAKE_DENSITY_FUNCTIONS.getOrThrow("nullscape", "distance_from_origin"))),
+					List.of(splinePoint(200, 0, 0), splinePoint(950, 0, 0), splinePoint(1050, 0, 1))
+				)),
+				upscale(mainIslandIsland, UpscaleFunction.Mode.INTERPOLATE_LINEAR, 8, UpscaleFunction.Mode.INTERPOLATE_LINEAR, 4),
+				squeeze(upscale(
+					blendDensity(
+						mul(
+							gradient(Direction.Axis.Y, TilingMode.CLAMP_TO_EDGE, 4, 32, 0, 1),
+							// sub the original add+sub
+							mul(
+								gradient(Direction.Axis.Y, TilingMode.CLAMP_TO_EDGE, 256, 304, 1, 0),
+								densityFunction(FAKE_DENSITY_FUNCTIONS.getOrThrow("nullscape", "sloped_cheese")).add(0.5f)
+							).sub(0.265625f)
+						).sub(0.234375f)
+					), UpscaleFunction.Mode.INTERPOLATE_LINEAR, 8, UpscaleFunction.Mode.INTERPOLATE_LINEAR, 4
+				).mul(0.64f))
+			),
+			clamp(beardifier(), -0.15f, 1)
 		));
 
-		context.register(NULLSCAPE_COMPAT_CLIMATE_DEPTH, cache(rangeChoice(
-			gradient(Direction.Axis.Y, TilingMode.CLAMP_TO_EDGE, 0, 256, 0, 256), 0, 24,
-			constant(2), max(
-				rangeChoice(
-					gradient(Direction.Axis.Y, TilingMode.CLAMP_TO_EDGE, 0, 384, 0, 384),
-					0, 4, constant(40),
-					densityFunction(FAKE_DENSITY_FUNCTIONS, "nullscape", "depth")
-				),
-				densityFunction(FAKE_DENSITY_FUNCTIONS, "nullscape", "void/emergency_exit")
-			)
-		)));
+		context.register(NULLSCAPE_COMPAT_INITIAL_DENSITY, quarterNegative(mul(
+			densityFunction(FAKE_DENSITY_FUNCTIONS.getOrThrow("nullscape", "base/depth")),
+			cache(densityFunction(FAKE_DENSITY_FUNCTIONS.getOrThrow("nullscape", "base/factor")))
+		)).mul(4));
 	}
 }

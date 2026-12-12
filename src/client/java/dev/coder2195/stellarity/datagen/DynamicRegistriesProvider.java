@@ -26,7 +26,6 @@ public class DynamicRegistriesProvider extends FabricDynamicRegistryProvider {
 
 	public static final HashMap<ResourceKey<?>, ResourceCondition[]> RESOURCE_CONDITION_MAP = new HashMap<>() {{
 		ResourceCondition[] nullscapeCheck = {ResourceConditions.tagsPopulated(TagKey.create(BLOCK, Stellarity.id("nullscape", "amethyst_cut")))};
-		put(StellarityDensityFunctions.NULLSCAPE_COMPAT_CLIMATE_DEPTH, nullscapeCheck);
 		put(StellarityDensityFunctions.NULLSCAPE_COMPAT_FINAL_DENSITY, nullscapeCheck);
 		put(StellarityDensityFunctions.NULLSCAPE_COMPAT_INITIAL_DENSITY, nullscapeCheck);
 	}};

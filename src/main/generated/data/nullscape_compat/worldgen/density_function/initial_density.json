@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:tags_populated",
+      "registry": "minecraft:block",
+      "values": [
+        "nullscape:amethyst_cut"
+      ]
+    }
+  ],
+  "type": "minecraft:mul",
+  "left": {
+    "type": "minecraft:quarter_negative",
+    "input": {
+      "type": "minecraft:mul",
+      "left": "nullscape:base/depth",
+      "right": {
+        "type": "minecraft:cache",
+        "input": "nullscape:base/factor"
+      }
+    }
+  },
+  "right": 4.0
+}

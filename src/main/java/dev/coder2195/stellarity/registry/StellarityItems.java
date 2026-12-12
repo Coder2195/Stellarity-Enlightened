@@ -5,6 +5,7 @@ import dev.coder2195.stellarity.Stellarity;
 import dev.coder2195.stellarity.consume_effect.*;
 import dev.coder2195.stellarity.item.*;
 import dev.coder2195.stellarity.tags.StellarityItemTags;
+import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
