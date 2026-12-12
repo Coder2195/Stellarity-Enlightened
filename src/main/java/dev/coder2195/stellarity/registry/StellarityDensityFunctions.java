@@ -131,16 +131,16 @@ public interface StellarityDensityFunctions {
 		var mcShiftZ = densityFunction(densityFunctions, NoiseRouterData.SHIFT_Z);
 		var distanceToZero = distanceToPoint(Vec3i.ZERO, DistanceMetric.EUCLIDEAN);
 		var climateContinents = densityFunction(context.register(CLIMATE_CONTINENTS, cache(rangeChoice(
-			distanceToZero, 0, 925,
+			distanceToZero, 0, 1000,
 			constant(-2), new NoiseFunction(
 				noises.getOrThrow(StellarityNoises.CLIMATE_CONTINENTALNESS), 0.2, 0,
 				mcShiftX, zero(), mcShiftZ
 			)
 		))));
 		var climateErosion = densityFunction(context.register(CLIMATE_EROSION, cache(rangeChoice(
-			distanceToZero, 0, 850,
+			distanceToZero, 0, 950,
 			constant(-2), rangeChoice(
-				distanceToZero, 850, 925,
+				distanceToZero, 950, 1000,
 				constant(2), new NoiseFunction(
 					noises.getOrThrow(StellarityNoises.CLIMATE_EROSION), 0.2, 0,
 					mcShiftX, zero(), mcShiftZ
