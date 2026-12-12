@@ -754,9 +754,9 @@ public interface StellarityBiomes {
 		return ResourceKey.create(Registries.BIOME, Stellarity.id(id));
 	}
 
-	ResourceKey<Biome> SHADOWLANDS = nullscapeId("shadowlands");
-	ResourceKey<Biome> CRYSTAL_PEAKS = nullscapeId("crystal_peaks");
-	ResourceKey<Biome> VOID_BARRENS = nullscapeId("void_barrens");
+	ResourceKey<Biome> NULLSCAPE_SHADOWLANDS = nullscapeId("shadowlands");
+	ResourceKey<Biome> NULLSCAPE_CRYSTAL_PEAKS = nullscapeId("crystal_peaks");
+	ResourceKey<Biome> NULLSCAPE_VOID_BARRENS = nullscapeId("void_barrens");
 
 	private static ResourceKey<Biome> nullscapeId(String id) {
 		return ResourceKey.create(Registries.BIOME, Stellarity.id("nullscape", id));

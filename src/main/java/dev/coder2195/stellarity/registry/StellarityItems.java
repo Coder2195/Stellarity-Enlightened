@@ -5,7 +5,6 @@ import dev.coder2195.stellarity.Stellarity;
 import dev.coder2195.stellarity.consume_effect.*;
 import dev.coder2195.stellarity.item.*;
 import dev.coder2195.stellarity.tags.StellarityItemTags;
-import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -510,6 +509,8 @@ public interface StellarityItems {
 	Item THE_END = register(StellarityItemIds.THE_END, SpiritDagger::new,  new Item.Properties().sword(StellarityToolMaterials.THE_END, 3, -2f));
 
 	Item DRAGONBLADE = register(StellarityItemIds.DRAGONBLADE, Dragonblade::new, Dragonblade.PROPERTIES);
+	// finish starless scythe
+	Item STARLESS_SCYTHE = register(StellarityItemIds.STARLESS_SCYTHE, new Item.Properties().stacksTo(1));
 
 
 

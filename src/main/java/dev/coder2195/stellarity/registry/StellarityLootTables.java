@@ -807,7 +807,7 @@ public interface StellarityLootTables {
 				.add(item(PITCHER_POD))
 			).withPool(pool().setRolls(num(0, 1))
 				.add(item(DIAMOND_HOE).apply(damage(0.3f, 0.79f)))
-				// TODO: starless scythe
+				.add(item(STARLESS_SCYTHE).setQuality(1).apply(damage(0.3f, 0.79f)))
 				.add(item(GOLDEN_AXE).apply(damage(0.3f, 0.79f)))
 			).withPool(pool().add(item(SHEARS).apply(damage(0.33f, 0.7f))))
 			.withPool(pool().setRolls(num(-2, 1)).add(item(BOOK).apply(enchant(enchantments, Enchantments.FEATHER_FALLING, Enchantments.EFFICIENCY))))

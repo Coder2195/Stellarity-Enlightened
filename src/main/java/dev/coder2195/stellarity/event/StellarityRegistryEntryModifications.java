@@ -8,17 +8,19 @@ import dev.coder2195.stellarity.mixin.accessor.NoiseSettingsAccessor;
 import dev.coder2195.stellarity.util.WorldgenData;
 import net.fabricmc.fabric.api.event.registry.DynamicRegistrySetupCallback;
 import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.TheEndBiomeSource;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.NoiseRouter;
 import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
+import net.minecraft.world.level.levelgen.densityfunction.DensityFunctions;
 import net.minecraft.world.level.levelgen.material.MaterialRules;
 import org.jspecify.annotations.Nullable;
+
+import java.util.Objects;
 
 import static dev.coder2195.stellarity.registry.StellarityDensityFunctions.*;
 
@@ -35,7 +37,7 @@ public class StellarityRegistryEntryModifications {
 	public static @Nullable DensityFunction nullscapeFinalDensity;
 	public static @Nullable NoiseRouter endNoiseRouter;
 	public static @Nullable ChunkGenerator chunkGenerator;
-	public static @Nullable Registry<Biome> biomeRegistry;
+	public static @Nullable RegistryAccess postBiomeRegistries;
 	public static @Nullable NoiseGeneratorSettings cachedNoiseSettings;
 	public static boolean surfaceRulesDone = false;
 	public static int lastBiomeAdded = 100;
@@ -55,8 +57,8 @@ public class StellarityRegistryEntryModifications {
 		routerAccessor.stellarity$setRidges(ridges);
 
 		boolean usedNullscape = nullscapeFinalDensity != null && nullscapeInitialDensity != null;
-		routerAccessor.stellarity$setChunkSurfaceLevel(nullscapeInitialDensity == null ? initialDensity : nullscapeInitialDensity);
-		routerAccessor.stellarity$setFinalDensity(nullscapeFinalDensity == null ? finalDensity : nullscapeFinalDensity);
+		routerAccessor.stellarity$setChunkSurfaceLevel(nullscapeInitialDensity == null ? Objects.requireNonNullElse(initialDensity, DensityFunctions.constant(1f)) : nullscapeInitialDensity);
+		routerAccessor.stellarity$setFinalDensity(nullscapeFinalDensity == null ? Objects.requireNonNullElse(finalDensity, DensityFunctions.constant(1f)) : nullscapeFinalDensity);
 
 		Stellarity.LOGGER.info("MERGED! This is an important checkpoint as it could corrupt worlds without it. Used Nullscape: {}", usedNullscape);
 	}
@@ -119,8 +121,8 @@ public class StellarityRegistryEntryModifications {
 
 						generatorSettingsAccessor.stellarity$setMaterialRule(Holder.direct(
 							MaterialRules.sequence(
-								WorldgenData.stellarityMaterialRules(registryView.asRegistryAccess().lookupOrThrow(Registries.BIOME)),
-								WorldgenData.vanillaMaterialRules(registryView.asRegistryAccess().lookupOrThrow(Registries.BIOME)),
+								WorldgenData.stellarityMaterialRules(registryView.asRegistryAccess()),
+								WorldgenData.vanillaMaterialRules(registryView.asRegistryAccess()),
 								generatorSettings.materialRule().value()
 							)
 						));
@@ -144,14 +146,14 @@ public class StellarityRegistryEntryModifications {
 				if (!id.equals(LevelStem.END.identifier())) return;
 
 				chunkGenerator = levelStem.generator();
-				if (biomeRegistry != null) {
-					((ChunkGeneratorAccessor) chunkGenerator).stellarity$setBiomeSource(Stellarity.hasBiolith() ? TheEndBiomeSource.create(biomeRegistry) : WorldgenData.stellarityBiomeSource(biomeRegistry, nullscapeBiomes));
+				if (postBiomeRegistries != null) {
+					((ChunkGeneratorAccessor) chunkGenerator).stellarity$setBiomeSource(Stellarity.hasBiolith() ? TheEndBiomeSource.create(postBiomeRegistries.lookupOrThrow(Registries.BIOME)) : WorldgenData.stellarityBiomeSource(postBiomeRegistries, nullscapeBiomes));
 					Stellarity.LOGGER.info("adding biomes (level stem)");
 				}
 			});
 
-			registryView.registerEntryAdded(Registries.BIOME, (i, id, biome) -> {
-				biomeRegistry = registryView.asRegistryAccess().lookupOrThrow(Registries.BIOME);
+			registryView.registerEntryAdded(Registries.BIOME, (i, id, _) -> {
+				postBiomeRegistries = registryView.asRegistryAccess();
 
 				if (i < lastBiomeAdded) {
 					nullscapeBiomes = false;
@@ -164,7 +166,7 @@ public class StellarityRegistryEntryModifications {
 				}
 
 				if (chunkGenerator != null) {
-					((ChunkGeneratorAccessor) chunkGenerator).stellarity$setBiomeSource(Stellarity.hasBiolith() ? TheEndBiomeSource.create(biomeRegistry) : WorldgenData.stellarityBiomeSource(biomeRegistry, nullscapeBiomes));
+					((ChunkGeneratorAccessor) chunkGenerator).stellarity$setBiomeSource(Stellarity.hasBiolith() ? TheEndBiomeSource.create(postBiomeRegistries.lookupOrThrow(Registries.BIOME)) : WorldgenData.stellarityBiomeSource(postBiomeRegistries, nullscapeBiomes));
 
 					Stellarity.LOGGER.info("adding biomes (biome registry)");
 				}
@@ -174,8 +176,8 @@ public class StellarityRegistryEntryModifications {
 						//noinspection DataFlowIssue
 						var cachedNoiseSettingsAccessor = (NoiseGeneratorSettingsAccessor) (Object) cachedNoiseSettings;
 						cachedNoiseSettingsAccessor.stellarity$setMaterialRule(Holder.direct(MaterialRules.sequence(
-							WorldgenData.stellarityMaterialRules(registryView.asRegistryAccess().lookupOrThrow(Registries.BIOME)),
-							WorldgenData.vanillaMaterialRules(registryView.asRegistryAccess().lookupOrThrow(Registries.BIOME)),
+							WorldgenData.stellarityMaterialRules(registryView.asRegistryAccess()),
+							WorldgenData.vanillaMaterialRules(registryView.asRegistryAccess()),
 							cachedNoiseSettings.materialRule().value()
 						)));
 						Stellarity.LOGGER.info("biome registry is mature for surface rules (biome)");

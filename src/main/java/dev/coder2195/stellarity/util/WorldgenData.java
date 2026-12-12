@@ -1,11 +1,10 @@
 package dev.coder2195.stellarity.util;
 
 import com.mojang.datafixers.util.Pair;
-import dev.coder2195.stellarity.Stellarity;
 import dev.coder2195.stellarity.registry.StellarityNoises;
 import dev.coder2195.stellarity.util.tuple.Tuple2;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderGetter;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
@@ -28,721 +27,19 @@ import static net.minecraft.world.level.block.Blocks.*;
 import static net.minecraft.world.level.levelgen.material.MaterialRules.*;
 
 public interface WorldgenData {
-	static ResourceKey<Biome> nullscapeBiome(String id) {
-		return ResourceKey.create(Registries.BIOME, Stellarity.id("nullscape", id));
-	}
-
-	List<Tuple2<ResourceKey<Biome>, Climate.ParameterPoint>> PARAMETER_POINTS = List.<Tuple2<ResourceKey<Biome>, Climate.ParameterPoint>>of(new Tuple2<>(HALLOWED_TUNDRA, new Climate.ParameterPoint(
-			span(-1f, -0.405f),
-			span(-1f, 1f),
-			span(-1.2f, -0.725f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(THE_HALLOW, new Climate.ParameterPoint(
-			span(-0.405f, 0.48f),
-			span(-1f, 1f),
-			span(-1.2f, -0.725f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(PRISMATIC_DUNES, new Climate.ParameterPoint(
-			span(0.48f, 1f),
-			span(-1f, 1f),
-			span(-1.2f, -0.725f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(FROZEN_SPIKES, new Climate.ParameterPoint(
-			span(-1f, -0.405f),
-			span(-1f, 1f),
-			span(-0.725f, -0.15f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-1f, -0.05f),
-			0
-		)),
-		new Tuple2<>(END_BARRENS, new Climate.ParameterPoint(
-			span(-0.405f, -0.15f),
-			span(-1f, 0.265f),
-			span(-0.725f, -0.15f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(
-			span(-0.405f, 0.2f),
-			span(0.265f, 1f),
-			span(-0.725f, -0.15f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-1f, -0.05f),
-			0
-		)),
-		new Tuple2<>(END_BARRENS, new Climate.ParameterPoint(
-			span(-0.15f, 0.2f),
-			span(-1f, -0.47000000000000003f),
-			span(-0.725f, -0.15f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(ENDER_WASTES, new Climate.ParameterPoint(
-			span(-0.15f, 0.2f),
-			span(-0.47000000000000003f, 0.265f),
-			span(-0.725f, -0.15f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(END_BARRENS, new Climate.ParameterPoint(
-			span(0.2f, 0.48f),
-			span(-1f, -0.47000000000000003f),
-			span(-0.725f, -0.15f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-1f, -0.05f),
-			0
-		)),
-		new Tuple2<>(ENDER_WASTES, new Climate.ParameterPoint(
-			span(0.2f, 0.48f),
-			span(-0.47000000000000003f, -0.19f),
-			span(-0.725f, -0.15f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(ENDER_WASTES, new Climate.ParameterPoint(
-			span(0.2f, 0.48f),
-			span(-0.19f, 0.265f),
-			span(-0.725f, -0.15f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-1f, -0.05f),
-			0
-		)),
-		new Tuple2<>(CRYSTAL_CRAGS, new Climate.ParameterPoint(
-			span(0.2f, 0.48f),
-			span(0.265f, 0.685f),
-			span(-0.725f, -0.15f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(
-			span(0.2f, 1f),
-			span(0.685f, 1f),
-			span(-0.725f, -0.15f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(FIERY_HILLS, new Climate.ParameterPoint(
-			span(0.48f, 1f),
-			span(-1f, 0.265f),
-			span(-0.725f, -0.15f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(
-			span(0.48f, 1f),
-			span(0.265f, 1f),
-			span(-0.725f, -0.15f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(FROZEN_SHRUBLAND, new Climate.ParameterPoint(
-			span(-1f, -0.405f),
-			span(-1f, 0.045f),
-			span(-0.15f, 1f),
-			span(-1f, 0.545f),
-			span(0f, 0f),
-			span(-1f, -0.05f),
-			0
-		)),
-		new Tuple2<>(FROZEN_SHRUBLAND, new Climate.ParameterPoint(
-			span(-1f, -0.405f),
-			span(0.045f, 0.265f),
-			span(-0.15f, 1f),
-			span(-1f, -0.065f),
-			span(0f, 0f),
-			span(-1f, -0.26666668f),
-			0
-		)),
-		new Tuple2<>(FROSTED_VALLEY, new Climate.ParameterPoint(
-			span(-1f, -0.405f),
-			span(0.265f, 1f),
-			span(-0.15f, 1f),
-			span(-1f, 0.545f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(END_HIGHLANDS, new Climate.ParameterPoint(
-			span(-0.405f, 0.2f),
-			span(-1f, 0.265f),
-			span(-0.15f, 1f),
-			span(-1f, -0.065f),
-			span(0f, 0f),
-			span(-1f, -0.26666668f),
-			0
-		)),
-		new Tuple2<>(AMETHYST_FOREST, new Climate.ParameterPoint(
-			span(-0.405f, 0.48f),
-			span(0.265f, 1f),
-			span(-0.15f, 1f),
-			span(-1f, -0.065f),
-			span(0f, 0f),
-			span(-1f, -0.26666668f),
-			0
-		)),
-		new Tuple2<>(END_HIGHLANDS, new Climate.ParameterPoint(
-			span(0.2f, 0.48f),
-			span(-1f, 0.045f),
-			span(-0.15f, 1f),
-			span(-1f, -0.065f),
-			span(0f, 0f),
-			span(-1f, -0.26666668f),
-			0
-		)),
-		new Tuple2<>(AMETHYST_FOREST, new Climate.ParameterPoint(
-			span(0.2f, 0.48f),
-			span(0.045f, 1f),
-			span(-0.15f, 1f),
-			span(-1f, -0.065f),
-			span(0f, 0f),
-			span(-1f, -0.26666668f),
-			0
-		)),
-		new Tuple2<>(ENDLESS_DUNES, new Climate.ParameterPoint(
-			span(0.48f, 1f),
-			span(-1f, 1f),
-			span(-0.15f, 1f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(FROSTED_VALLEY, new Climate.ParameterPoint(
-			span(-1f, -0.405f),
-			span(0.045f, 1f),
-			span(-0.15f, 1f),
-			span(-0.065f, 0.545f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(END_WILDS, new Climate.ParameterPoint(
-			span(-0.405f, 0.48f),
-			span(-1f, -0.19f),
-			span(-0.15f, 1f),
-			span(-0.065f, 0.545f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(END_WILDS, new Climate.ParameterPoint(
-			span(-0.405f, 0.2f),
-			span(-0.19f, 0.045f),
-			span(-0.15f, 1f),
-			span(-0.065f, 0.545f),
-			span(0f, 0f),
-			span(-1f, -0.05f),
-			0
-		)),
-		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(
-			span(-0.405f, 0.48f),
-			span(0.045f, 0.265f),
-			span(-0.15f, 1f),
-			span(-0.065f, 0.545f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(
-			span(-0.405f, -0.15f),
-			span(0.265f, 1f),
-			span(-0.15f, 1f),
-			span(-0.065f, 0.545f),
-			span(0f, 0f),
-			span(-1f, -0.05f),
-			0
-		)),
-		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(
-			span(-0.15f, 0.48f),
-			span(0.265f, 0.685f),
-			span(-0.15f, 1f),
-			span(-0.065f, 0.545f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(
-			span(-0.15f, 0.2f),
-			span(0.685f, 1f),
-			span(-0.15f, 1f),
-			span(-0.065f, 0.545f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(END_SHRUBLAND, new Climate.ParameterPoint(
-			span(0.2f, 0.48f),
-			span(-0.19f, 0.045f),
-			span(-0.15f, 1f),
-			span(-0.065f, 0.545f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(
-			span(0.2f, 0.48f),
-			span(0.685f, 1f),
-			span(-0.15f, 1f),
-			span(-0.065f, 0.545f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(FROZEN_MARSH, new Climate.ParameterPoint(
-			span(-1f, -0.405f),
-			span(-1f, 1f),
-			span(-0.15f, 1f),
-			span(0.545f, 1f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(ASHFALL_DELTAS, new Climate.ParameterPoint(
-			span(-0.405f, 0.48f),
-			span(-1f, -0.19f),
-			span(-0.15f, 1f),
-			span(0.545f, 1f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(WARPED_MARSH, new Climate.ParameterPoint(
-			span(-0.405f, 0.48f),
-			span(-0.19f, 0.265f),
-			span(-0.15f, 1f),
-			span(0.545f, 1f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(WARPED_MARSH, new Climate.ParameterPoint(
-			span(-0.405f, -0.15f),
-			span(0.265f, 0.685f),
-			span(-0.15f, 1f),
-			span(0.545f, 1f),
-			span(0f, 0f),
-			span(-1f, -0.05f),
-			0
-		)),
-		new Tuple2<>(PRISMARINE_FOREST, new Climate.ParameterPoint(
-			span(-0.405f, 0.48f),
-			span(0.685f, 1f),
-			span(-0.15f, 1f),
-			span(0.545f, 1f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(PRISMARINE_FOREST, new Climate.ParameterPoint(
-			span(-0.15f, 0.48f),
-			span(0.265f, 1f),
-			span(-0.15f, 1f),
-			span(0.545f, 1f),
-			span(0f, 0f),
-			span(-1f, 1f),
-			0
-		)),
-		new Tuple2<>(FROZEN_SHRUBLAND, new Climate.ParameterPoint(
-			span(-1f, -0.405f),
-			span(0.045f, 0.265f),
-			span(-0.15f, 1f),
-			span(-1f, -0.375f),
-			span(0f, 0f),
-			span(-0.26666668f, -0.05f),
-			0
-		)),
-		new Tuple2<>(END_HIGHLANDS, new Climate.ParameterPoint(
-			span(-0.405f, 0.48f),
-			span(-1f, 0.045f),
-			span(-0.15f, 1f),
-			span(-1f, -0.375f),
-			span(0f, 0f),
-			span(-0.26666668f, 1f),
-			0
-		)),
-		new Tuple2<>(END_HIGHLANDS, new Climate.ParameterPoint(
-			span(-0.405f, 0.2f),
-			span(0.045f, 0.265f),
-			span(-0.15f, 1f),
-			span(-1f, -0.375f),
-			span(0f, 0f),
-			span(-0.26666668f, -0.05f),
-			0
-		)),
-		new Tuple2<>(AMETHYST_FOREST, new Climate.ParameterPoint(
-			span(-0.405f, 0.48f),
-			span(0.265f, 1f),
-			span(-0.15f, 1f),
-			span(-1f, -0.375f),
-			span(0f, 0f),
-			span(-0.26666668f, 1f),
-			0
-		)),
-		new Tuple2<>(AMETHYST_FOREST, new Climate.ParameterPoint(
-			span(0.2f, 0.48f),
-			span(0.045f, 1f),
-			span(-0.15f, 1f),
-			span(-1f, -0.375f),
-			span(0f, 0f),
-			span(-0.26666668f, 1f),
-			0
-		)),
-		new Tuple2<>(FROSTED_VALLEY, new Climate.ParameterPoint(
-			span(-1f, -0.405f),
-			span(0.045f, 1f),
-			span(-0.15f, 1f),
-			span(-0.375f, 0.545f),
-			span(0f, 0f),
-			span(-0.26666668f, 1f),
-			0
-		)),
-		new Tuple2<>(END_WILDS, new Climate.ParameterPoint(
-			span(-0.405f, 0.48f),
-			span(-1f, -0.19f),
-			span(-0.15f, 1f),
-			span(-0.375f, 0.545f),
-			span(0f, 0f),
-			span(-0.26666668f, 0.05f),
-			0
-		)),
-		new Tuple2<>(END_WILDS, new Climate.ParameterPoint(
-			span(-0.405f, 0.2f),
-			span(-0.19f, 0.045f),
-			span(-0.15f, 1f),
-			span(-0.375f, 0.545f),
-			span(0f, 0f),
-			span(-0.26666668f, -0.05f),
-			0
-		)),
-		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(
-			span(-0.405f, 0.48f),
-			span(0.045f, 0.265f),
-			span(-0.15f, 1f),
-			span(-0.375f, 0.545f),
-			span(0f, 0f),
-			span(-0.26666668f, 0.05f),
-			0
-		)),
-		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(
-			span(-0.405f, -0.15f),
-			span(0.265f, 1f),
-			span(-0.15f, 1f),
-			span(-0.375f, 0.545f),
-			span(0f, 0f),
-			span(-0.26666668f, -0.05f),
-			0
-		)),
-		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(
-			span(-0.15f, 0.48f),
-			span(0.265f, 0.685f),
-			span(-0.15f, 1f),
-			span(-0.375f, 0.545f),
-			span(0f, 0f),
-			span(-0.26666668f, 0.05f),
-			0
-		)),
-		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(
-			span(-0.15f, 0.2f),
-			span(0.685f, 1f),
-			span(-0.15f, 1f),
-			span(-0.375f, 0.545f),
-			span(0f, 0f),
-			span(-0.26666668f, 0.05f),
-			0
-		)),
-		new Tuple2<>(END_SHRUBLAND, new Climate.ParameterPoint(
-			span(0.2f, 0.48f),
-			span(-0.19f, 0.045f),
-			span(-0.15f, 1f),
-			span(-0.375f, 0.545f),
-			span(0f, 0f),
-			span(-0.26666668f, 0.05f),
-			0
-		)),
-		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(
-			span(0.2f, 0.48f),
-			span(0.685f, 1f),
-			span(-0.15f, 1f),
-			span(-0.375f, 0.545f),
-			span(0f, 0f),
-			span(-0.26666668f, 0.05f),
-			0
-		)),
-		new Tuple2<>(FLESH_TUNDRA, new Climate.ParameterPoint(
-			span(-1f, -0.405f),
-			span(-1f, -0.19f),
-			span(-0.725f, -0.15f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-0.05f, 1f),
-			0
-		)),
-		new Tuple2<>(FROZEN_SPIKES, new Climate.ParameterPoint(
-			span(-1f, -0.405f),
-			span(-0.19f, 1f),
-			span(-0.725f, -0.15f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-0.05f, 1f),
-			0
-		)),
-		new Tuple2<>(END_BARRENS, new Climate.ParameterPoint(
-			span(-0.405f, -0.15f),
-			span(0.265f, 0.685f),
-			span(-0.725f, -0.15f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-0.05f, 1f),
-			0
-		)),
-		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(
-			span(-0.405f, -0.15f),
-			span(0.685f, 1f),
-			span(-0.725f, -0.15f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-0.05f, 1f),
-			0
-		)),
-		new Tuple2<>(CRYSTAL_CRAGS, new Climate.ParameterPoint(
-			span(-0.15f, 0.2f),
-			span(0.265f, 1f),
-			span(-0.725f, -0.15f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-0.05f, 1f),
-			0
-		)),
-		new Tuple2<>(ENDER_WASTES, new Climate.ParameterPoint(
-			span(0.2f, 0.48f),
-			span(-1f, -0.19f),
-			span(-0.725f, -0.15f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-0.05f, 1f),
-			0
-		)),
-		new Tuple2<>(CRYSTAL_CRAGS, new Climate.ParameterPoint(
-			span(0.2f, 0.48f),
-			span(-0.19f, 0.685f),
-			span(-0.725f, -0.15f),
-			span(-1f, 1f),
-			span(0f, 0f),
-			span(-0.05f, 1f),
-			0
-		)),
-		new Tuple2<>(FROZEN_SHRUBLAND, new Climate.ParameterPoint(
-			span(-1f, -0.405f),
-			span(-1f, 0.045f),
-			span(-0.15f, 1f),
-			span(-1f, -0.375f),
-			span(0f, 0f),
-			span(-0.05f, 1f),
-			0
-		)),
-		new Tuple2<>(FROSTED_VALLEY, new Climate.ParameterPoint(
-			span(-1f, -0.405f),
-			span(0.045f, 1f),
-			span(-0.15f, 1f),
-			span(-1f, 0.545f),
-			span(0f, 0f),
-			span(-0.05f, 1f),
-			0
-		)),
-		new Tuple2<>(AMETHYST_FOREST, new Climate.ParameterPoint(
-			span(-0.405f, 0.48f),
-			span(0.045f, 1f),
-			span(-0.15f, 1f),
-			span(-1f, -0.375f),
-			span(0f, 0f),
-			span(-0.05f, 1f),
-			0
-		)),
-		new Tuple2<>(FLESH_TUNDRA, new Climate.ParameterPoint(
-			span(-1f, -0.405f),
-			span(-1f, -0.19f),
-			span(-0.15f, 1f),
-			span(-0.375f, 0.545f),
-			span(0f, 0f),
-			span(-0.05f, 0.05f),
-			0
-		)),
-		new Tuple2<>(FROSTED_VALLEY, new Climate.ParameterPoint(
-			span(-1f, -0.405f),
-			span(-0.19f, 1f),
-			span(-0.15f, 1f),
-			span(-0.375f, 0.545f),
-			span(0f, 0f),
-			span(-0.05f, 0.05f),
-			0
-		)),
-		new Tuple2<>(END_SHRUBLAND, new Climate.ParameterPoint(
-			span(-0.405f, 0.48f),
-			span(-0.19f, 0.045f),
-			span(-0.15f, 1f),
-			span(-0.375f, 0.545f),
-			span(0f, 0f),
-			span(-0.05f, 0.05f),
-			0
-		)),
-		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(
-			span(-0.405f, 0.48f),
-			span(0.265f, 0.685f),
-			span(-0.15f, 1f),
-			span(-0.375f, 0.545f),
-			span(0f, 0f),
-			span(-0.05f, 0.05f),
-			0
-		)),
-		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(
-			span(-0.405f, 0.2f),
-			span(0.685f, 1f),
-			span(-0.15f, 1f),
-			span(-0.375f, 0.545f),
-			span(0f, 0f),
-			span(-0.05f, 0.05f),
-			0
-		)),
-		new Tuple2<>(PRISMARINE_FOREST, new Climate.ParameterPoint(
-			span(-0.405f, 0.48f),
-			span(0.265f, 1f),
-			span(-0.15f, 1f),
-			span(0.545f, 1f),
-			span(0f, 0f),
-			span(-0.05f, 1f),
-			0
-		)),
-		new Tuple2<>(FROZEN_SHRUBLAND, new Climate.ParameterPoint(
-			span(-1f, -0.405f),
-			span(-1f, 0.045f),
-			span(-0.15f, 1f),
-			span(-0.375f, -0.065f),
-			span(0f, 0f),
-			span(0.05f, 1f),
-			0
-		)),
-		new Tuple2<>(END_HIGHLANDS, new Climate.ParameterPoint(
-			span(-0.405f, 0.48f),
-			span(-1f, 0.045f),
-			span(-0.15f, 1f),
-			span(-0.375f, -0.065f),
-			span(0f, 0f),
-			span(0.05f, 1f),
-			0
-		)),
-		new Tuple2<>(AMETHYST_FOREST, new Climate.ParameterPoint(
-			span(-0.405f, 0.48f),
-			span(0.045f, 1f),
-			span(-0.15f, 1f),
-			span(-0.375f, -0.065f),
-			span(0f, 0f),
-			span(0.05f, 1f),
-			0
-		)),
-		new Tuple2<>(FLESH_TUNDRA, new Climate.ParameterPoint(
-			span(-1f, -0.405f),
-			span(-1f, -0.19f),
-			span(-0.15f, 1f),
-			span(-0.065f, 0.545f),
-			span(0f, 0f),
-			span(0.05f, 1f),
-			0
-		)),
-		new Tuple2<>(FROSTED_VALLEY, new Climate.ParameterPoint(
-			span(-1f, -0.405f),
-			span(-0.19f, 1f),
-			span(-0.15f, 1f),
-			span(-0.065f, 0.545f),
-			span(0f, 0f),
-			span(0.05f, 1f),
-			0
-		)),
-		new Tuple2<>(END_SHRUBLAND, new Climate.ParameterPoint(
-			span(-0.405f, 0.48f),
-			span(-0.19f, 0.045f),
-			span(-0.15f, 1f),
-			span(-0.065f, 0.545f),
-			span(0f, 0f),
-			span(0.05f, 1f),
-			0
-		)),
-		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(
-			span(-0.405f, 0.48f),
-			span(0.265f, 0.685f),
-			span(-0.15f, 1f),
-			span(-0.065f, 0.545f),
-			span(0f, 0f),
-			span(0.05f, 1f),
-			0
-		)),
-		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(
-			span(-0.405f, 0.2f),
-			span(0.685f, 1f),
-			span(-0.15f, 1f),
-			span(-0.065f, 0.545f),
-			span(0f, 0f),
-			span(0.05f, 1f),
-			0
-		)),
-		new Tuple2<>(THE_END, new Climate.ParameterPoint(
-			point(0),
-			point(0),
-			point(-2),
-			point(-2),
-			span(-2, 2),
-			point(0),
-			0
-		))
-	);
-
-	List<Tuple2<ResourceKey<Biome>, Climate.ParameterPoint>> NULLSCAPE_PARAMETER_POINTS = List.<Tuple2<ResourceKey<Biome>, Climate.ParameterPoint>>of(
-		new Tuple2<>(HALLOWED_TUNDRA, new Climate.ParameterPoint(span(-1f, -0.405f), span(-1f, 1f), span(-1.2f, -0.725f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+	List<Tuple2<ResourceKey<Biome>, Climate.ParameterPoint>> PARAMETER_POINTS = List.<Tuple2<ResourceKey<Biome>, Climate.ParameterPoint>>of(new Tuple2<>(HALLOWED_TUNDRA, new Climate.ParameterPoint(span(-1f, -0.405f), span(-1f, 1f), span(-1.2f, -0.725f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
 		new Tuple2<>(THE_HALLOW, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(-1f, 1f), span(-1.2f, -0.725f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
 		new Tuple2<>(PRISMATIC_DUNES, new Climate.ParameterPoint(span(0.48f, 1f), span(-1f, 1f), span(-1.2f, -0.725f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
 		new Tuple2<>(FROZEN_SPIKES, new Climate.ParameterPoint(span(-1f, -0.405f), span(-1f, 1f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, -0.05f), 0)),
-		new Tuple2<>(VOID_BARRENS, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(-1f, -0.19f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
-		new Tuple2<>(END_BARRENS, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(-0.19f, 0.265f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
-		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(0.265f, 1f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, -0.05f), 0)),
+		new Tuple2<>(END_BARRENS, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(-1f, 0.265f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(-0.405f, 0.2f), span(0.265f, 1f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, -0.05f), 0)),
 		new Tuple2<>(END_BARRENS, new Climate.ParameterPoint(span(-0.15f, 0.2f), span(-1f, -0.47000000000000003f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
 		new Tuple2<>(ENDER_WASTES, new Climate.ParameterPoint(span(-0.15f, 0.2f), span(-0.47000000000000003f, 0.265f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
-		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(-0.15f, 0.2f), span(0.265f, 0.685f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, -0.05f), 0)),
-		new Tuple2<>(CRYSTAL_PEAKS, new Climate.ParameterPoint(span(-0.15f, 0.48f), span(0.685f, 1f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
 		new Tuple2<>(END_BARRENS, new Climate.ParameterPoint(span(0.2f, 0.48f), span(-1f, -0.47000000000000003f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, -0.05f), 0)),
 		new Tuple2<>(ENDER_WASTES, new Climate.ParameterPoint(span(0.2f, 0.48f), span(-0.47000000000000003f, -0.19f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
 		new Tuple2<>(ENDER_WASTES, new Climate.ParameterPoint(span(0.2f, 0.48f), span(-0.19f, 0.265f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, -0.05f), 0)),
-		new Tuple2<>(CRYSTAL_PEAKS, new Climate.ParameterPoint(span(0.2f, 0.48f), span(0.265f, 1f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(CRYSTAL_CRAGS, new Climate.ParameterPoint(span(0.2f, 0.48f), span(0.265f, 0.685f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(0.2f, 1f), span(0.685f, 1f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
 		new Tuple2<>(FIERY_HILLS, new Climate.ParameterPoint(span(0.48f, 1f), span(-1f, 0.265f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
 		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(0.48f, 1f), span(0.265f, 1f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
 		new Tuple2<>(FROZEN_SHRUBLAND, new Climate.ParameterPoint(span(-1f, -0.405f), span(-1f, 0.045f), span(-0.15f, 1f), span(-1f, 0.545f), span(0f, 0f), span(-1f, -0.05f), 0)),
@@ -754,12 +51,95 @@ public interface WorldgenData {
 		new Tuple2<>(AMETHYST_FOREST, new Climate.ParameterPoint(span(0.2f, 0.48f), span(0.045f, 1f), span(-0.15f, 1f), span(-1f, -0.065f), span(0f, 0f), span(-1f, -0.26666668f), 0)),
 		new Tuple2<>(ENDLESS_DUNES, new Climate.ParameterPoint(span(0.48f, 1f), span(-1f, 1f), span(-0.15f, 1f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
 		new Tuple2<>(FROSTED_VALLEY, new Climate.ParameterPoint(span(-1f, -0.405f), span(0.045f, 1f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, 1f), 0)),
-		new Tuple2<>(SHADOWLANDS, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(-1f, -0.19f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(END_WILDS, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(-1f, -0.19f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, 1f), 0)),
 		new Tuple2<>(END_WILDS, new Climate.ParameterPoint(span(-0.405f, 0.2f), span(-0.19f, 0.045f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, -0.05f), 0)),
 		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(0.045f, 0.265f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, 1f), 0)),
 		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(0.265f, 1f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, -0.05f), 0)),
-		new Tuple2<>(SHADOWLANDS, new Climate.ParameterPoint(span(-0.15f, 0.48f), span(-1f, -0.47000000000000003f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, 1f), 0)),
-		new Tuple2<>(SHADOWLANDS, new Climate.ParameterPoint(span(-0.15f, 0.2f), span(-0.47000000000000003f, -0.19f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, -0.05f), 0)),
+		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(span(-0.15f, 0.48f), span(0.265f, 0.685f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(-0.15f, 0.2f), span(0.685f, 1f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(END_SHRUBLAND, new Climate.ParameterPoint(span(0.2f, 0.48f), span(-0.19f, 0.045f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(span(0.2f, 0.48f), span(0.685f, 1f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(FROZEN_MARSH, new Climate.ParameterPoint(span(-1f, -0.405f), span(-1f, 1f), span(-0.15f, 1f), span(0.545f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(ASHFALL_DELTAS, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(-1f, -0.19f), span(-0.15f, 1f), span(0.545f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(WARPED_MARSH, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(-0.19f, 0.265f), span(-0.15f, 1f), span(0.545f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(WARPED_MARSH, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(0.265f, 0.685f), span(-0.15f, 1f), span(0.545f, 1f), span(0f, 0f), span(-1f, -0.05f), 0)),
+		new Tuple2<>(PRISMARINE_FOREST, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(0.685f, 1f), span(-0.15f, 1f), span(0.545f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(PRISMARINE_FOREST, new Climate.ParameterPoint(span(-0.15f, 0.48f), span(0.265f, 1f), span(-0.15f, 1f), span(0.545f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(FROZEN_SHRUBLAND, new Climate.ParameterPoint(span(-1f, -0.405f), span(0.045f, 0.265f), span(-0.15f, 1f), span(-1f, -0.375f), span(0f, 0f), span(-0.26666668f, -0.05f), 0)),
+		new Tuple2<>(END_HIGHLANDS, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(-1f, 0.045f), span(-0.15f, 1f), span(-1f, -0.375f), span(0f, 0f), span(-0.26666668f, 1f), 0)),
+		new Tuple2<>(END_HIGHLANDS, new Climate.ParameterPoint(span(-0.405f, 0.2f), span(0.045f, 0.265f), span(-0.15f, 1f), span(-1f, -0.375f), span(0f, 0f), span(-0.26666668f, -0.05f), 0)),
+		new Tuple2<>(AMETHYST_FOREST, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(0.265f, 1f), span(-0.15f, 1f), span(-1f, -0.375f), span(0f, 0f), span(-0.26666668f, 1f), 0)),
+		new Tuple2<>(AMETHYST_FOREST, new Climate.ParameterPoint(span(0.2f, 0.48f), span(0.045f, 1f), span(-0.15f, 1f), span(-1f, -0.375f), span(0f, 0f), span(-0.26666668f, 1f), 0)),
+		new Tuple2<>(FROSTED_VALLEY, new Climate.ParameterPoint(span(-1f, -0.405f), span(0.045f, 1f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, 1f), 0)),
+		new Tuple2<>(END_WILDS, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(-1f, -0.19f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, 0.05f), 0)),
+		new Tuple2<>(END_WILDS, new Climate.ParameterPoint(span(-0.405f, 0.2f), span(-0.19f, 0.045f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, -0.05f), 0)),
+		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(0.045f, 0.265f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, 0.05f), 0)),
+		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(0.265f, 1f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, -0.05f), 0)),
+		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(span(-0.15f, 0.48f), span(0.265f, 0.685f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, 0.05f), 0)),
+		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(-0.15f, 0.2f), span(0.685f, 1f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, 0.05f), 0)),
+		new Tuple2<>(END_SHRUBLAND, new Climate.ParameterPoint(span(0.2f, 0.48f), span(-0.19f, 0.045f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, 0.05f), 0)),
+		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(span(0.2f, 0.48f), span(0.685f, 1f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, 0.05f), 0)),
+		new Tuple2<>(FLESH_TUNDRA, new Climate.ParameterPoint(span(-1f, -0.405f), span(-1f, -0.19f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-0.05f, 1f), 0)),
+		new Tuple2<>(FROZEN_SPIKES, new Climate.ParameterPoint(span(-1f, -0.405f), span(-0.19f, 1f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-0.05f, 1f), 0)),
+		new Tuple2<>(END_BARRENS, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(0.265f, 0.685f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-0.05f, 1f), 0)),
+		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(0.685f, 1f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-0.05f, 1f), 0)),
+		new Tuple2<>(CRYSTAL_CRAGS, new Climate.ParameterPoint(span(-0.15f, 0.2f), span(0.265f, 1f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-0.05f, 1f), 0)),
+		new Tuple2<>(ENDER_WASTES, new Climate.ParameterPoint(span(0.2f, 0.48f), span(-1f, -0.19f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-0.05f, 1f), 0)),
+		new Tuple2<>(CRYSTAL_CRAGS, new Climate.ParameterPoint(span(0.2f, 0.48f), span(-0.19f, 0.685f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-0.05f, 1f), 0)),
+		new Tuple2<>(FROZEN_SHRUBLAND, new Climate.ParameterPoint(span(-1f, -0.405f), span(-1f, 0.045f), span(-0.15f, 1f), span(-1f, -0.375f), span(0f, 0f), span(-0.05f, 1f), 0)),
+		new Tuple2<>(FROSTED_VALLEY, new Climate.ParameterPoint(span(-1f, -0.405f), span(0.045f, 1f), span(-0.15f, 1f), span(-1f, 0.545f), span(0f, 0f), span(-0.05f, 1f), 0)),
+		new Tuple2<>(AMETHYST_FOREST, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(0.045f, 1f), span(-0.15f, 1f), span(-1f, -0.375f), span(0f, 0f), span(-0.05f, 1f), 0)),
+		new Tuple2<>(FLESH_TUNDRA, new Climate.ParameterPoint(span(-1f, -0.405f), span(-1f, -0.19f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.05f, 0.05f), 0)),
+		new Tuple2<>(FROSTED_VALLEY, new Climate.ParameterPoint(span(-1f, -0.405f), span(-0.19f, 1f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.05f, 0.05f), 0)),
+		new Tuple2<>(END_SHRUBLAND, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(-0.19f, 0.045f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.05f, 0.05f), 0)),
+		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(0.265f, 0.685f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.05f, 0.05f), 0)),
+		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(-0.405f, 0.2f), span(0.685f, 1f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.05f, 0.05f), 0)),
+		new Tuple2<>(PRISMARINE_FOREST, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(0.265f, 1f), span(-0.15f, 1f), span(0.545f, 1f), span(0f, 0f), span(-0.05f, 1f), 0)),
+		new Tuple2<>(FROZEN_SHRUBLAND, new Climate.ParameterPoint(span(-1f, -0.405f), span(-1f, 0.045f), span(-0.15f, 1f), span(-0.375f, -0.065f), span(0f, 0f), span(0.05f, 1f), 0)),
+		new Tuple2<>(END_HIGHLANDS, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(-1f, 0.045f), span(-0.15f, 1f), span(-0.375f, -0.065f), span(0f, 0f), span(0.05f, 1f), 0)),
+		new Tuple2<>(AMETHYST_FOREST, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(0.045f, 1f), span(-0.15f, 1f), span(-0.375f, -0.065f), span(0f, 0f), span(0.05f, 1f), 0)),
+		new Tuple2<>(FLESH_TUNDRA, new Climate.ParameterPoint(span(-1f, -0.405f), span(-1f, -0.19f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(0.05f, 1f), 0)),
+		new Tuple2<>(FROSTED_VALLEY, new Climate.ParameterPoint(span(-1f, -0.405f), span(-0.19f, 1f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(0.05f, 1f), 0)),
+		new Tuple2<>(END_SHRUBLAND, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(-0.19f, 0.045f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(0.05f, 1f), 0)),
+		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(0.265f, 0.685f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(0.05f, 1f), 0)),
+		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(-0.405f, 0.2f), span(0.685f, 1f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(0.05f, 1f), 0)),
+		new Tuple2<>(THE_END, new Climate.ParameterPoint(point(0), point(0), point(-2), point(-2), span(-2, 2), point(0), 0)),
+		new Tuple2<>(THE_VOID, new Climate.ParameterPoint(point(0), point(0), point(-2), point(2), span(-2, 2), point(0), 0))
+	);
+
+	List<Tuple2<ResourceKey<Biome>, Climate.ParameterPoint>> NULLSCAPE_PARAMETER_POINTS = List.<Tuple2<ResourceKey<Biome>, Climate.ParameterPoint>>of(
+		new Tuple2<>(HALLOWED_TUNDRA, new Climate.ParameterPoint(span(-1f, -0.405f), span(-1f, 1f), span(-1.2f, -0.725f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(THE_HALLOW, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(-1f, 1f), span(-1.2f, -0.725f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(PRISMATIC_DUNES, new Climate.ParameterPoint(span(0.48f, 1f), span(-1f, 1f), span(-1.2f, -0.725f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(FROZEN_SPIKES, new Climate.ParameterPoint(span(-1f, -0.405f), span(-1f, 1f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, -0.05f), 0)),
+		new Tuple2<>(NULLSCAPE_VOID_BARRENS, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(-1f, -0.19f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(END_BARRENS, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(-0.19f, 0.265f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(0.265f, 1f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, -0.05f), 0)),
+		new Tuple2<>(END_BARRENS, new Climate.ParameterPoint(span(-0.15f, 0.2f), span(-1f, -0.47000000000000003f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(ENDER_WASTES, new Climate.ParameterPoint(span(-0.15f, 0.2f), span(-0.47000000000000003f, 0.265f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(-0.15f, 0.2f), span(0.265f, 0.685f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, -0.05f), 0)),
+		new Tuple2<>(NULLSCAPE_CRYSTAL_PEAKS, new Climate.ParameterPoint(span(-0.15f, 0.48f), span(0.685f, 1f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(END_BARRENS, new Climate.ParameterPoint(span(0.2f, 0.48f), span(-1f, -0.47000000000000003f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, -0.05f), 0)),
+		new Tuple2<>(ENDER_WASTES, new Climate.ParameterPoint(span(0.2f, 0.48f), span(-0.47000000000000003f, -0.19f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(ENDER_WASTES, new Climate.ParameterPoint(span(0.2f, 0.48f), span(-0.19f, 0.265f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, -0.05f), 0)),
+		new Tuple2<>(NULLSCAPE_CRYSTAL_PEAKS, new Climate.ParameterPoint(span(0.2f, 0.48f), span(0.265f, 1f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(FIERY_HILLS, new Climate.ParameterPoint(span(0.48f, 1f), span(-1f, 0.265f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(0.48f, 1f), span(0.265f, 1f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(FROZEN_SHRUBLAND, new Climate.ParameterPoint(span(-1f, -0.405f), span(-1f, 0.045f), span(-0.15f, 1f), span(-1f, 0.545f), span(0f, 0f), span(-1f, -0.05f), 0)),
+		new Tuple2<>(FROZEN_SHRUBLAND, new Climate.ParameterPoint(span(-1f, -0.405f), span(0.045f, 0.265f), span(-0.15f, 1f), span(-1f, -0.065f), span(0f, 0f), span(-1f, -0.26666668f), 0)),
+		new Tuple2<>(FROSTED_VALLEY, new Climate.ParameterPoint(span(-1f, -0.405f), span(0.265f, 1f), span(-0.15f, 1f), span(-1f, 0.545f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(END_HIGHLANDS, new Climate.ParameterPoint(span(-0.405f, 0.2f), span(-1f, 0.265f), span(-0.15f, 1f), span(-1f, -0.065f), span(0f, 0f), span(-1f, -0.26666668f), 0)),
+		new Tuple2<>(AMETHYST_FOREST, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(0.265f, 1f), span(-0.15f, 1f), span(-1f, -0.065f), span(0f, 0f), span(-1f, -0.26666668f), 0)),
+		new Tuple2<>(END_HIGHLANDS, new Climate.ParameterPoint(span(0.2f, 0.48f), span(-1f, 0.045f), span(-0.15f, 1f), span(-1f, -0.065f), span(0f, 0f), span(-1f, -0.26666668f), 0)),
+		new Tuple2<>(AMETHYST_FOREST, new Climate.ParameterPoint(span(0.2f, 0.48f), span(0.045f, 1f), span(-0.15f, 1f), span(-1f, -0.065f), span(0f, 0f), span(-1f, -0.26666668f), 0)),
+		new Tuple2<>(ENDLESS_DUNES, new Climate.ParameterPoint(span(0.48f, 1f), span(-1f, 1f), span(-0.15f, 1f), span(-1f, 1f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(FROSTED_VALLEY, new Climate.ParameterPoint(span(-1f, -0.405f), span(0.045f, 1f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(NULLSCAPE_SHADOWLANDS, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(-1f, -0.19f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(END_WILDS, new Climate.ParameterPoint(span(-0.405f, 0.2f), span(-0.19f, 0.045f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, -0.05f), 0)),
+		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(0.045f, 0.265f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(0.265f, 1f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, -0.05f), 0)),
+		new Tuple2<>(NULLSCAPE_SHADOWLANDS, new Climate.ParameterPoint(span(-0.15f, 0.48f), span(-1f, -0.47000000000000003f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, 1f), 0)),
+		new Tuple2<>(NULLSCAPE_SHADOWLANDS, new Climate.ParameterPoint(span(-0.15f, 0.2f), span(-0.47000000000000003f, -0.19f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, -0.05f), 0)),
 		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(span(-0.15f, 0.48f), span(0.265f, 0.685f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, 1f), 0)),
 		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(-0.15f, 0.2f), span(0.685f, 1f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, 1f), 0)),
 		new Tuple2<>(END_WILDS, new Climate.ParameterPoint(span(0.2f, 0.48f), span(-0.47000000000000003f, -0.19f), span(-0.15f, 1f), span(-0.065f, 0.545f), span(0f, 0f), span(-1f, 1f), 0)),
@@ -777,12 +157,12 @@ public interface WorldgenData {
 		new Tuple2<>(AMETHYST_FOREST, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(0.265f, 1f), span(-0.15f, 1f), span(-1f, -0.375f), span(0f, 0f), span(-0.26666668f, 1f), 0)),
 		new Tuple2<>(AMETHYST_FOREST, new Climate.ParameterPoint(span(0.2f, 0.48f), span(0.045f, 1f), span(-0.15f, 1f), span(-1f, -0.375f), span(0f, 0f), span(-0.26666668f, 1f), 0)),
 		new Tuple2<>(FROSTED_VALLEY, new Climate.ParameterPoint(span(-1f, -0.405f), span(0.045f, 1f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, 1f), 0)),
-		new Tuple2<>(SHADOWLANDS, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(-1f, -0.19f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, 0.05f), 0)),
+		new Tuple2<>(NULLSCAPE_SHADOWLANDS, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(-1f, -0.19f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, 0.05f), 0)),
 		new Tuple2<>(END_WILDS, new Climate.ParameterPoint(span(-0.405f, 0.2f), span(-0.19f, 0.045f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, -0.05f), 0)),
 		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(span(-0.405f, 0.48f), span(0.045f, 0.265f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, 0.05f), 0)),
 		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(0.265f, 1f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, -0.05f), 0)),
-		new Tuple2<>(SHADOWLANDS, new Climate.ParameterPoint(span(-0.15f, 0.48f), span(-1f, -0.47000000000000003f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, 0.05f), 0)),
-		new Tuple2<>(SHADOWLANDS, new Climate.ParameterPoint(span(-0.15f, 0.2f), span(-0.47000000000000003f, -0.19f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, -0.05f), 0)),
+		new Tuple2<>(NULLSCAPE_SHADOWLANDS, new Climate.ParameterPoint(span(-0.15f, 0.48f), span(-1f, -0.47000000000000003f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, 0.05f), 0)),
+		new Tuple2<>(NULLSCAPE_SHADOWLANDS, new Climate.ParameterPoint(span(-0.15f, 0.2f), span(-0.47000000000000003f, -0.19f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, -0.05f), 0)),
 		new Tuple2<>(END_MIDLANDS, new Climate.ParameterPoint(span(-0.15f, 0.48f), span(0.265f, 0.685f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, 0.05f), 0)),
 		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(-0.15f, 0.2f), span(0.685f, 1f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, 0.05f), 0)),
 		new Tuple2<>(END_WILDS, new Climate.ParameterPoint(span(0.2f, 0.48f), span(-0.47000000000000003f, -0.19f), span(-0.15f, 1f), span(-0.375f, 0.545f), span(0f, 0f), span(-0.26666668f, 0.05f), 0)),
@@ -792,7 +172,7 @@ public interface WorldgenData {
 		new Tuple2<>(FROZEN_SPIKES, new Climate.ParameterPoint(span(-1f, -0.405f), span(-0.19f, 1f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-0.05f, 1f), 0)),
 		new Tuple2<>(END_BARRENS, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(0.265f, 0.685f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-0.05f, 1f), 0)),
 		new Tuple2<>(THE_NEST, new Climate.ParameterPoint(span(-0.405f, -0.15f), span(0.685f, 1f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-0.05f, 1f), 0)),
-		new Tuple2<>(CRYSTAL_PEAKS, new Climate.ParameterPoint(span(-0.15f, 0.48f), span(0.265f, 1f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-0.05f, 1f), 0)),
+		new Tuple2<>(NULLSCAPE_CRYSTAL_PEAKS, new Climate.ParameterPoint(span(-0.15f, 0.48f), span(0.265f, 1f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-0.05f, 1f), 0)),
 		new Tuple2<>(ENDER_WASTES, new Climate.ParameterPoint(span(0.2f, 0.48f), span(-1f, -0.19f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-0.05f, 1f), 0)),
 		new Tuple2<>(CRYSTAL_CRAGS, new Climate.ParameterPoint(span(0.2f, 0.48f), span(-0.19f, 0.265f), span(-0.725f, -0.15f), span(-1f, 1f), span(0f, 0f), span(-0.05f, 1f), 0)),
 		new Tuple2<>(FROZEN_SHRUBLAND, new Climate.ParameterPoint(span(-1f, -0.405f), span(-1f, 0.045f), span(-0.15f, 1f), span(-1f, -0.375f), span(0f, 0f), span(-0.05f, 1f), 0)),
@@ -836,7 +216,8 @@ public interface WorldgenData {
 	};
 
 
-	static MaterialRule stellarityMaterialRules(HolderGetter<Biome> biomes) {
+	static MaterialRule stellarityMaterialRules(RegistryAccess registries) {
+		var biomes = registries.lookupOrThrow(Registries.BIOME);
 		return sequence(
 			ifTrue(isBiome(biomes, END_WILDS, END_SHRUBLAND), WILDS_DIRT_SEQUENCE),
 			ifTrue(isBiome(biomes, FROZEN_SHRUBLAND),
@@ -988,7 +369,8 @@ public interface WorldgenData {
 		);
 	}
 
-	static MaterialRule vanillaMaterialRules(HolderGetter<Biome> biomes) {
+	static MaterialRule vanillaMaterialRules(RegistryAccess registries) {
+		var biomes = registries.lookupOrThrow(Registries.BIOME);
 
 		return sequence(
 			ifTrue(isBiome(biomes, END_MIDLANDS), WorldgenData.WILDS_DIRT_SEQUENCE),
@@ -1017,7 +399,8 @@ public interface WorldgenData {
 		);
 	}
 
-	static MultiNoiseBiomeSource stellarityBiomeSource(HolderGetter<Biome> biomes, boolean hasNullscape) {
+	static MultiNoiseBiomeSource stellarityBiomeSource(RegistryAccess registries, boolean hasNullscape) {
+		var biomes = registries.lookupOrThrow(Registries.BIOME);
 		List<Pair<Climate.ParameterPoint, Holder<Biome>>> biomePoints = new ArrayList<>();
 
 		var points = hasNullscape ? NULLSCAPE_PARAMETER_POINTS : PARAMETER_POINTS;

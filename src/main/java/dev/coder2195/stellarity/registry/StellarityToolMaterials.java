@@ -3,7 +3,6 @@ package dev.coder2195.stellarity.registry;
 import dev.coder2195.stellarity.Stellarity;
 import dev.coder2195.stellarity.tags.StellarityBlockTags;
 import dev.coder2195.stellarity.tags.StellarityItemTags;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -45,4 +44,6 @@ public interface StellarityToolMaterials {
 				.withModifierAdded(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(Stellarity.id("dragonblade"), 0.3, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
 		}
 	};
+
+	ToolMaterial STARLESS_SCYTHE = new ToolMaterial(StellarityBlockTags.EMPTY, 1232, 1, 5, 15,StellarityItemTags.EMPTY);
 }
