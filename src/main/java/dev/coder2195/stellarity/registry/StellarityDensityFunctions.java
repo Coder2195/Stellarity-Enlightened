@@ -107,9 +107,9 @@ public interface StellarityDensityFunctions {
 			)));
 
 		context.register(MAIN_ISLAND_AVG, add(
-				add(mainIslandD.get(1), mainIslandD.get(2)),
-				add(mainIslandD.get(3), mainIslandD.get(4))
-			).mul(0.25f));
+			add(mainIslandD.get(1), mainIslandD.get(2)),
+			add(mainIslandD.get(3), mainIslandD.get(4))
+		).mul(0.25f));
 
 		context.register(MAIN_ISLAND_3D_NOISE, cache(new BlendedNoise(0.25, 0.25, 80, 160, 4)));
 		context.register(MAIN_ISLAND_END_ISLAND_EXTRA_SIZE, cache(endOuterIslands().add(0.3f)));
