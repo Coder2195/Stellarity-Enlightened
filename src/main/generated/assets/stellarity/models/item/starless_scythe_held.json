@@ -1,0 +1,6 @@
+{
+  "parent": "stellarity:item/template_large_weapon",
+  "textures": {
+    "layer0": "stellarity:item/starless_scythe_held"
+  }
+}

@@ -5,7 +5,7 @@
       {
         "model": {
           "type": "minecraft:model",
-          "model": "stellarity:item/dragonblade_3d"
+          "model": "stellarity:item/dragonblade_held"
         },
         "when": [
           "firstperson_lefthand",

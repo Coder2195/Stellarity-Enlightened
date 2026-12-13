@@ -45,5 +45,5 @@ public interface StellarityToolMaterials {
 		}
 	};
 
-	ToolMaterial STARLESS_SCYTHE = new ToolMaterial(StellarityBlockTags.EMPTY, 1232, 1, 5, 15,StellarityItemTags.EMPTY);
+	ToolMaterial STARLESS_SCYTHE = new ToolMaterial(StellarityBlockTags.EMPTY, 1232, 0.9f, 0, 15,StellarityItemTags.EMPTY);
 }

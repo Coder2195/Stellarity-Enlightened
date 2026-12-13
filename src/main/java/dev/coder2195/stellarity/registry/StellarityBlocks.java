@@ -515,7 +515,7 @@ public interface StellarityBlocks {
 		Stellarity.LOGGER.info("Registering Stellarity Blocks");
 		BlockTransformerHelper.registerHoe(BlockTransformer.BlockTransformData.builder(BlockPredicate.matchesBlocks(ROOTED_ENDER_DIRT), Blocks.ROOTED_DIRT).sound(SoundEvents.HOE_TILL).loot(BuiltInLootTables.TILL_ROOTED_DIRT).dropStrategy(BlockTransformer.DropStrategy.CLICKED_FACE).build());
 		BlockTransformerHelper.registerTilling(COARSE_ENDER_DIRT, ENDER_DIRT);
-		BlockTransformerHelper.registerTilling(new Block[]{ENDER_DIRT, ENDER_GRASS_BLOCK, COARSE_ENDER_DIRT}, ENDER_DIRT_PATH);
+		BlockTransformerHelper.registerFlattening(new Block[]{ENDER_DIRT, ENDER_GRASS_BLOCK, COARSE_ENDER_DIRT}, ENDER_DIRT_PATH);
 
 		for (var pair : List.of(
 			new Tuple2<>(AMETHYII_LOG, STRIPPED_AMETHYII_LOG),

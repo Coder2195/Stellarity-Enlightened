@@ -1,7 +1,7 @@
 {
 	"textures": {
-		"particle": "stellarity:item/dragonblade_3d",
-		"2": "stellarity:item/dragonblade_3d"
+		"particle": "stellarity:item/dragonblade_held",
+		"2": "stellarity:item/dragonblade_held"
 	},
 	"elements": [
 		{

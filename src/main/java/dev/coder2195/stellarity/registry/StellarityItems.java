@@ -509,8 +509,7 @@ public interface StellarityItems {
 	Item THE_END = register(StellarityItemIds.THE_END, SpiritDagger::new,  new Item.Properties().sword(StellarityToolMaterials.THE_END, 3, -2f));
 
 	Item DRAGONBLADE = register(StellarityItemIds.DRAGONBLADE, Dragonblade::new, Dragonblade.PROPERTIES);
-	// finish starless scythe
-	Item STARLESS_SCYTHE = register(StellarityItemIds.STARLESS_SCYTHE, new Item.Properties().stacksTo(1));
+	Item STARLESS_SCYTHE = register(StellarityItemIds.STARLESS_SCYTHE, StarlessScythe::new, StarlessScythe.PROPERTIES);
 
 
 
@@ -755,7 +754,7 @@ public interface StellarityItems {
 		put(CHAMPION_LEGGINGS, 0xA87CC4);
 //		put(PRISMEMBER, 0xFF76D0);
 		put(STELLAR_STRIKER, 0xFFF593);
-//		put(STARLESS_SCYTHE, 0xFFD70C);
+		put(STARLESS_SCYTHE, 0xFFD70C);
 //		put(SLAYER_CROSSBOW, TextColor.GOLD.getValue());
 //		put(HARVESTER, 0x4BC6FF);
 //		put(ANCIENT_WOODEN_SWORD, TextColor.WHITE.getValue());

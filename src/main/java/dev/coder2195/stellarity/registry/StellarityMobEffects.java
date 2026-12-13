@@ -18,7 +18,7 @@ public interface StellarityMobEffects {
 	Holder<MobEffect> VOIDED = register("voided", new VoidedEffect());
 	Holder<MobEffect> JINX = register("jinx", MobEffectAccessor.create(MobEffectCategory.HARMFUL, 0x3A0052, StellarityParticleTypes.JINX).addAttributeModifier(Attributes.ARMOR, Stellarity.id("effect.jinx"), -0.2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
-	Holder<MobEffect> BRITTLE = register("brittle", MobEffectAccessor.create(MobEffectCategory.HARMFUL, 0xddddff));
+	Holder<MobEffect> BRITTLE = register("brittle", new BrittleEffect(MobEffectCategory.HARMFUL, 0xddddff));
 	Holder<MobEffect> CREATIVE_SHOCK = register("creative_shock", MobEffectAccessor.create(MobEffectCategory.HARMFUL, 0xFD3DB5, StellarityParticleTypes.CREATIVE_SHOCK));
 	Holder<MobEffect> FROSTBURN = register("frostburn", new FrostburnEffect());
 	Holder<MobEffect> PRISMATIC_INFERNO = register("prismatic_inferno", new PrismaticInfernoEffect());

@@ -20,6 +20,7 @@ public interface StellarityDamageTypes {
 	ResourceKey<DamageType> BLOOM = id("bloom");
 	ResourceKey<DamageType> SPIRIT_SLASH = id("spirit_slash");
 	ResourceKey<DamageType> DRAGONBLADE_PUNCH = id("dragonblade_punch");
+	ResourceKey<DamageType> STARLESS_SCYTHE = id("starless_scythe");
 
 	static void bootstrap(BootstrapContext<DamageType> context) {
 		context.register(StellarityDamageTypes.BRITTLE, new DamageType("stellarity.brittle", DamageScaling.NEVER, 0.1f, DamageEffects.FREEZING));
@@ -32,6 +33,7 @@ public interface StellarityDamageTypes {
 		context.register(StellarityDamageTypes.BLOOM, new DamageType("stellarity.bloom", DamageScaling.NEVER, 0.1f));
 		context.register(StellarityDamageTypes.SPIRIT_SLASH, new DamageType("stellarity.spirit_slash", DamageScaling.NEVER, 0.1f));
 		context.register(StellarityDamageTypes.DRAGONBLADE_PUNCH, new DamageType("stellarity.dragonblade_punch", DamageScaling.NEVER, 0.1f));
+		context.register(StellarityDamageTypes.STARLESS_SCYTHE, new DamageType("stellarity.starless_scythe", DamageScaling.NEVER, 0.1f));
 	}
 
 	private static ResourceKey<DamageType> id(String id) {

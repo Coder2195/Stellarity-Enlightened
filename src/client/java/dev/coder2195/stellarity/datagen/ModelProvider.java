@@ -16,7 +16,6 @@ import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.renderer.item.properties.select.DisplayContext;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.data.BlockFamily;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Block;
@@ -272,14 +271,18 @@ public class ModelProvider extends FabricModelProvider {
 			generators.generateBow(bow);
 			generators.createFlatItemModel(bow, ModelTemplates.BOW);
 		}
+		
+		generators.createFlatItemModel(STARLESS_SCYTHE, "_held", TEMPLATE_LARGE_WEAPON);
+		for (var item : List.of(DRAGONBLADE, STARLESS_SCYTHE)) {
+			generators.createFlatItemModel(item, ModelTemplates.FLAT_HANDHELD_ITEM);
+			generators.itemModelOutput.accept(item, ItemModelUtils.select(new DisplayContext(), ItemModelUtils.plainModel(
+				ModelLocationUtils.getModelLocation(item)), ItemModelUtils.when(
+				List.of(
+					ItemDisplayContext.FIRST_PERSON_LEFT_HAND, ItemDisplayContext.FIRST_PERSON_RIGHT_HAND, ItemDisplayContext.THIRD_PERSON_LEFT_HAND, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
+				), ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(item, "_held"))
+			)));
+		}
 
-		generators.itemModelOutput.accept(DRAGONBLADE, ItemModelUtils.select(new DisplayContext(), ItemModelUtils.plainModel(
-			ModelLocationUtils.getModelLocation(DRAGONBLADE)), ItemModelUtils.when(
-			List.of(
-				ItemDisplayContext.FIRST_PERSON_LEFT_HAND, ItemDisplayContext.FIRST_PERSON_RIGHT_HAND, ItemDisplayContext.THIRD_PERSON_LEFT_HAND, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
-			), ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(DRAGONBLADE, "_3d"))
-		)));
-		generators.createFlatItemModel(DRAGONBLADE, ModelTemplates.FLAT_HANDHELD_ITEM);
 
 		generators.declareCustomModelItem(SHULKER_BODY);
 		generators.generateFishingRod(FISHER_OF_VOIDS);
@@ -322,6 +325,7 @@ public class ModelProvider extends FabricModelProvider {
 	public static final ModelTemplate ITEM_FRAME_TEMPLATE = create("template_item_frame", TEXTURE_SLOT_WOOD, TextureSlot.BACK);
 	public static final ModelTemplate SHIELD_TEMPLATE = createItem("shield");
 	public static final ModelTemplate SHIELD_BLOCKING_TEMPLATE = createItem("shield_blocking");
+	public static final ModelTemplate TEMPLATE_LARGE_WEAPON = createStellarityItem("template_large_weapon", TextureSlot.LAYER0);
 
 
 	private static ModelTemplate create(final TextureSlot... slots) {
@@ -329,18 +333,19 @@ public class ModelProvider extends FabricModelProvider {
 	}
 
 	private static ModelTemplate create(final String id, final TextureSlot... slots) {
-		return new ModelTemplate(Optional.of(Identifier.withDefaultNamespace("block/" + id)), Optional.empty(), slots);
+		return new ModelTemplate(Optional.of(Stellarity.mcId("block/" + id)), Optional.empty(), slots);
 	}
 
 	private static ModelTemplate createItem(final String id, final TextureSlot... slots) {
-		return new ModelTemplate(Optional.of(Identifier.withDefaultNamespace("item/" + id)), Optional.empty(), slots);
+		return new ModelTemplate(Optional.of(Stellarity.mcId("item/" + id)), Optional.empty(), slots);
 	}
 
-	private static ModelTemplate createItem(final String id, final String suffix, final TextureSlot... slots) {
-		return new ModelTemplate(Optional.of(Identifier.withDefaultNamespace("item/" + id)), Optional.of(suffix), slots);
+	private static ModelTemplate createStellarityItem(final String id, final TextureSlot... slots) {
+		return new ModelTemplate(Optional.of(Stellarity.id("item/" + id)), Optional.empty(), slots);
 	}
+	
 
 	private static ModelTemplate create(final String id, final String suffix, final TextureSlot... slots) {
-		return new ModelTemplate(Optional.of(Identifier.withDefaultNamespace("block/" + id)), Optional.of(suffix), slots);
+		return new ModelTemplate(Optional.of(Stellarity.mcId("block/" + id)), Optional.of(suffix), slots);
 	}
 }
