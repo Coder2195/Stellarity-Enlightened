@@ -257,7 +257,7 @@ public class Spirit extends Entity {
 
 			victims.add(entity);
 			entity.hurtServer(serverLevel, damageSource, damage);
-			if (maxSlownessTicks > 20) entity.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, random.nextInt(20, maxSlownessTicks), 3));
+			if (maxSlownessTicks > 20) entity.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, random.nextInt(20, maxSlownessTicks), 3), owner);
 			entity.setRemainingFireTicks(entity.getRemainingFireTicks() + fireTicks);
 			// in livingentity usual knockback
 			var directionVector = position.subtract(entity.position()).with(Direction.Axis.Y, 0).normalize();

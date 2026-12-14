@@ -2,11 +2,13 @@ package dev.coder2195.stellarity.item;
 
 import dev.coder2195.stellarity.Stellarity;
 import dev.coder2195.stellarity.registry.StellarityEntityTypes;
+import dev.coder2195.stellarity.registry.StellarityMobEffects;
 import net.minecraft.core.particles.DustColorTransitionOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Rarity;
@@ -35,7 +37,7 @@ public class BookOfJinx extends Spellbook {
 		if (!(level instanceof ServerLevel serverLevel)) return InteractionResult.SUCCESS;
 		castSpell(serverLevel, player);
 
-		var cloud = StellarityEntityTypes.POTION_CLOUD.create(level, EntitySpawnReason.SPAWN_ITEM_USE);
+		var cloud = StellarityEntityTypes.SIZED_MOVING_AREA_EFFECT_CLOUD.create(level, EntitySpawnReason.SPAWN_ITEM_USE);
 		if (cloud == null) {
 			Stellarity.LOGGER.error("Failed to create Potion cloud");
 			return super.use(level, player, hand);
@@ -45,6 +47,7 @@ public class BookOfJinx extends Spellbook {
 		cloud.setParticles(CLOUD_PARTICLES);
 		cloud.setWidth(5);
 		cloud.setPos(player.getEyePosition().add(player.getLookAngle().normalize().scale(5.5f)));
+		cloud.addEffect(new MobEffectInstance(StellarityMobEffects.JINX, 20 * 10));
 
 		level.addFreshEntity(cloud);
 

@@ -160,7 +160,7 @@ public class VoidedSkeleton extends Skeleton {
 		if (!super.doHurtTarget(level, target)) return false;
 
 		if (target instanceof LivingEntity entity) {
-			entity.addEffect(new MobEffectInstance(StellarityMobEffects.VOIDED, 10 * 20));
+			entity.addEffect(new MobEffectInstance(StellarityMobEffects.VOIDED, 10 * 20), this);
 		}
 
 		return true;

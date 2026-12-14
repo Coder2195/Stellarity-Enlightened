@@ -1,17 +1,15 @@
 package dev.coder2195.stellarity.entity;
 
 import com.mojang.serialization.Codec;
-import dev.coder2195.stellarity.registry.StellarityMobEffects;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
@@ -19,19 +17,23 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-public class PotionCloud extends Entity {
-	private static final EntityDataAccessor<List<ParticleOptions>> DATA_PARTICLES = SynchedEntityData.defineId(PotionCloud.class, EntityDataSerializers.PARTICLES);
-	private static final EntityDataAccessor<Float> DATA_PARTICLE_DENSITY = SynchedEntityData.defineId(PotionCloud.class, EntityDataSerializers.FLOAT);
-	private static final EntityDataAccessor<Float> DATA_WIDTH = SynchedEntityData.defineId(PotionCloud.class, EntityDataSerializers.FLOAT);
-	private static final EntityDataAccessor<Float> DATA_HEIGHT = SynchedEntityData.defineId(PotionCloud.class, EntityDataSerializers.FLOAT);
-	private int liveTime = 20 * 2;
+public class SizedMovingAreaEffectCloud extends AreaEffectCloud {
+	private static final EntityDataAccessor<List<ParticleOptions>> DATA_PARTICLES = SynchedEntityData.defineId(SizedMovingAreaEffectCloud.class, EntityDataSerializers.PARTICLES);
+	private static final EntityDataAccessor<Float> DATA_PARTICLE_DENSITY = SynchedEntityData.defineId(SizedMovingAreaEffectCloud.class, EntityDataSerializers.FLOAT);
+	private static final EntityDataAccessor<Float> DATA_WIDTH = SynchedEntityData.defineId(SizedMovingAreaEffectCloud.class, EntityDataSerializers.FLOAT);
+	private static final EntityDataAccessor<Float> DATA_HEIGHT = SynchedEntityData.defineId(SizedMovingAreaEffectCloud.class, EntityDataSerializers.FLOAT);
 
-	public PotionCloud(EntityType<?> type, Level level) {
+	public SizedMovingAreaEffectCloud(EntityType<? extends SizedMovingAreaEffectCloud> type, Level level) {
 		super(type, level);
+
+		setCustomParticle(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.AIR.defaultBlockState()));
+		setDuration(20 * 2);
+		setWaitTime(0);
 	}
 
 	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder entityData) {
+		super.defineSynchedData(entityData);
 		entityData.define(DATA_PARTICLES, List.of());
 		entityData.define(DATA_PARTICLE_DENSITY, 20f);
 		entityData.define(DATA_WIDTH, 2f);
@@ -65,7 +67,7 @@ public class PotionCloud extends Entity {
 
 	public void setWidth(float width) {
 		entityData.set(DATA_WIDTH, width);
-
+		setRadius(Math.max(width, getRadius()));
 		this.setBoundingBox(this.makeBoundingBox());
 	}
 
@@ -75,6 +77,7 @@ public class PotionCloud extends Entity {
 
 	public void setHeight(float height) {
 		entityData.set(DATA_HEIGHT, height);
+		setRadius(Math.max(height, getRadius()));
 
 		this.setBoundingBox(this.makeBoundingBox());
 	}
@@ -82,30 +85,26 @@ public class PotionCloud extends Entity {
 	@Override
 	public void tick() {
 		super.tick();
-		var level = level();
-		var box = getBoundingBox();
-		if (level.isClientSide()) {
-			double particles = box.getXsize() * box.getYsize() * box.getZsize() * getParticleDensity();
-			int particlesListCount = getParticles().size();
-			if (particlesListCount == 0) return;
-			for (int i=0; i < particles; i++) {
-				level.addAlwaysVisibleParticle(getParticles().get(random.nextInt(particlesListCount)),
-					box.minX + random.nextDouble() * box.getXsize(),
-					box.minY + random.nextDouble() * box.getYsize(),
-					box.minZ + random.nextDouble() * box.getZsize(),
-					0, 0, 0
-				);
-			}
-
-			return;
-		}
 
 		this.move(MoverType.SELF, this.getDeltaMovement());
+	}
 
-		for (var entity : level.getEntitiesOfClass(LivingEntity.class, box.inflate(1)))
-			entity.addEffect(new MobEffectInstance(StellarityMobEffects.JINX, 20 * 10));
+	@Override
+	public void clientTick() {
 
-		if (--liveTime <= 0) discard();
+		var level = level();
+		var box = getBoundingBox();
+		double particles = box.getXsize() * box.getYsize() * box.getZsize() * getParticleDensity();
+		int particlesListCount = getParticles().size();
+		if (particlesListCount == 0) return;
+		for (int i = 0; i < particles; i++) {
+			level.addAlwaysVisibleParticle(getParticles().get(random.nextInt(particlesListCount)),
+				box.minX + random.nextDouble() * box.getXsize(),
+				box.minY + random.nextDouble() * box.getYsize(),
+				box.minZ + random.nextDouble() * box.getZsize(),
+				0, 0, 0
+			);
+		}
 	}
 
 	private EntityDimensions getDimensions() {
@@ -123,33 +122,18 @@ public class PotionCloud extends Entity {
 	}
 
 	@Override
-	public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
-		return false;
-	}
-
-	public int getLiveTime() {
-		return liveTime;
-	}
-
-	public void setLiveTime(int liveTime) {
-		this.liveTime = liveTime;
-	}
-
-	@Override
 	protected void readAdditionalSaveData(ValueInput input) {
 		input.read("particles", ParticleTypes.CODEC.listOf()).ifPresent(this::setParticles);
 		input.read("particle_density", Codec.FLOAT).ifPresent(this::setParticleDensity);
-		input.read("diameter", Codec.FLOAT).ifPresent(this::setWidth);
+		input.read("width", Codec.FLOAT).ifPresent(this::setWidth);
 		input.read("height", Codec.FLOAT).ifPresent(this::setHeight);
-		input.read("live_time", Codec.INT).ifPresent(this::setLiveTime);
 	}
 
 	@Override
 	protected void addAdditionalSaveData(ValueOutput output) {
 		output.store("particles", ParticleTypes.CODEC.listOf(), getParticles());
 		output.store("particle_density", Codec.FLOAT, getParticleDensity());
-		output.store("diameter", Codec.FLOAT, getWidth());
+		output.store("width", Codec.FLOAT, getWidth());
 		output.store("height", Codec.FLOAT, getHeight());
-		output.store("live_time", Codec.INT, liveTime);
 	}
 }

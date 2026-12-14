@@ -35,7 +35,7 @@ public interface StellarityEntityRenderers {
 		register(StellarityEntityTypes.CONVEYANCE_SPARK, NoopRenderer::new);
 		register(StellarityEntityTypes.OBSTRUCT_SPELL_BLOCK, ObstructSpellBlockRenderer::new);
 		register(StellarityEntityTypes.LIGHT_AURA, NoopRenderer::new);
-		register(StellarityEntityTypes.POTION_CLOUD, NoopRenderer::new);
+		register(StellarityEntityTypes.SIZED_MOVING_AREA_EFFECT_CLOUD, NoopRenderer::new);
 		register(StellarityEntityTypes.DRAGON_BREATH_CAULDRON_INGREDIENT, DragonBreathCauldronIngredientRenderer::new);
 		register(StellarityEntityTypes.REMOVABLE_ITEM_DISPLAY, ItemDisplayRendererAccessor::create);
 		for (Tuple2<? extends EntityType<? extends AbstractBoat>, ModelLayerLocation> boat: List.of(

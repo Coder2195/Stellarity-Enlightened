@@ -25,9 +25,9 @@ while not done:
 	print("2. Remove key")
 	print("3. Rename key")
 	print("4. Copy key from stellarity")
-	print("5. Custom coded action")
+	print("0. Custom coded action")
 	print("x. Exit (or just syncing from weblate)")
-	action = input("Input action (1/2/3/4/5): ")
+	action = input("Input action (1/2/3/4/0): ")
 
 	if action == "1":
 		key = input("Enter new key: ")

@@ -85,7 +85,7 @@ public class Dragonblade extends Item {
 		var level = mob.level();
 		if (!(level instanceof ServerLevel serverLevel) || mob.is(StellarityEntityTypeTags.IMMUNE_TO_DRAGONBLADE)) return;
 		var knockback = itemStack.getEnchantments().getLevel(level.registryAccess().getOrThrow(Enchantments.KNOCKBACK));
-		mob.addEffect(new MobEffectInstance(StellarityMobEffects.VOIDED, 10 * 20));
+		mob.addEffect(new MobEffectInstance(StellarityMobEffects.VOIDED, 10 * 20), attacker);
 		var damageSource = new DamageSource(level.damageSources().damageTypes.getOrThrow(StellarityDamageTypes.DRAGONBLADE_PUNCH), attacker);
 
 		float damage = 7 + knockback * 1.5f;
@@ -107,8 +107,8 @@ public class Dragonblade extends Item {
 			}
 		}
 
-		mob.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, (7 + (hitBlock ? 4 : 0)) * 20));
-		mob.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20 * (hitBlock ? 2 : 1), 255));
+		mob.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, (7 + (hitBlock ? 4 : 0)) * 20), attacker);
+		mob.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20 * (hitBlock ? 2 : 1), 255), attacker);
 
 		var finalPos = hitResult.getLocation();
 		DamageUtility.damageEntity(serverLevel, mob, damageSource, damage, 0.4f, 0f);

@@ -23,3 +23,5 @@ extendable method net/minecraft/world/item/ToolMaterial createToolAttributes (FF
 accessible method net/minecraft/data/BlockFamily <init> (Lnet/minecraft/world/level/block/Block;)V
 accessible class net/minecraft/util/CubicSpline$Multipoint$Point
 extendable method net/minecraft/world/entity/Display hurtServer (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z
+accessible method net/minecraft/world/entity/AreaEffectCloud clientTick ()V
+extendable method net/minecraft/world/entity/AreaEffectCloud clientTick ()V

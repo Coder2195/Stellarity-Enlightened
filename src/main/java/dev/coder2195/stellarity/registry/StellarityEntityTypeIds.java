@@ -1,9 +1,12 @@
+
 package dev.coder2195.stellarity.registry;
 
+import dev.coder2195.stellarity.Stellarity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import dev.coder2195.stellarity.Stellarity;
+import org.jspecify.annotations.Nullable;
 
 public interface StellarityEntityTypeIds {
 	ResourceKey<EntityType<?>> PHANTOM_ITEM_FRAME = id("phantom_item_frame");
@@ -22,7 +25,7 @@ public interface StellarityEntityTypeIds {
 	ResourceKey<EntityType<?>> OBSTRUCT_SPELL_BLOCK = id("obstruct_spell_block");
 	ResourceKey<EntityType<?>> CONVEYANCE_SPARK = id("conveyance_spark");
 	ResourceKey<EntityType<?>> LIGHT_AURA = id("light_aura");
-	ResourceKey<EntityType<?>> POTION_CLOUD = id("potion_cloud");
+	ResourceKey<EntityType<?>> SIZED_MOVING_AREA_EFFECT_CLOUD = id("sized_moving_area_effect_cloud");
 	ResourceKey<EntityType<?>> DRAGON_BREATH_CAULDRON_INGREDIENT = id("dragon_breath_cauldron_ingredient");
 	ResourceKey<EntityType<?>> ASHEN_BOAT = id("ashen_boat");
 	ResourceKey<EntityType<?>> AMETHYII_BOAT = id("amethyii_boat");
@@ -39,7 +42,7 @@ public interface StellarityEntityTypeIds {
 	ResourceKey<EntityType<?>> SPIRIT = id("spirit");
 	ResourceKey<EntityType<?>> REMOVABLE_ITEM_DISPLAY = id("removeable_item_display");
 
-	private static ResourceKey<EntityType<?>> id(String id) {
+	private static ResourceKey<EntityType<? extends @Nullable Entity>> id(String id) {
 		return Stellarity.key(Registries.ENTITY_TYPE, id);
 	}
 }

@@ -11,6 +11,7 @@ import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.levelgen.Heightmap;
+import org.jspecify.annotations.Nullable;
 
 
 public interface StellarityEntityTypes {
@@ -53,7 +54,7 @@ public interface StellarityEntityTypes {
 	EntityType<ObstructSpellBlock> OBSTRUCT_SPELL_BLOCK = register(StellarityEntityTypeIds.OBSTRUCT_SPELL_BLOCK, EntityType.Builder.of(ObstructSpellBlock::new, MobCategory.MISC).sized(1, 1).eyeHeight(0.5f).clientTrackingRange(4).noLootTable());
 	EntityType<ConveyanceSpark> CONVEYANCE_SPARK = register(StellarityEntityTypeIds.CONVEYANCE_SPARK, EntityType.Builder.<ConveyanceSpark>of(ConveyanceSpark::new, MobCategory.MISC).sized(0.3f, 0.3f).eyeHeight(0.5f).clientTrackingRange(4).noLootTable());
 	EntityType<LightAura> LIGHT_AURA = register(StellarityEntityTypeIds.LIGHT_AURA, EntityType.Builder.of(LightAura::new, MobCategory.MISC).sized(0, 0).eyeHeight(0.5f).clientTrackingRange(4).noLootTable());
-	EntityType<PotionCloud> POTION_CLOUD = register(StellarityEntityTypeIds.POTION_CLOUD, EntityType.Builder.of(PotionCloud::new, MobCategory.MISC).sized(0, 0).eyeHeight(0.5f).clientTrackingRange(4).noLootTable());
+	EntityType<SizedMovingAreaEffectCloud> SIZED_MOVING_AREA_EFFECT_CLOUD = register(StellarityEntityTypeIds.SIZED_MOVING_AREA_EFFECT_CLOUD, EntityType.Builder.of(SizedMovingAreaEffectCloud::new, MobCategory.MISC).sized(0, 0).eyeHeight(0.5f).clientTrackingRange(4).noLootTable());
 	EntityType<DragonBreathCauldronIngredient> DRAGON_BREATH_CAULDRON_INGREDIENT = register(StellarityEntityTypeIds.DRAGON_BREATH_CAULDRON_INGREDIENT, EntityType.Builder.<DragonBreathCauldronIngredient>of(DragonBreathCauldronIngredient::new, MobCategory.MISC).sized(0.5f, 0.5f).eyeHeight(0.125f).clientTrackingRange(4).noLootTable());
 
 	EntityType<Spirit> SPIRIT = register(StellarityEntityTypeIds.SPIRIT, EntityType.Builder.of(Spirit::new, MobCategory.MISC).sized(1, 1).eyeHeight(0.325f).noLootTable());
@@ -73,8 +74,10 @@ public interface StellarityEntityTypes {
 	EntityType<ChestBoat> PRISMATIC_CHEST_BOAT = registerChestBoat(StellarityEntityTypeIds.PRISMATIC_CHEST_BOAT, StellarityItems.PRISMATIC_CHEST_BOAT);
 	EntityType<ChestBoat> INFERNO_CHEST_BOAT = registerChestBoat(StellarityEntityTypeIds.INFERNO_CHEST_BOAT, StellarityItems.INFERNO_CHEST_BOAT);
 
-	static <T extends Entity> EntityType<T> register(ResourceKey<EntityType<?>> key, EntityType.Builder<T> builder) {
-		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
+// jspecifcy really doesn't wanna cooperate cuz the T in EntityType<T> will somehow be null like fuck off
+	private static <T extends Entity> EntityType<T> register(ResourceKey<EntityType<? extends @Nullable Entity>> id, EntityType.Builder<T> builder) {
+		//noinspection NullableProblems
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, id, builder.build(id));
 	}
 
 	static EntityType<Boat> registerBoat(ResourceKey<EntityType<?>> key, Item boatItem) {
