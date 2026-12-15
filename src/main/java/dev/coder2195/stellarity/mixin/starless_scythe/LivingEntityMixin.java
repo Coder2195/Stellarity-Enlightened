@@ -25,12 +25,6 @@ public abstract class LivingEntityMixin extends Entity {
 	@Shadow
 	public abstract boolean addEffect(MobEffectInstance newEffect, @Nullable Entity source);
 
-	@Shadow
-	public abstract boolean isDeadOrDying();
-
-	@Shadow
-	public abstract @Nullable MobEffectInstance getEffect(Holder<MobEffect> effect);
-
 	public LivingEntityMixin(EntityType<?> type, Level level) {
 		super(type, level);
 	}
@@ -43,14 +37,23 @@ public abstract class LivingEntityMixin extends Entity {
 		var enchantments = level.holderLookup(Registries.ENCHANTMENT);
 		var efficiency = EnchantmentHelper.getItemEnchantmentLevel(enchantments.getOrThrow(Enchantments.EFFICIENCY), weapon);
 		var fortune = EnchantmentHelper.getItemEnchantmentLevel(enchantments.getOrThrow(Enchantments.FORTUNE), weapon);
-		var silkTouch = EnchantmentHelper.getItemEnchantmentLevel(enchantments.getOrThrow(Enchantments.SILK_TOUCH), weapon);
+
 		if (efficiency > 0) this.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20 * efficiency, 2), this);
-		if (silkTouch > 0 && isDeadOrDying()) {
-			var currentRegen = this.getEffect(MobEffects.REGENERATION);
-			this.addEffect(new MobEffectInstance(MobEffects.REGENERATION, currentRegen == null || currentRegen.endsWithin(2 * 20) ? 3 * 20: currentRegen.getDuration() + 20), this);
-		}
 
 		livingEntity.heal((0.05f + fortune * 0.02f) * damage);
+	}
+
+	@Inject(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;die(Lnet/minecraft/world/damagesource/DamageSource;)V"))
+	private void applyBuffSilkTouch(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
+		var attacker = source.getDirectEntity();
+		if (!(attacker instanceof LivingEntity livingEntity)) return;
+		var weapon = attacker.getWeaponItem();
+		var enchantments = level.holderLookup(Registries.ENCHANTMENT);
+		var silkTouch = EnchantmentHelper.getItemEnchantmentLevel(enchantments.getOrThrow(Enchantments.SILK_TOUCH), weapon);
+		if (silkTouch > 0) {
+			var currentRegen = livingEntity.getEffect(MobEffects.REGENERATION);
+			livingEntity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, currentRegen == null || currentRegen.endsWithin(2 * 20) ? 3 * 20: currentRegen.getDuration() + 20), this);
+		}
 	}
 
 

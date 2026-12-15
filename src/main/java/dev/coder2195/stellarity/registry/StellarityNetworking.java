@@ -27,6 +27,7 @@ public interface StellarityNetworking {
 		clientbound.register(ClientboundSpiritDespawnPayload.TYPE, ClientboundSpiritDespawnPayload.STREAM_CODEC);
 		clientbound.register(ClientboundDragonbladeSpawnPayload.TYPE, ClientboundDragonbladeSpawnPayload.STREAM_CODEC);
 		clientbound.register(ClientboundDragonbladePunchPayload.TYPE, ClientboundDragonbladePunchPayload.STREAM_CODEC);
+		clientbound.register(ClientboundStarlessScytheSweepPayload.TYPE, ClientboundStarlessScytheSweepPayload.STREAM_CODEC);
 
 		Stellarity.LOGGER.info("Registering Stellarity Common Networking");
 	}

@@ -36,8 +36,27 @@ public interface StellarityClientNetworking {
 		ClientPlayNetworking.registerGlobalReceiver(ClientboundSpiritDespawnPayload.TYPE, StellarityClientNetworking::spiritDespawn);
 		ClientPlayNetworking.registerGlobalReceiver(ClientboundDragonbladeSpawnPayload.TYPE, StellarityClientNetworking::dragonbladeSpawn);
 		ClientPlayNetworking.registerGlobalReceiver(ClientboundDragonbladePunchPayload.TYPE, StellarityClientNetworking::dragonbladePunch);
+		ClientPlayNetworking.registerGlobalReceiver(ClientboundStarlessScytheSweepPayload.TYPE, StellarityClientNetworking::starlessScytheSweep);
 
 		Stellarity.LOGGER.info("Registering Stellarity Client Networking");
+	}
+
+	static void starlessScytheSweep(ClientboundStarlessScytheSweepPayload packet, ClientPlayNetworking.Context context) {
+		var client = context.client();
+		var level = client.level;
+		var player = client.player;
+		if (level == null) return;
+
+		var position = packet.position();
+		var rotation = packet.rotation();
+
+		for (int i = -5; i <= 5; i++) {
+			var particlePos = position.add(new Vec3(0, 0, 1.5).yRot(-rotation + i * Mth.HALF_PI / 5f));
+			level.addAlwaysVisibleParticle(ParticleTypes.SWEEP_ATTACK, particlePos.x, particlePos.y, particlePos.z, 0, 0, 0);
+		}
+
+		level.playSound(player, position.x, position.y, position.z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 3, 0.6f);
+
 	}
 
 	static void dragonbladePunch(ClientboundDragonbladePunchPayload packet, ClientPlayNetworking.Context context) {
@@ -52,10 +71,8 @@ public interface StellarityClientNetworking {
 		var wallPunch = packet.wallPunch();
 
 
-
 		level.playSound(player, originalPosition.x, originalPosition.y, originalPosition.z, StellaritySoundEvents.DRAGONBLADE_PUNCH, SoundSource.PLAYERS, 1, 1);
 		level.playSound(player, targetPosition.x, targetPosition.y, targetPosition.z, wallPunch ? StellaritySoundEvents.DRAGONBLADE_DAMAGE_WALL : StellaritySoundEvents.DRAGONBLADE_DAMAGE, SoundSource.PLAYERS, 1, 1);
-
 
 
 		for (var secondaryPosition : secondaryPositions) {
@@ -77,14 +94,14 @@ public interface StellarityClientNetworking {
 		if ((client.options.getEffectiveRenderDistance() + 1) * 16 < position.distanceTo(player.position())) return;
 
 		level.addAlwaysVisibleParticle(ParticleTypes.EXPLOSION_EMITTER, true, position.x, position.y, position.z, random.nextGaussian(), random.nextGaussian(), random.nextGaussian());
-		for (int i=0; i<80; i++) level.addAlwaysVisibleParticle(ParticleTypes.SCULK_SOUL, true, position.x, position.y, position.z, random.nextGaussian() * 0.66, random.nextGaussian() * 0.66, random.nextGaussian() * 0.66);
+		for (int i = 0; i < 80; i++) level.addAlwaysVisibleParticle(ParticleTypes.SCULK_SOUL, true, position.x, position.y, position.z, random.nextGaussian() * 0.66, random.nextGaussian() * 0.66, random.nextGaussian() * 0.66);
 		var dragonBreath = PowerParticleOption.create(ParticleTypes.DRAGON_BREATH, 1);
-		for (int i=0; i<240; i++) {
+		for (int i = 0; i < 240; i++) {
 			level.addAlwaysVisibleParticle(dragonBreath, true, position.x, position.y, position.z, random.nextGaussian() * 0.66, random.nextGaussian() * 0.66, random.nextGaussian() * 0.66);
 			level.addAlwaysVisibleParticle(ParticleTypes.END_ROD, true, position.x, position.y, position.z, random.nextGaussian() * 0.66, random.nextGaussian() * 0.66, random.nextGaussian() * 0.66);
 		}
 
-		for (float f=0; f<Mth.TWO_PI; f+=Mth.TWO_PI/360) {
+		for (float f = 0; f < Mth.TWO_PI; f += Mth.TWO_PI / 360) {
 			var velocity = new Vec3(30, 0, 0).yRot(f);
 
 			level.addAlwaysVisibleParticle(ParticleTypes.END_ROD, true, position.x, position.y, position.z, velocity.x, velocity.y, velocity.z);

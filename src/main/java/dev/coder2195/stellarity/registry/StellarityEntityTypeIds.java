@@ -4,9 +4,7 @@ package dev.coder2195.stellarity.registry;
 import dev.coder2195.stellarity.Stellarity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import org.jspecify.annotations.Nullable;
 
 public interface StellarityEntityTypeIds {
 	ResourceKey<EntityType<?>> PHANTOM_ITEM_FRAME = id("phantom_item_frame");
@@ -42,7 +40,7 @@ public interface StellarityEntityTypeIds {
 	ResourceKey<EntityType<?>> SPIRIT = id("spirit");
 	ResourceKey<EntityType<?>> REMOVABLE_ITEM_DISPLAY = id("removeable_item_display");
 
-	private static ResourceKey<EntityType<? extends @Nullable Entity>> id(String id) {
+	private static ResourceKey<EntityType<?>> id(String id) {
 		return Stellarity.key(Registries.ENTITY_TYPE, id);
 	}
 }
