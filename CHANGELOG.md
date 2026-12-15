@@ -47,11 +47,12 @@ the [wiki](https://stellarity-enlightened.coder2195.dev) and the [datapack](http
 - Uses item modifier `chapel_of_light_map` available for use in datapacks
 
 **[+] Life Crystal**
-- Patches a bug preventing sweeping damage
 
 **[+] The Beginning**
+- Patches a bug preventing sweeping damage
 
 **[+] The End**
+- Patches a bug preventing sweeping damage
 
 **[+] Dragonblade**
 

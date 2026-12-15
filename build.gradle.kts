@@ -68,6 +68,7 @@ fletchingTable {
 
 
 
+
 loom {
 	splitEnvironmentSourceSets()
 
@@ -150,6 +151,12 @@ tasks.withType<ProcessResources> {
 	finalizedBy(copyToDocs)
 }
 
+
+tasks.jar {
+	sourceSets.named("client") {
+		exclude("**/stellarity/package-info.class")
+	}
+}
 
 
 
