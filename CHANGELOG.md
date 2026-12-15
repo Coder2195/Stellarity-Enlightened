@@ -80,6 +80,10 @@ the [wiki](https://stellarity-enlightened.coder2195.dev) and the [datapack](http
 - Fixes a bug with the wrong wood type generating for trees
 - Sync with Stellarity, reverting AI slop from Void
 
+**[*] Audio**
+- Converts to mono + compression for most audio, reducing the size of the audio by 9MB
+- Feel free to make a pack that brings back stereo
+
 ## Dependencies
 
 **[*] Stellarity x Nullscape**
