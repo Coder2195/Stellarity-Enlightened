@@ -55,6 +55,8 @@ the [wiki](https://stellarity-enlightened.coder2195.dev) and the [datapack](http
 
 **[+] Dragonblade**
 
+**[+] Starless Scythe**
+
 **[*] All Shulker Tools**
 - Have an attribute modifier identical to Haste, allowing compounding with Haste
 
@@ -76,12 +78,12 @@ the [wiki](https://stellarity-enlightened.coder2195.dev) and the [datapack](http
 - Fixes [#5](https://github.com/Coder2195/Stellarity-Enlightened/issues/5) by adding biome tags and seperate deferred features in order to mitigate these issues
 - Red Hallowed Trees spawn weeping vines with nether wart for support
 - Fixes a bug with the wrong wood type generating for trees
-- Sync Stellarity reverting AI slop from Void
+- Sync with Stellarity, reverting AI slop from Void
 
 ## Dependencies
 
-**[-] Stellarity x Nullscape**
-Awaiting @void76767676-gif to push changes, nullscape is not supported at the moment
+**[*] Stellarity x Nullscape**
+- Sync with Stellarity, reverting AI slop from Void
 
 ## Advancements
 **[+] God Slayer**
@@ -103,7 +105,7 @@ Awaiting @void76767676-gif to push changes, nullscape is not supported at the mo
 ## Structure
 **[+] End Shipwreck**
 
-**[+] Dune End Shipwreck**
+**[+] Dunes End Shipwreck**
 
 **[+] Chapel of Light**
 
@@ -111,4 +113,8 @@ Awaiting @void76767676-gif to push changes, nullscape is not supported at the mo
 
 
 ## Versions
-**[*] 26.3 → 26.4**``
+**[*] 26.3 → 26.4**
+
+# Developer's Note
+
+Please alert us to any AI-generated code or assets made by the previous contributor that is now gone from our team. Enlightened copies assets from Stellarity, and we may bring over AI generated assets by accident along the way. 
