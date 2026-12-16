@@ -38,7 +38,12 @@ public interface StellarityEntityTypeIds {
 	ResourceKey<EntityType<?>> PRISMATIC_CHEST_BOAT = id("prismatic_chest_boat");
 	ResourceKey<EntityType<?>> INFERNO_CHEST_BOAT = id("inferno_chest_boat");
 	ResourceKey<EntityType<?>> SPIRIT = id("spirit");
-	ResourceKey<EntityType<?>> REMOVABLE_ITEM_DISPLAY = id("removeable_item_display");
+	ResourceKey<EntityType<?>> REMOVABLE_ITEM_DISPLAY = id("removable_item_display");
+	ResourceKey<EntityType<?>> END_ILLUSIONER = id("end_illusioner");
+	ResourceKey<EntityType<?>> END_EVOKER = id("end_evoker");
+	ResourceKey<EntityType<?>> END_PILLAGER = id("end_pillager");
+	ResourceKey<EntityType<?>> END_RAVAGER = id("end_ravager");
+	ResourceKey<EntityType<?>> END_WITCH = id("end_witch");
 
 	private static ResourceKey<EntityType<?>> id(String id) {
 		return Stellarity.key(Registries.ENTITY_TYPE, id);

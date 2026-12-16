@@ -1,4 +1,4 @@
-package dev.coder2195.stellarity.entity_goal;
+package dev.coder2195.stellarity.entity.goal;
 
 import dev.coder2195.stellarity.entity.Spirit;
 import dev.coder2195.stellarity.tags.StellarityItemTags;

@@ -7,10 +7,15 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.monster.Ravager;
+import net.minecraft.world.entity.monster.Witch;
+import net.minecraft.world.entity.monster.illager.Evoker;
+import net.minecraft.world.entity.monster.illager.Pillager;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 
@@ -60,6 +65,54 @@ public interface StellarityEntityTypes {
 	EntityType<Spirit> SPIRIT = register(StellarityEntityTypeIds.SPIRIT, EntityType.Builder.of(Spirit::new, MobCategory.MISC).sized(1, 1).eyeHeight(0.325f).noLootTable());
 
 	EntityType<RemovableItemDisplay> REMOVABLE_ITEM_DISPLAY = register(StellarityEntityTypeIds.REMOVABLE_ITEM_DISPLAY, EntityType.Builder.<RemovableItemDisplay>of(RemovableItemDisplay::new, MobCategory.MISC).sized(0, 0).eyeHeight(0).noLootTable());
+
+	EntityType<EndIllusioner> END_ILLUSIONER = register(
+		StellarityEntityTypeIds.END_ILLUSIONER,
+		EntityType.Builder.of(EndIllusioner::new, MobCategory.MONSTER)
+			.sized(0.6F, 1.95F)
+			.passengerAttachments(2.0F)
+			.ridingOffset(-0.6F)
+			.clientTrackingRange(8)
+			.notInPeaceful()
+	);
+
+	//todo: implement all end variants
+	EntityType<Evoker> END_EVOKER = register(
+		StellarityEntityTypeIds.END_EVOKER,
+		EntityType.Builder.of(Evoker::new, MobCategory.MONSTER)
+			.sized(0.6F, 1.95F)
+			.passengerAttachments(2.0F)
+			.ridingOffset(-0.6F)
+			.clientTrackingRange(8)
+			.notInPeaceful()
+	);
+	EntityType<Pillager> END_PILLAGER = register(
+		StellarityEntityTypeIds.END_PILLAGER,
+		EntityType.Builder.of(Pillager::new, MobCategory.MONSTER)
+			.canSpawnFarFromPlayer()
+			.sized(0.6F, 1.95F)
+			.passengerAttachments(2.0F)
+			.ridingOffset(-0.6F)
+			.clientTrackingRange(8)
+			.notInPeaceful()
+	);
+	EntityType<Ravager> END_RAVAGER = register(
+		StellarityEntityTypeIds.END_RAVAGER,
+		EntityType.Builder.of(Ravager::new, MobCategory.MONSTER)
+			.sized(1.95F, 2.2F)
+			.passengerAttachments(new Vec3(0.0, 2.2625, -0.0625))
+			.clientTrackingRange(10)
+			.notInPeaceful()
+	);
+	EntityType<Witch> END_WITCH = register(
+		StellarityEntityTypeIds.END_WITCH,
+		EntityType.Builder.of(Witch::new, MobCategory.MONSTER)
+			.sized(0.6F, 1.95F)
+			.eyeHeight(1.62F)
+			.passengerAttachments(2.2625F)
+			.clientTrackingRange(8)
+			.notInPeaceful()
+	);
 
 	EntityType<Boat> ASHEN_BOAT = registerBoat(StellarityEntityTypeIds.ASHEN_BOAT, StellarityItems.ASHEN_BOAT);
 	EntityType<Boat> AMETHYII_BOAT = registerBoat(StellarityEntityTypeIds.AMETHYII_BOAT, StellarityItems.AMETHYII_BOAT);

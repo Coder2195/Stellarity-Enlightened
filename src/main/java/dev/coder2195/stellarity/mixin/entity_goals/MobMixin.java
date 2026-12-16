@@ -2,7 +2,7 @@ package dev.coder2195.stellarity.mixin.entity_goals;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import dev.coder2195.stellarity.entity_goal.LookAtSpiritGoal;
+import dev.coder2195.stellarity.entity.goal.LookAtSpiritGoal;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;

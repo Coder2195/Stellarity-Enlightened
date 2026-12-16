@@ -56,6 +56,12 @@ public interface StellarityEntityRenderers {
 			register(boat._1(), c -> new BoatRenderer(c, boat._2()));
 		}
 		register(StellarityEntityTypes.SPIRIT, SpiritRenderer::new);
+		// todo: implement end variant renderers
+		register(StellarityEntityTypes.END_ILLUSIONER, IllusionerRenderer::new);
+		register(StellarityEntityTypes.END_PILLAGER, PillagerRenderer::new);
+		register(StellarityEntityTypes.END_EVOKER, EvokerRenderer::new);
+		register(StellarityEntityTypes.END_WITCH, WitchRenderer::new);
+		register(StellarityEntityTypes.END_RAVAGER, RavagerRenderer::new);
 	}
 
 	static <T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> renderer) {

@@ -6,7 +6,9 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import dev.coder2195.stellarity.Stellarity;
 import dev.coder2195.stellarity.mixin.accessor.EndSpikeFeatureAccessor;
+import dev.coder2195.stellarity.registry.StellarityDataAttachments;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
@@ -14,6 +16,8 @@ import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.BossEvent;
+import net.minecraft.world.entity.EntityReference;
+import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.level.dimension.end.EnderDragonFight;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,9 +26,8 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import dev.coder2195.stellarity.Stellarity;
-import dev.coder2195.stellarity.registry.StellarityDataAttachments;
 
+import java.util.List;
 import java.util.UUID;
 
 
@@ -38,6 +41,8 @@ public abstract class EnderDragonFightMixin {
 
 	@Shadow
 	private ServerLevel level;
+	@Shadow
+	private List<EntityReference<EndCrystal>> respawnCrystals;
 	@Unique
 	private final ServerBossEvent crystalsRemaining = new ServerBossEvent(UUID.fromString("d4a16717-72f2-4a42-8813-78e50b18f181"), Component.translatable("bossbar.stellarity.crystals_left", aliveCrystals).withStyle(Style.EMPTY.withColor(0x4C0081)), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_20);
 
@@ -84,5 +89,13 @@ public abstract class EnderDragonFightMixin {
 	@ModifyExpressionValue(method = "setDragonKilled", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private boolean overrideEggSettings(boolean shouldSpawn) {
 		return level.getServer().globalAttachments().getAttachedOrCreate(StellarityDataAttachments.CONFIG).alwaysGenerateEgg() || shouldSpawn;
+	}
+
+	@Inject(method = "abortRespawnSequence", at=@At("HEAD"))
+	private void abortRespawnClearPortalCrystal(CallbackInfo ci) {
+		for (var respawnCrystal: respawnCrystals) {
+			var crystal = respawnCrystal.getEntity(level, EndCrystal.class);
+			if (crystal != null) crystal.setBeamTarget(null);
+		}
 	}
 }
