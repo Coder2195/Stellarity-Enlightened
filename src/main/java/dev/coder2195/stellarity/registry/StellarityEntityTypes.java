@@ -165,6 +165,12 @@ public interface StellarityEntityTypes {
 		FabricDefaultAttributeRegistry.register(FLESH_PIGLIN, FleshPiglin.createAttributes());
 		FabricDefaultAttributeRegistry.register(PIXIE, Pixie.createAttributes());
 
+		FabricDefaultAttributeRegistry.register(END_ILLUSIONER, EndIllusioner.createAttributes());
+		FabricDefaultAttributeRegistry.register(END_EVOKER, Evoker.createAttributes());
+		FabricDefaultAttributeRegistry.register(END_PILLAGER, Pillager.createAttributes());
+		FabricDefaultAttributeRegistry.register(END_RAVAGER, Ravager.createAttributes());
+		FabricDefaultAttributeRegistry.register(END_WITCH, Witch.createAttributes());
+
 		SpawnPlacements.register(VOIDED_ZOMBIE, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, VoidedZombie::checkMonsterSpawnRules);
 		SpawnPlacements.register(VOIDED_SKELETON, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, VoidedSkeleton::checkMonsterSpawnRules);
 		SpawnPlacements.register(VOIDED_SILVERFISH, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, VoidedSilverfish::checkMonsterSpawnRules);
