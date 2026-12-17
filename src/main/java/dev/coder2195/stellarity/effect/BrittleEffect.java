@@ -1,7 +1,6 @@
 package dev.coder2195.stellarity.effect;
 
 import dev.coder2195.stellarity.registry.StellarityDamageTypes;
-import dev.coder2195.stellarity.util.DamageUtility;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -23,6 +22,6 @@ public class BrittleEffect extends MobEffect {
 		if (damage < 0.2 || source.is(StellarityDamageTypes.BRITTLE)) return;
 		var sources = level.damageSources();
 		mob.setTicksFrozen(150);
-		DamageUtility.damageEntity(level, mob, sources.source(StellarityDamageTypes.BRITTLE), amplifier + 1, 0.4f, 0);
+		mob.hurtServer(level, sources.source(StellarityDamageTypes.BRITTLE), amplifier + 1);
 	}
 }

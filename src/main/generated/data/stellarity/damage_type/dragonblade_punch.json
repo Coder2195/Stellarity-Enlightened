@@ -1,5 +1,9 @@
 {
   "exhaustion": 0.1,
   "message_id": "stellarity.dragonblade_punch",
-  "scaling": "never"
+  "scaling": "never",
+  "stellarity:damage_type_info": {
+    "armor_piercing_ratio": 0.4,
+    "magic_piercing_ratio": 0.0
+  }
 }

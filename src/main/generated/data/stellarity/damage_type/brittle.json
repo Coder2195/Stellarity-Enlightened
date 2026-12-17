@@ -2,5 +2,9 @@
   "effects": "freezing",
   "exhaustion": 0.1,
   "message_id": "stellarity.brittle",
-  "scaling": "never"
+  "scaling": "never",
+  "stellarity:damage_type_info": {
+    "armor_piercing_ratio": 0.4,
+    "magic_piercing_ratio": 0.0
+  }
 }

@@ -44,6 +44,7 @@ public interface StellarityEntityTypeIds {
 	ResourceKey<EntityType<?>> END_PILLAGER = id("end_pillager");
 	ResourceKey<EntityType<?>> END_RAVAGER = id("end_ravager");
 	ResourceKey<EntityType<?>> END_WITCH = id("end_witch");
+	ResourceKey<EntityType<?>> END_VINDICATOR = id("end_vindicator");
 
 	private static ResourceKey<EntityType<?>> id(String id) {
 		return Stellarity.key(Registries.ENTITY_TYPE, id);

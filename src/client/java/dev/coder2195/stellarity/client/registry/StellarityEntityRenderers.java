@@ -38,7 +38,7 @@ public interface StellarityEntityRenderers {
 		register(StellarityEntityTypes.SIZED_MOVING_AREA_EFFECT_CLOUD, NoopRenderer::new);
 		register(StellarityEntityTypes.DRAGON_BREATH_CAULDRON_INGREDIENT, DragonBreathCauldronIngredientRenderer::new);
 		register(StellarityEntityTypes.REMOVABLE_ITEM_DISPLAY, ItemDisplayRendererAccessor::create);
-		for (Tuple2<? extends EntityType<? extends AbstractBoat>, ModelLayerLocation> boat: List.of(
+		for (Tuple2<? extends EntityType<? extends AbstractBoat>, ModelLayerLocation> boat : List.of(
 			new Tuple2<>(StellarityEntityTypes.AMETHYII_BOAT, StellarityModelLayers.AMETHYII_BOAT),
 			new Tuple2<>(StellarityEntityTypes.HALLOWED_BOAT, StellarityModelLayers.HALLOWED_BOAT),
 			new Tuple2<>(StellarityEntityTypes.SHRUBBED_BOAT, StellarityModelLayers.SHRUBBED_BOAT),
@@ -52,9 +52,9 @@ public interface StellarityEntityRenderers {
 			new Tuple2<>(StellarityEntityTypes.PRISMATIC_CHEST_BOAT, StellarityModelLayers.PRISMATIC_CHEST_BOAT),
 			new Tuple2<>(StellarityEntityTypes.ASHEN_CHEST_BOAT, StellarityModelLayers.ASHEN_CHEST_BOAT),
 			new Tuple2<>(StellarityEntityTypes.INFERNO_CHEST_BOAT, StellarityModelLayers.INFERNO_CHEST_BOAT)
-		)) {
+		))
 			register(boat._1(), c -> new BoatRenderer(c, boat._2()));
-		}
+
 		register(StellarityEntityTypes.SPIRIT, SpiritRenderer::new);
 		// todo: implement end variant renderers
 		register(StellarityEntityTypes.END_ILLUSIONER, IllusionerRenderer::new);
@@ -62,6 +62,7 @@ public interface StellarityEntityRenderers {
 		register(StellarityEntityTypes.END_EVOKER, EvokerRenderer::new);
 		register(StellarityEntityTypes.END_WITCH, WitchRenderer::new);
 		register(StellarityEntityTypes.END_RAVAGER, RavagerRenderer::new);
+		register(StellarityEntityTypes.END_VINDICATOR, VindicatorRenderer::new);
 	}
 
 	static <T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> renderer) {

@@ -4,7 +4,6 @@ import dev.coder2195.stellarity.mixin.accessor.ProjectileUtilAccessor;
 import dev.coder2195.stellarity.networking.ClientboundDragonbladePunchPayload;
 import dev.coder2195.stellarity.registry.*;
 import dev.coder2195.stellarity.tags.StellarityEntityTypeTags;
-import dev.coder2195.stellarity.util.DamageUtility;
 import dev.coder2195.stellarity.util.DragonStacks;
 import dev.coder2195.stellarity.util.NetworkingUtil;
 import net.minecraft.core.Direction;
@@ -18,7 +17,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Unit;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -86,7 +84,7 @@ public class Dragonblade extends Item {
 		if (!(level instanceof ServerLevel serverLevel) || mob.is(StellarityEntityTypeTags.IMMUNE_TO_DRAGONBLADE)) return;
 		var knockback = itemStack.getEnchantments().getLevel(level.registryAccess().getOrThrow(Enchantments.KNOCKBACK));
 		mob.addEffect(new MobEffectInstance(StellarityMobEffects.VOIDED, 10 * 20), attacker);
-		var damageSource = new DamageSource(level.damageSources().damageTypes.getOrThrow(StellarityDamageTypes.DRAGONBLADE_PUNCH), attacker);
+		var damageSource = level.damageSources().source(StellarityDamageTypes.DRAGONBLADE_PUNCH, attacker);
 
 		float damage = 7 + knockback * 1.5f;
 
@@ -111,7 +109,7 @@ public class Dragonblade extends Item {
 		mob.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20 * (hitBlock ? 2 : 1), 255), attacker);
 
 		var finalPos = hitResult.getLocation();
-		DamageUtility.damageEntity(serverLevel, mob, damageSource, damage, 0.4f, 0f);
+		mob.hurtServer(serverLevel, damageSource, damage);
 		mob.setPos(finalPos.x, finalPos.y, finalPos.z);
 		mob.setDeltaMovement(directionVector.scale(0.1));
 		mob.setAttached(StellarityDataAttachments.DRAGON_STACKS, new DragonStacks((short) 0, true, level.getGameTime() + PUNCH_COOLDOWN));

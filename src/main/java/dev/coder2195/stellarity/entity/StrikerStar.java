@@ -3,7 +3,6 @@ package dev.coder2195.stellarity.entity;
 import com.mojang.serialization.Codec;
 import dev.coder2195.stellarity.registry.StellarityDamageTypes;
 import dev.coder2195.stellarity.registry.StellarityEntityTypes;
-import dev.coder2195.stellarity.util.DamageUtility;
 import net.minecraft.core.particles.DustColorTransitionOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -115,14 +114,14 @@ public class StrikerStar extends Projectile {
 	public void explode(@Nullable LivingEntity primaryHit, Vec3 impactLocation) {
 		if (!(this.level() instanceof ServerLevel serverLevel)) return;
 		var damageSource = damageSources().source(StellarityDamageTypes.STRIKER_STAR, getOwner());
-		if (primaryHit != null) DamageUtility.damageEntity(serverLevel, primaryHit, damageSource, 9, 0.5f, 0f);
+		if (primaryHit != null) primaryHit.hurtServer(serverLevel, damageSource, 9);
 
 		for (var entity : serverLevel.getEntities(
 			EntityTypeTest.forClass(LivingEntity.class),
 			new AABB(impactLocation, impactLocation).inflate(5),
 			entity -> entity.getBoundingBox().distanceToSqr(impactLocation) < 16
 		)) {
-			DamageUtility.damageEntity(serverLevel, entity, damageSource, 6, 0.5f, 0f);
+			entity.hurtServer(serverLevel, damageSource, 6);
 		}
 	}
 

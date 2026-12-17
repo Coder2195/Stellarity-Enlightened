@@ -11,6 +11,7 @@ import net.minecraft.world.entity.monster.Ravager;
 import net.minecraft.world.entity.monster.Witch;
 import net.minecraft.world.entity.monster.illager.Evoker;
 import net.minecraft.world.entity.monster.illager.Pillager;
+import net.minecraft.world.entity.monster.illager.Vindicator;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 import net.minecraft.world.item.Item;
@@ -113,6 +114,15 @@ public interface StellarityEntityTypes {
 			.clientTrackingRange(8)
 			.notInPeaceful()
 	);
+	EntityType<Vindicator> END_VINDICATOR = register(
+		StellarityEntityTypeIds.END_VINDICATOR,
+		EntityType.Builder.of(Vindicator::new, MobCategory.MONSTER)
+			.sized(0.6F, 1.95F)
+			.passengerAttachments(2.0F)
+			.ridingOffset(-0.6F)
+			.clientTrackingRange(8)
+			.notInPeaceful()
+	);
 
 	EntityType<Boat> ASHEN_BOAT = registerBoat(StellarityEntityTypeIds.ASHEN_BOAT, StellarityItems.ASHEN_BOAT);
 	EntityType<Boat> AMETHYII_BOAT = registerBoat(StellarityEntityTypeIds.AMETHYII_BOAT, StellarityItems.AMETHYII_BOAT);
@@ -127,7 +137,7 @@ public interface StellarityEntityTypes {
 	EntityType<ChestBoat> PRISMATIC_CHEST_BOAT = registerChestBoat(StellarityEntityTypeIds.PRISMATIC_CHEST_BOAT, StellarityItems.PRISMATIC_CHEST_BOAT);
 	EntityType<ChestBoat> INFERNO_CHEST_BOAT = registerChestBoat(StellarityEntityTypeIds.INFERNO_CHEST_BOAT, StellarityItems.INFERNO_CHEST_BOAT);
 
-// jspecifcy really doesn't wanna cooperate cuz the T in EntityType<T> will somehow be null like fuck off
+	// jspecifcy really doesn't wanna cooperate cuz the T in EntityType<T> will somehow be null like fuck off
 	private static <T extends Entity> EntityType<T> register(ResourceKey<EntityType<? extends @Nullable Entity>> id, EntityType.Builder<T> builder) {
 		//noinspection NullableProblems
 		return Registry.register(BuiltInRegistries.ENTITY_TYPE, id, builder.build(id));
@@ -169,6 +179,7 @@ public interface StellarityEntityTypes {
 		FabricDefaultAttributeRegistry.register(END_EVOKER, Evoker.createAttributes());
 		FabricDefaultAttributeRegistry.register(END_PILLAGER, Pillager.createAttributes());
 		FabricDefaultAttributeRegistry.register(END_RAVAGER, Ravager.createAttributes());
+		FabricDefaultAttributeRegistry.register(END_VINDICATOR, Vindicator.createAttributes());
 		FabricDefaultAttributeRegistry.register(END_WITCH, Witch.createAttributes());
 
 		SpawnPlacements.register(VOIDED_ZOMBIE, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, VoidedZombie::checkMonsterSpawnRules);

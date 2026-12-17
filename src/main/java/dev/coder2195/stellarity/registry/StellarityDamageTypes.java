@@ -1,5 +1,7 @@
 package dev.coder2195.stellarity.registry;
 
+import dev.coder2195.stellarity.interface_injection.ExtDamageType;
+import dev.coder2195.stellarity.util.DamageTypeInfo;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
@@ -23,16 +25,25 @@ public interface StellarityDamageTypes {
 	ResourceKey<DamageType> STARLESS_SCYTHE = id("starless_scythe");
 
 	static void bootstrap(BootstrapContext<DamageType> context) {
-		context.register(StellarityDamageTypes.BRITTLE, new DamageType("stellarity.brittle", DamageScaling.NEVER, 0.1f, DamageEffects.FREEZING));
+		context.register(StellarityDamageTypes.BRITTLE, ExtDamageType.apply(
+			new DamageType("stellarity.brittle", DamageScaling.NEVER, 0.1f, DamageEffects.FREEZING),
+			new DamageTypeInfo(0.4f, 0)
+		));
 		context.register(StellarityDamageTypes.FROSTBURN, new DamageType("stellarity.frostburn", DamageScaling.NEVER, 0.1f, DamageEffects.FREEZING));
 		context.register(StellarityDamageTypes.TAMARIS_EXECUTE, new DamageType("stellarity.tamaris_execute", DamageScaling.NEVER, 0.1f));
 		context.register(StellarityDamageTypes.VOID_ARROW_SHRAPNEL, new DamageType("stellarity.void_arrow_shrapnel", DamageScaling.NEVER, 0.1f));
 		context.register(StellarityDamageTypes.PRISMEMBER, new DamageType("player", DamageScaling.NEVER, 0.1f));
 		context.register(StellarityDamageTypes.ELECTRIC, new DamageType("lightningBolt", DamageScaling.WHEN_CAUSED_BY_LIVING_NON_PLAYER, 0.1f));
-		context.register(StellarityDamageTypes.STRIKER_STAR, new DamageType("stellarity.striker_star", DamageScaling.NEVER, 0.1f));
+		context.register(StellarityDamageTypes.STRIKER_STAR, ExtDamageType.apply(
+			new DamageType("stellarity.striker_star", DamageScaling.NEVER, 0.1f),
+			new DamageTypeInfo(0.5f, 0)
+		));
 		context.register(StellarityDamageTypes.BLOOM, new DamageType("stellarity.bloom", DamageScaling.NEVER, 0.1f));
 		context.register(StellarityDamageTypes.SPIRIT_SLASH, new DamageType("stellarity.spirit_slash", DamageScaling.NEVER, 0.1f));
-		context.register(StellarityDamageTypes.DRAGONBLADE_PUNCH, new DamageType("stellarity.dragonblade_punch", DamageScaling.NEVER, 0.1f));
+		context.register(StellarityDamageTypes.DRAGONBLADE_PUNCH, ExtDamageType.apply(
+			new DamageType("stellarity.dragonblade_punch", DamageScaling.NEVER, 0.1f),
+			new DamageTypeInfo(0.4f, 0)
+		));
 		context.register(StellarityDamageTypes.STARLESS_SCYTHE, new DamageType("stellarity.starless_scythe", DamageScaling.NEVER, 0.1f));
 	}
 
