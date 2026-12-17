@@ -1,5 +1,6 @@
 package dev.coder2195.stellarity.effect;
 
+import dev.coder2195.stellarity.registry.StellarityMobEffects;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.effect.MobEffect;
@@ -30,7 +31,10 @@ public class PrismaticInfernoEffect extends MobEffect {
 		if (isInDaylight) damage *= 2;
 
 		livingEntity.hurtServer(serverLevel, livingEntity.damageSources().inFire(), damage);
-		livingEntity.setRemainingFireTicks(25);
+		var effect =  livingEntity.getEffect(StellarityMobEffects.PRISMATIC_INFERNO);
+		if (effect == null) return true;
+		var duration = effect.getDuration();
+		if (livingEntity.getRemainingFireTicks() < duration) livingEntity.setRemainingFireTicks(duration);
 		return true;
 	}
 

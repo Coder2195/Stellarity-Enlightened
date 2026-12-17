@@ -1,4 +1,4 @@
-package dev.coder2195.stellarity.mixin.damage_info;
+package dev.coder2195.stellarity.mixin.damage_type;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;

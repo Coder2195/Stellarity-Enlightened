@@ -148,7 +148,9 @@ public interface StellarityCreativeModeTabs {
 		SHULKER_SHOVEL,
 		SHULKER_HOE,
 		THE_BEGINNING,
-		THE_END
+		THE_END,
+		STARLESS_SCYTHE,
+		PRISMEMBER
 	};
 
 	ItemLike[] INGREDIENT_ITEMS = new ItemLike[]{

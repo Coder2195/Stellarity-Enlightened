@@ -77,7 +77,7 @@ public class ItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 		// todo: add tridents
 		addTags(ItemTags.TRIDENT_ENCHANTABLE);
 
-		addTags(ItemTags.SWORDS).add(TAMARIS, STELLAR_STRIKER, THE_BEGINNING, THE_END, DRAGONBLADE);
+		addTags(ItemTags.SWORDS).add(TAMARIS, STELLAR_STRIKER, THE_BEGINNING, THE_END, DRAGONBLADE, PRISMEMBER);
 		addTags(ItemTags.PICKAXES).add(SHULKER_PICKAXE);
 		addTags(ItemTags.AXES).add(SHULKER_AXE);
 		addTags(ItemTags.HOES).add(SHULKER_HOE, STARLESS_SCYTHE);

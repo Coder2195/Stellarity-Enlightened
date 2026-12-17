@@ -1,5 +1,6 @@
 package dev.coder2195.stellarity.registry;
 
+import dev.coder2195.stellarity.Stellarity;
 import dev.coder2195.stellarity.interface_injection.ExtDamageType;
 import dev.coder2195.stellarity.util.DamageTypeInfo;
 import net.minecraft.core.registries.Registries;
@@ -8,7 +9,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageEffects;
 import net.minecraft.world.damagesource.DamageScaling;
 import net.minecraft.world.damagesource.DamageType;
-import dev.coder2195.stellarity.Stellarity;
 
 
 public interface StellarityDamageTypes {
@@ -32,7 +32,10 @@ public interface StellarityDamageTypes {
 		context.register(StellarityDamageTypes.FROSTBURN, new DamageType("stellarity.frostburn", DamageScaling.NEVER, 0.1f, DamageEffects.FREEZING));
 		context.register(StellarityDamageTypes.TAMARIS_EXECUTE, new DamageType("stellarity.tamaris_execute", DamageScaling.NEVER, 0.1f));
 		context.register(StellarityDamageTypes.VOID_ARROW_SHRAPNEL, new DamageType("stellarity.void_arrow_shrapnel", DamageScaling.NEVER, 0.1f));
-		context.register(StellarityDamageTypes.PRISMEMBER, new DamageType("player", DamageScaling.NEVER, 0.1f));
+		context.register(StellarityDamageTypes.PRISMEMBER, ExtDamageType.apply(
+			new DamageType("player", DamageScaling.NEVER, 0.1f),
+			new DamageTypeInfo(0.3f, 0)
+		));
 		context.register(StellarityDamageTypes.ELECTRIC, new DamageType("lightningBolt", DamageScaling.WHEN_CAUSED_BY_LIVING_NON_PLAYER, 0.1f));
 		context.register(StellarityDamageTypes.STRIKER_STAR, ExtDamageType.apply(
 			new DamageType("stellarity.striker_star", DamageScaling.NEVER, 0.1f),

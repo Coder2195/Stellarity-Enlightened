@@ -1,5 +1,9 @@
 {
   "exhaustion": 0.1,
   "message_id": "player",
-  "scaling": "never"
+  "scaling": "never",
+  "stellarity:damage_type_info": {
+    "armor_piercing_ratio": 0.3,
+    "magic_piercing_ratio": 0.0
+  }
 }
