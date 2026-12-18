@@ -107,6 +107,27 @@ public interface StellarityLootTables {
 	ResourceKey<LootTable> FISHING_HUT_BARREL = id("fishing_hut/barrel");
 	ResourceKey<LootTable> FISHING_HUT_TREASURE = id("fishing_hut/treasure");
 
+	ResourceKey<LootTable> STRONGHOLD_PORTAL_ROOM_BREWING = id("stronghold/portal_room/brewing");
+	ResourceKey<LootTable> STRONGHOLD_PORTAL_ROOM_FRAME = id("stronghold/portal_room/frame");
+	ResourceKey<LootTable> STRONGHOLD_PORTAL_ROOM_LIBRARY = id("stronghold/portal_room/library");
+	ResourceKey<LootTable> STRONGHOLD_PORTAL_ROOM_TREASURE = id("stronghold/portal_room/treasure");
+	ResourceKey<LootTable> STRONGHOLD_PRISON_ALLAY = id("stronghold/prison/allay");
+	ResourceKey<LootTable> STRONGHOLD_PRISON_REGULAR = id("stronghold/prison/regular");
+	ResourceKey<LootTable> STRONGHOLD_COFFIN = id("stronghold/coffin");
+	ResourceKey<LootTable> STRONGHOLD_CORRIDOR = id("stronghold/corridor");
+	ResourceKey<LootTable> STRONGHOLD_FARM = id("stronghold/farm");
+	ResourceKey<LootTable> STRONGHOLD_JUNK = id("stronghold/junk");
+	ResourceKey<LootTable> STRONGHOLD_LIBRARY = id("stronghold/library");
+	ResourceKey<LootTable> STRONGHOLD_RANDOM_POTION = id("stronghold/random_potion");
+	ResourceKey<LootTable> STRONGHOLD_RASCAL_CROSSING = id("stronghold/rascal_crossing");
+	ResourceKey<LootTable> STRONGHOLD_RITUAL_CROSSING = id("stronghold/ritual_crossing");
+	ResourceKey<LootTable> STRONGHOLD_SCULK_CROSSING = id("stronghold/sculk_crossing");
+	ResourceKey<LootTable> STRONGHOLD_SECRET_COFFIN = id("stronghold/secret_coffin");
+	ResourceKey<LootTable> STRONGHOLD_SPIDER_CROSSING = id("stronghold/spider_crossing");
+	ResourceKey<LootTable> STRONGHOLD_STORAGE = id("stronghold/storage");
+	ResourceKey<LootTable> STRONGHOLD_WORKSHOP_LOOT = id("stronghold/workshop_loot");
+	ResourceKey<LootTable> STRONGHOLD_WORKSHOP_MATERIALS = id("stronghold/workshop_materials");
+
 
 	static ResourceKey<LootTable> id(String id) {
 		return Stellarity.key(Registries.LOOT_TABLE, id);
@@ -123,7 +144,7 @@ public interface StellarityLootTables {
 		var biomes = context.lookup(Registries.BIOME);
 		var trimMaterials = context.lookup(Registries.TRIM_MATERIAL);
 		var trimPatterns = context.lookup(Registries.TRIM_PATTERN);
-		var itemModifiers = context.lookup(Registries.ITEM_MODIFIER);
+		var modifiers = context.lookup(Registries.ITEM_MODIFIER);
 
 		BasicLootAdd archaeology = (key, lootTable) -> context.register(key, lootTable.setParamSet(LootContextParamSets.ARCHAEOLOGY).build());
 		BasicLootAdd fishing = (key, lootTable) -> context.register(key, lootTable.setParamSet(LootContextParamSets.FISHING).build());
@@ -491,7 +512,7 @@ public interface StellarityLootTables {
 			.withPool(campsiteTentEmeraldBooks)
 			.withPool(campsiteTentArmor)
 			.withPool(pool().add(item(END_VILLAGE_MAP)
-				.apply(itemModifiers.getOrThrow(StellarityItemModifiers.END_VILLAGE_MAP))
+				.apply(modifiers.getOrThrow(StellarityItemModifiers.END_VILLAGE_MAP))
 			))
 			.withPool(campsiteTentTools)
 			.withPool(campsiteTentArrows)
@@ -542,7 +563,7 @@ public interface StellarityLootTables {
 				.add(item(COMPASS).setWeight(2))
 				.add(item(SHEARS))
 				.add(item(GLASS_PANE).setWeight(4).apply(count(1, 2)))
-			).withPool(pool().setRolls(num(-1, 1)).add(item(END_CITY_MAP).apply(itemModifiers.getOrThrow(StellarityItemModifiers.END_CITY_MAP))))
+			).withPool(pool().setRolls(num(-1, 1)).add(item(END_CITY_MAP).apply(modifiers.getOrThrow(StellarityItemModifiers.END_CITY_MAP))))
 		);
 		chest.apply(END_VILLAGE_CARTOGRAPHER_SHULKER_BOX, lootTable().withPool(pool().setRolls(num(2, 3))
 			.add(item(PAPER).apply(count(1, 3))).add(item(GLASS_PANE).apply(count(1, 2)))
@@ -764,8 +785,8 @@ public interface StellarityLootTables {
 
 		chest.apply(END_SHIPWRECK_MAPS, lootTable()
 			.withPool(pool()
-				.add(item(END_CITY_MAP).apply(itemModifiers.getOrThrow(StellarityItemModifiers.END_CITY_MAP)))
-				.add(item(FLOATING_TREASURE_MAP).apply(itemModifiers.getOrThrow(StellarityItemModifiers.FLOATING_TREASURE_MAP)))
+				.add(item(END_CITY_MAP).apply(modifiers.getOrThrow(StellarityItemModifiers.END_CITY_MAP)))
+				.add(item(FLOATING_TREASURE_MAP).apply(modifiers.getOrThrow(StellarityItemModifiers.FLOATING_TREASURE_MAP)))
 			).withPool(pool().setRolls(num(10))
 				.add(item(MAP).setWeight(3))
 				.add(item(PAPER).setWeight(18).apply(count(1, 3)))
@@ -799,6 +820,87 @@ public interface StellarityLootTables {
 			).withPool(pool().add(empty()).add(item(EYE_ARMOR_TRIM_SMITHING_TEMPLATE)))
 			.withPool(pool().add(empty().setWeight(2)).add(item(ENDERITE_UPGRADE_SMITHING_TEMPLATE)))
 		);
+
+		var strongholdRandomPotion = chest.apply(STRONGHOLD_RANDOM_POTION, lootTable().withPool(pool()
+			.add(item(ENDURANCE_POTION).setWeight(10))
+			.add(item(LIFEFORCE_POTION).setWeight(10))
+			.add(item(LUCK_POTION).setWeight(10))
+			.add(item(AMARENE_POTION).setQuality(1))
+		));
+
+		chest.apply(STRONGHOLD_PORTAL_ROOM_BREWING, lootTable()
+			.withPool(pool().add(item(EMERALD).apply(count(0, 5))))
+			.withPool(pool().setRolls(num(5, 7))
+				.add(item(MAGMA_CREAM).setWeight(6))
+				.add(item(BLAZE_POWDER).setWeight(2))
+				.add(item(NETHER_WART).setWeight(9).apply(count(1, 2)))
+				.add(item(GLASS_BOTTLE).setWeight(6))
+				.add(item(POTION).apply(potion(Potions.WATER)))
+			).withPool(pool().setRolls(num(0, 1)).add(lootTable(strongholdRandomPotion)))
+		);
+
+		chest.apply(STRONGHOLD_PORTAL_ROOM_FRAME, lootTable().withPool(pool().setRolls(num(3))
+			.add(item(ENDER_PEARL).setWeight(8))
+			.add(item(ENDER_EYE).setWeight(4).setQuality(1))
+			.add(item(BLAZE_POWDER).setWeight(3))
+			.add(empty().setWeight(8))
+		));
+
+		chest.apply(STRONGHOLD_PORTAL_ROOM_LIBRARY, lootTable()
+			.withPool(pool().add(item(EMERALD).apply(count(0, 5))))
+			.withPool(pool().setRolls(num(4))
+				.add(item(BOOK).setWeight(18).apply(count(1, 2)))
+				.add(item(PAPER).setWeight(16).apply(count(2, 3)))
+				.add(item(MAP).setWeight(6))
+				.add(item(COMPASS).setWeight(2))
+				.add(item(BOOK).setWeight(1).setQuality(1).apply(enchant(enchantments, 18, 28)))
+			).withPool(pool().setRolls(num(-2, 1)).add(item(BOOK).apply(enchant(enchantments, 30, 30))))
+			.withPool(pool()
+				.add(empty().setWeight(3))
+				.add(lootTable(lootTable().withPool(pool()
+					.add(item(BOOK_OF_LIGHT))
+					.add(item(BOOK_OF_UPDRAFT))
+					.add(item(BOOK_OF_OBSTRUCT))
+				)))
+			)
+		);
+
+		chest.apply(STRONGHOLD_PORTAL_ROOM_TREASURE, lootTable().withPool(pool().setRolls(num(5))
+			.add(item(DIAMOND).setWeight(3).setQuality(1).apply(count(1, 2)))
+			.add(item(IRON_INGOT).setWeight(6).apply(count(2, 3)))
+			.add(item(GOLD_INGOT).setWeight(7).apply(count(1, 3)))
+			.add(item(EMERALD).setWeight(9).apply(count(3, 5)))
+		));
+
+		chest.apply(STRONGHOLD_PRISON_ALLAY, lootTable());
+
+		chest.apply(STRONGHOLD_PRISON_REGULAR, lootTable());
+
+		chest.apply(STRONGHOLD_COFFIN, lootTable());
+
+		chest.apply(STRONGHOLD_CORRIDOR, lootTable());
+
+		chest.apply(STRONGHOLD_FARM, lootTable());
+
+		chest.apply(STRONGHOLD_JUNK, lootTable());
+
+		chest.apply(STRONGHOLD_LIBRARY, lootTable());
+
+		chest.apply(STRONGHOLD_RASCAL_CROSSING, lootTable());
+
+		chest.apply(STRONGHOLD_RITUAL_CROSSING, lootTable());
+
+		chest.apply(STRONGHOLD_SCULK_CROSSING, lootTable());
+
+		chest.apply(STRONGHOLD_SECRET_COFFIN, lootTable());
+
+		chest.apply(STRONGHOLD_SPIDER_CROSSING, lootTable());
+
+		chest.apply(STRONGHOLD_STORAGE, lootTable());
+
+		chest.apply(STRONGHOLD_WORKSHOP_LOOT, lootTable());
+
+		chest.apply(STRONGHOLD_WORKSHOP_MATERIALS, lootTable());
 
 		generic.apply(CHAPEL_OF_LIGHT_EQUIPMENT, lootTable()
 			.withPool(pool().setRolls(num(3, 5))

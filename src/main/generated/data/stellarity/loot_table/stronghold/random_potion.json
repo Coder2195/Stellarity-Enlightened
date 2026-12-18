@@ -1,0 +1,58 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "stellarity:item_stack",
+          "name": {
+            "components": {
+              "minecraft:potion_contents": {
+                "potion": "stellarity:endurance"
+              }
+            },
+            "id": "minecraft:potion"
+          },
+          "weight": 10
+        },
+        {
+          "type": "stellarity:item_stack",
+          "name": {
+            "components": {
+              "minecraft:potion_contents": {
+                "potion": "stellarity:lifeforce"
+              }
+            },
+            "id": "minecraft:potion"
+          },
+          "weight": 10
+        },
+        {
+          "type": "stellarity:item_stack",
+          "name": {
+            "components": {
+              "minecraft:potion_contents": {
+                "potion": "stellarity:luck"
+              }
+            },
+            "id": "minecraft:potion"
+          },
+          "weight": 10
+        },
+        {
+          "type": "stellarity:item_stack",
+          "name": {
+            "components": {
+              "minecraft:potion_contents": {
+                "potion": "stellarity:amarene"
+              }
+            },
+            "id": "minecraft:potion"
+          },
+          "quality": 1
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}
