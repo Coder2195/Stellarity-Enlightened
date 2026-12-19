@@ -35,6 +35,7 @@ public interface StellarityStructures {
 	ResourceKey<Structure> FISHING_HUT = id("fishing_hut");
 	ResourceKey<Structure> EXTRA_FISHING_HUT = id("extra_fishing_hut");
 
+
 	static void bootstrap(BootstrapContext<Structure> context) {
 		var templatePools = context.lookup(Registries.TEMPLATE_POOL);
 		var biomes = context.lookup(Registries.BIOME);
@@ -94,6 +95,19 @@ public interface StellarityStructures {
 			), templatePools.getOrThrow(StellarityTemplatePools.FISHING_HUT_BASEPLATE), Optional.empty(), 1, height(absolute(0)), false,
 			Optional.of(Heightmap.Types.WORLD_SURFACE_WG), new JigsawStructure.MaxDistance(70), List.of(), JigsawStructure.DEFAULT_DIMENSION_PADDING, JigsawStructure.DEFAULT_LIQUID_SETTINGS
 		));
+
+		// fucking api won't let me register cuz mojang already did
+//		context.register(BuiltinStructures.STRONGHOLD, new JigsawStructure(
+//			new Structure.StructureSettings(
+//				biomes.getOrThrow(BiomeTags.HAS_STRONGHOLD), new HashMap<>() {{
+//				put(MobCategory.MONSTER, new StructureSpawnOverride(BoundingBoxType.PIECE, WeightedList.of()));
+//				put(MobCategory.MISC, new StructureSpawnOverride(BoundingBoxType.PIECE, WeightedList.of()));
+//				put(MobCategory.AMBIENT, new StructureSpawnOverride(BoundingBoxType.PIECE, WeightedList.of()));
+//			}}, GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.ENCAPSULATE
+//			), templatePools.getOrThrow(StellarityTemplatePools.STRONGHOLD_START), Optional.of(Stellarity.id("stronghold_anchor")),
+//			7, height(absolute(-20), absolute(15)), false, Optional.empty(),
+//			new JigsawStructure.MaxDistance(120), List.of(), new DimensionPadding(15), LiquidSettings.IGNORE_WATERLOGGING
+//		));
 
 
 	}
