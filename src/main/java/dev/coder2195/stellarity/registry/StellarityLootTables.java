@@ -274,10 +274,9 @@ public interface StellarityLootTables {
 			))
 		));
 
-		var voidFishingFisherOfVoids = fishing.apply(VOID_FISHING_FISHER_OF_VOIDS, lootTable().withPool(pool().add(item(FISHER_OF_VOIDS)
+		fishing.apply(VOID_FISHING_FISHER_OF_VOIDS, lootTable().withPool(pool().add(item(FISHER_OF_VOIDS)
 			.apply(damage(0.15f, 0.75f))
 		)));
-
 
 		var voidFishingAmethystBiomes = fishing.apply(VOID_FISHING_LOCATION_AMETHYST_BIOMES, lootTable().withPool(pool()
 			.add(item(AMETHYST_BUDFISH).setWeight(16))
@@ -872,35 +871,247 @@ public interface StellarityLootTables {
 			.add(item(EMERALD).setWeight(9).apply(count(3, 5)))
 		));
 
-		chest.apply(STRONGHOLD_PRISON_ALLAY, lootTable());
+		chest.apply(STRONGHOLD_PRISON_ALLAY, lootTable().withPool(pool().setRolls(num(0, 3))
+			.add(item(BREAD).apply(count(0, 2)))
+			.add(item(APPLE).setWeight(2).apply(count(1, 2)))
+			.add(item(FEATHER).apply(count(0, 1)))
+			.add(item(AMETHYST_SHARD).setQuality(1).apply(count(1, 2)))
+			.add(item(SUGAR).apply(count(1, 2)))
+		));
 
-		chest.apply(STRONGHOLD_PRISON_REGULAR, lootTable());
+		chest.apply(STRONGHOLD_PRISON_REGULAR, lootTable().withPool(pool().setRolls(num(0, 3))
+			.add(item(STRING).apply(count(1, 3)))
+			.add(item(LEATHER_CHESTPLATE).apply(damage(0.2f, 0.6f)))
+			.add(item(BREAD).apply(count(1, 2)))
+			.add(item(PAPER).apply(count(1, 2)))
+			.add(item(FEATHER))
+			.add(item(STICK).apply(count(1, 2)))
+			.add(item(FLINT))
+		));
 
-		chest.apply(STRONGHOLD_COFFIN, lootTable());
+		chest.apply(STRONGHOLD_COFFIN, lootTable()
+			.withPool(pool().add(item(GUNPOWDER).apply(count(binomial(5, 0.25f)))))
+			.withPool(pool().add(item(BONE).apply(count(binomial(5, 0.5f)))))
+			.withPool(pool().add(item(ROTTEN_FLESH).apply(count(binomial(5, 0.5f)))))
+		);
 
-		chest.apply(STRONGHOLD_CORRIDOR, lootTable());
+		var strongholdArmorTrimModifier = modifiers.getOrThrow(StellarityItemModifiers.STRONGHOLD_ARMOR_TRIM);
 
-		chest.apply(STRONGHOLD_FARM, lootTable());
+		chest.apply(STRONGHOLD_CORRIDOR, lootTable()
+			.withPool(pool().setRolls(num(5, 7))
+				.add(item(CROSSBOW).setWeight(2).apply(enchant(enchantments, 15, 29)))
+				.add(item(EMERALD).setWeight(10).apply(count(2, 3)))
+				.add(item(IRON_INGOT).setWeight(8).apply(count(1, 3)))
+				.add(item(GOLD_INGOT).setWeight(4).apply(count(1, 2)))
+				.add(item(REDSTONE).setWeight(5).apply(count(3, 5)))
+				.add(item(BREAD).setWeight(11).apply(count(1, 2)))
+				.add(item(APPLE).setWeight(10).apply(count(1, 2)))
+				.add(item(IRON_PICKAXE).setWeight(2))
+				.add(item(BOOK).apply(enchant(enchantments, 18, 28)))
+				.add(item(GOLDEN_APPLE).setQuality(1))
+				.add(item(DIAMOND_PICKAXE).apply(damage(0.2f, 0.45f)))
+				.add(item(IRON_SWORD).apply(enchant(enchantments, 15, 29)))
+				.add(item(IRON_CHESTPLATE).apply(strongholdArmorTrimModifier))
+				.add(item(IRON_BOOTS).apply(strongholdArmorTrimModifier))
+				.add(item(IRON_LEGGINGS).apply(strongholdArmorTrimModifier))
+				.add(item(IRON_HELMET).apply(strongholdArmorTrimModifier))
+			).withPool(pool().setRolls(num(-3, 1)).add(item(BOOK).apply(enchant(
+				enchantments, Enchantments.PROTECTION, Enchantments.BLAST_PROTECTION, Enchantments.FIRE_PROTECTION, Enchantments.PROJECTILE_PROTECTION
+			))))
+		);
 
-		chest.apply(STRONGHOLD_JUNK, lootTable());
+		chest.apply(STRONGHOLD_FARM, lootTable().withPool(pool().setRolls(num(4, 5))
+			.add(item(BAMBOO).setWeight(6).apply(count(1, 4)))
+			.add(item(PUMPKIN).setWeight(6))
+			.add(item(MELON).setWeight(6))
+			.add(item(POTATO).setWeight(13).apply(count(1, 2)))
+			.add(item(WHEAT).setWeight(13).apply(count(1, 2)))
+			.add(item(CARROT).setWeight(13).apply(count(1, 2)))
+			.add(item(WHEAT_SEEDS).setWeight(5))
+			.add(item(BEETROOT_SEEDS).setWeight(5))
+			.add(item(BEETROOT).setWeight(7).apply(count(1, 2)))
+			.add(item(SUGAR_CANE).setWeight(10).apply(count(1, 2)))
+		));
 
-		chest.apply(STRONGHOLD_LIBRARY, lootTable());
+		chest.apply(STRONGHOLD_JUNK, lootTable()
+			.withPool(pool().setRolls(num(1, 3))
+				.add(item(STICK).setWeight(2))
+				.add(item(BONE).setWeight(2))
+				.add(item(EGG))
+				.add(item(BOOK))
+				.add(item(FLINT).setWeight(2))
+				.add(item(FEATHER).setWeight(2))
+				.add(item(WHEAT))
+				.add(item(STRING).setWeight(2))
+				.add(item(CHARCOAL))
+				.add(item(IRON_NUGGET))
+				.add(item(BOWL))
+				.add(item(RABBIT_HIDE).setWeight(2))
+				.add(item(LEATHER).setWeight(2))
+				.add(item(PAPER).setWeight(2))
+				.add(item(GLASS_BOTTLE))
+				.add(item(BROWN_MUSHROOM))
+				.add(item(QUARTZ).setQuality(1))
+				.add(item(ARROW).setQuality(1))
+				.add(item(CLAY_BALL))
+				.add(item(BRICK))
+				.add(item(COAL))
+				.add(item(TRIPWIRE_HOOK))
+				.apply(count(0, 2))
+			)
+			.withPool(pool().setRolls(num(-3, 1))
+				.add(item(LEATHER_HELMET).apply(damage(0.05f, 0.25f)))
+				.add(item(LEATHER_CHESTPLATE).apply(damage(0.05f, 0.25f)))
+				.add(item(LEATHER_BOOTS).apply(damage(0.05f, 0.25f)))
+				.add(item(LEATHER_LEGGINGS).apply(damage(0.05f, 0.25f)))
+				.add(item(IRON_AXE).setWeight(2).apply(damage(0.05f, 0.25f)))
+				.add(item(FISHING_ROD).setWeight(2).apply(damage(0.05f, 0.25f)))
+			).withPool(pool().setRolls(num(2, 3))
+				.add(item(SMOOTH_STONE_SLAB))
+				.add(item(STONE_SLAB))
+				.add(item(COBBLESTONE_SLAB))
+				.add(item(WOOL.white()))
+				.add(item(WOOL.cyan()))
+				.add(item(WOOL.black()))
+				.add(item(OAK_LOG))
+				.add(item(SPRUCE_LOG))
+				.add(item(DARK_OAK_LOG))
+				.add(item(STRIPPED_OAK_LOG))
+				.add(item(STRIPPED_SPRUCE_LOG))
+				.add(item(STRIPPED_DARK_OAK_LOG))
+				.add(item(COBBLESTONE))
+				.add(item(DIRT))
+				.add(item(COARSE_DIRT))
+				.add(item(WHEAT_SEEDS))
+				.add(item(OAK_PLANKS))
+				.add(item(SPRUCE_PLANKS))
+				.add(item(DARK_OAK_PLANKS))
+				.apply(count(0, 1))
+			)
+		);
 
-		chest.apply(STRONGHOLD_RASCAL_CROSSING, lootTable());
+		chest.apply(STRONGHOLD_LIBRARY, lootTable()
+			.withPool(pool().add(item(EMERALD).apply(count(0, 5))))
+			.withPool(pool().setRolls(num(5, 7))
+				.add(item(BOOK).setWeight(14).apply(count(1, 2)))
+				.add(item(PAPER).setWeight(12).apply(count(1, 3)))
+				.add(item(CANDLE).setWeight(5).apply(count(0, 2)))
+				.add(item(BOOK).setQuality(1).apply(enchant(enchantments, 15, 28)))
+				.add(item(FEATHER).setWeight(7).apply(count(0, 2)))
+				.add(item(INK_SAC).setWeight(5).apply(count(0, 2)))
+			).withPool(pool().setRolls(num(0, 2))
+				.add(item(COMPASS).setWeight(4))
+				.add(item(MAP).setWeight(4))
+				.add(item(CLOCK).setWeight(2))
+			).withPool(pool().add(item(EYE_ARMOR_TRIM_SMITHING_TEMPLATE)).when(randomChance(0.25f)))
+			.withPool(pool()
+				.add(empty().setWeight(24))
+				.add(item(BOOK_OF_LIGHT))
+				.add(item(BOOK_OF_UPDRAFT))
+				.add(item(BOOK_OF_OBSTRUCT))
+			)
+		);
 
-		chest.apply(STRONGHOLD_RITUAL_CROSSING, lootTable());
+		chest.apply(STRONGHOLD_RASCAL_CROSSING, lootTable()
+			.withPool(pool().add(item(IRON_PICKAXE).apply(damage(0.5f, 0.8f))).when(chance(0.3333f)))
+			.withPool(pool().setRolls(num(2))
+				.add(item(FLINT).setWeight(6).setQuality(-1).apply(count(1, 3)))
+				.add(item(RAW_IRON).setWeight(9).apply(count(1, 4)))
+				.add(item(RAW_COPPER).setWeight(9).apply(count(1, 4)))
+				.add(item(RAW_GOLD).setWeight(5).apply(count(1, 3)))
+				.add(item(REDSTONE).setWeight(4).apply(count(4, 7)))
+				.add(item(LAPIS_LAZULI).setWeight(4).setQuality(1).apply(count(4, 7)))
+				.add(item(COAL).setWeight(10).apply(count(3, 8)))
+			).withPool(pool()
+				.add(item(RAIL).setWeight(20).apply(count(4, 8)))
+				.add(item(MINECART).setWeight(10))
+				.add(item(TORCH).setWeight(15).apply(count(1, 7)))
+			).withPool(pool().setRolls(num(2))
+				.add(item(BREAD).setWeight(15).apply(count(1, 2)))
+				.add(item(GLOW_BERRIES).setWeight(15).apply(count(2, 3)))
+				.add(item(MELON_SEEDS).setWeight(10).apply(count(2, 3)))
+				.add(item(PUMPKIN_SEEDS).setWeight(10).apply(count(2, 3)))
+				.add(item(BEETROOT_SEEDS).setWeight(10).apply(count(2, 3)))
+			)
+		);
 
-		chest.apply(STRONGHOLD_SCULK_CROSSING, lootTable());
+		chest.apply(STRONGHOLD_RITUAL_CROSSING, lootTable()
+			.withPool(pool().setRolls(num(2, 3))
+				.add(item(DYED_CANDLE.red()).apply(countAdd(1, 3)))
+				.add(item(DYED_CANDLE.black()).apply(countAdd(1, 3)))
+				.add(item(CANDLE).apply(countAdd(1, 3)))
+			).withPool(pool()
+				.add(item(BOOK).setWeight(4).apply(count(1, 2)))
+				.add(item(BOOK).apply(enchant(enchantments, Enchantments.BINDING_CURSE, Enchantments.VANISHING_CURSE)))
+			).withPool(pool().setRolls(num(0, 1)).add(item(FLINT_AND_STEEL).apply(damage(0.17f, 0.5f))))
+		);
 
-		chest.apply(STRONGHOLD_SECRET_COFFIN, lootTable());
+		chest.apply(STRONGHOLD_SCULK_CROSSING, lootTable()
+			.withPool(pool().setRolls(num(3, 5))
+				.add(item(SCULK).setWeight(6).apply(countAdd(1, 3)))
+				.add(item(BONE).setWeight(4).apply(countAdd(0, 1)))
+				.add(item(GUNPOWDER).setWeight(2).apply(countAdd(0, 1)))
+			).withPool(pool().setRolls(num(-2, 1)).add(item(BOOK).apply(enchant(enchantments, Enchantments.UNBREAKING, Enchantments.MENDING))))
+		);
 
-		chest.apply(STRONGHOLD_SPIDER_CROSSING, lootTable());
+		chest.apply(STRONGHOLD_SECRET_COFFIN, lootTable()
+			.withPool(pool().add(item(GUNPOWDER).apply(count(binomial(5, 0.25f)))))
+			.withPool(pool().add(item(BONE).apply(count(binomial(5, 0.5f)))))
+			.withPool(pool().add(item(ROTTEN_FLESH).apply(count(binomial(5, 0.5f)))))
+			.withPool(pool().add(item(EMERALD).apply(count(2, 5))))
+			.withPool(pool().setRolls(num(-1, 1)).add(item(DIAMOND).apply(count(0, 2))))
+		);
 
-		chest.apply(STRONGHOLD_STORAGE, lootTable());
+		chest.apply(STRONGHOLD_SPIDER_CROSSING, lootTable().withPool(pool().setRolls(num(10, 13))
+			.add(item(COBWEB).setWeight(12).apply(countAdd(3, 6)))
+			.add(item(STRING).setWeight(15).apply(countAdd(6, 10)))
+		));
 
-		chest.apply(STRONGHOLD_WORKSHOP_LOOT, lootTable());
+		chest.apply(STRONGHOLD_STORAGE, lootTable().withPool(pool().setRolls(num(2, 4))
+			.add(item(GOLD_NUGGET).apply(count(1, 3)))
+			.add(item(DANDELION).setWeight(2))
+			.add(item(POPPY))
+			.add(item(POTATO).setWeight(10).apply(count(1, 2)))
+			.add(item(BREAD).setWeight(10))
+			.add(item(APPLE).setWeight(10).apply(count(1, 2)))
+			.add(item(BOOK))
+			.add(item(FEATHER))
+			.add(item(EMERALD).setWeight(2).apply(count(1, 2)))
+			.add(item(DARK_OAK_SAPLING).setWeight(5).apply(count(1, 2)))
+		));
 
-		chest.apply(STRONGHOLD_WORKSHOP_MATERIALS, lootTable());
+		chest.apply(STRONGHOLD_WORKSHOP_LOOT, lootTable()
+			.withPool(pool().setRolls(num(3, 8))
+				.add(item(DIAMOND).setWeight(3).apply(count(1, 2)))
+				.add(item(IRON_INGOT).setWeight(10).apply(count(1, 3)))
+				.add(item(GOLD_INGOT).setWeight(5).apply(count(1, 2)))
+				.add(item(REDSTONE).setWeight(15).apply(count(1, 3)))
+				.add(item(GOLDEN_APPLE).apply(count(1, 3)))
+				.add(item(IRON_PICKAXE).setWeight(5))
+				.add(item(IRON_SWORD).setWeight(5))
+				.add(item(IRON_CHESTPLATE).setWeight(5).apply(strongholdArmorTrimModifier))
+				.add(item(IRON_BOOTS).setWeight(5).apply(strongholdArmorTrimModifier))
+				.add(item(IRON_LEGGINGS).setWeight(5).apply(strongholdArmorTrimModifier))
+				.add(item(IRON_HELMET).setWeight(5).apply(strongholdArmorTrimModifier))
+				.add(item(OBSIDIAN).setWeight(5).apply(count(3, 7)))
+				.add(item(DARK_OAK_SAPLING).setWeight(5).apply(count(3, 7)))
+				.add(item(IRON_HORSE_ARMOR))
+				.add(item(GOLDEN_HORSE_ARMOR))
+			).withPool(pool()
+				.add(item(SHARANGA))
+				.add(item(COPPER_ELEKTRA_SHIELD))
+				.when(randomChance(0.1f))
+				.apply(damage(0.15f, 0.7f))
+			)
+		);
+
+		chest.apply(STRONGHOLD_WORKSHOP_MATERIALS, lootTable()
+			.withPool(pool().add(item(COAL).apply(count(1, 3))))
+			.withPool(pool().setRolls(num(2, 4))
+				.add(item(RAW_IRON).setWeight(2))
+				.add(item(RAW_GOLD))
+			)
+		);
 
 		generic.apply(CHAPEL_OF_LIGHT_EQUIPMENT, lootTable()
 			.withPool(pool().setRolls(num(3, 5))

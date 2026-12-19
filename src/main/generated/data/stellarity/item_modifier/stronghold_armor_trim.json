@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:sequence",
+  "functions": [
+    {
+      "type": "minecraft:set_components",
+      "components": {
+        "minecraft:trim": {
+          "material": "minecraft:gold",
+          "pattern": "minecraft:eye"
+        }
+      }
+    },
+    {
+      "type": "minecraft:set_components",
+      "components": {
+        "minecraft:trim": {
+          "material": "minecraft:diamond",
+          "pattern": "minecraft:eye"
+        }
+      }
+    },
+    {
+      "type": "minecraft:set_components",
+      "components": {
+        "minecraft:trim": {
+          "material": "minecraft:emerald",
+          "pattern": "minecraft:eye"
+        }
+      }
+    }
+  ]
+}
