@@ -1,0 +1,77 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stellarity:stronghold/headquarters/carpet/basalt_deltas",
+        "processors": "stellarity:stronghold",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stellarity:stronghold/headquarters/carpet/chorus_plants",
+        "processors": "stellarity:stronghold",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stellarity:stronghold/headquarters/carpet/derpy_creeper",
+        "processors": "stellarity:stronghold",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stellarity:stronghold/headquarters/carpet/desert",
+        "processors": "stellarity:stronghold",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stellarity:stronghold/headquarters/carpet/light_gray",
+        "processors": "stellarity:stronghold",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stellarity:stronghold/headquarters/carpet/light_gray_border",
+        "processors": "stellarity:stronghold",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stellarity:stronghold/headquarters/carpet/nether",
+        "processors": "stellarity:stronghold",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stellarity:stronghold/headquarters/carpet/warped_forest",
+        "processors": "stellarity:stronghold",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "stellarity:stronghold/fallback_end"
+}

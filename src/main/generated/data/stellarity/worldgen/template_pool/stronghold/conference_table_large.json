@@ -1,0 +1,41 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stellarity:stronghold/conference_room/table_large_1",
+        "processors": "stellarity:stronghold",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stellarity:stronghold/conference_room/table_large_2",
+        "processors": "stellarity:stronghold",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stellarity:stronghold/conference_room/table_large_3",
+        "processors": "stellarity:stronghold",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stellarity:stronghold/conference_room/table_large_4",
+        "processors": "stellarity:stronghold",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "stellarity:stronghold/fallback_end"
+}

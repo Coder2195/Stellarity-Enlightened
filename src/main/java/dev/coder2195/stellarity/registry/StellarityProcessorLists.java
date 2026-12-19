@@ -2,9 +2,11 @@ package dev.coder2195.stellarity.registry;
 
 import dev.coder2195.stellarity.Stellarity;
 import dev.coder2195.stellarity.util.tuple.Tuple3;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.EndPortalFrameBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.levelgen.structure.templatesystem.*;
 import net.minecraft.world.level.levelgen.structure.templatesystem.rule.blockentity.AppendLoot;
@@ -25,6 +27,7 @@ public interface StellarityProcessorLists {
 	ResourceKey<StructureProcessorList> END_SHIPWRECK = id("end_shipwreck");
 	ResourceKey<StructureProcessorList> CHAPEL_OF_LIGHT_FLOWERS = id("chapel_of_light_flowers");
 	ResourceKey<StructureProcessorList> IGNORE_STRUCTURE_BLOCKS = id("ignore_structure_blocks");
+	ResourceKey<StructureProcessorList> STRONGHOLD = id("stronghold");
 
 	static void bootstrap(BootstrapContext<StructureProcessorList> context) {
 
@@ -111,8 +114,32 @@ public interface StellarityProcessorLists {
 
 		context.register(IGNORE_STRUCTURE_BLOCKS, new StructureProcessorList(List.of(new BlockIgnoreProcessor(List.of(STRUCTURE_VOID, STRUCTURE_BLOCK, BARRIER)))));
 
-
-
+		context.register(STRONGHOLD, new StructureProcessorList(List.of(
+			new BlockIgnoreProcessor(List.of(STRUCTURE_VOID)),
+			new RuleProcessor(Stream.concat(
+				Stream.of(
+					new Tuple3<>(LANTERN, 0.2f, AIR),
+					new Tuple3<>(WALL_TORCH, 0.2f, AIR),
+					new Tuple3<>(CRACKED_STONE_BRICKS, 0.2f, COBBLESTONE),
+					new Tuple3<>(STONE_BRICKS, 0.009f, MOSSY_STONE_BRICKS),
+					new Tuple3<>(STONE_BRICKS, 0.11f, CRACKED_STONE_BRICKS),
+					new Tuple3<>(TUFF_BRICKS, 0.25f, POLISHED_TUFF),
+					new Tuple3<>(CARPET.purple(), 0.2f, AIR),
+					new Tuple3<>(CARPET.purple(), 0.333f, CARPET.magenta()),
+					new Tuple3<>(IRON_TRAPDOOR, 0.15f, AIR),
+					new Tuple3<>(COBWEB, 0.2f, AIR)
+				).map(b ->
+					new ProcessorRule(new RandomBlockMatchTest(b._1(), b._2()), AlwaysTrueTest.INSTANCE, from(b._3()))
+				),
+				Stream.concat(
+					Direction.Plane.HORIZONTAL.stream().map(direction -> new ProcessorRule(
+						new RandomBlockStateMatchTest(from(END_PORTAL_FRAME).setValue(EndPortalFrameBlock.FACING, direction), 0.1f),
+						AlwaysTrueTest.INSTANCE, from(END_PORTAL_FRAME).setValue(EndPortalFrameBlock.FACING, direction).setValue(EndPortalFrameBlock.HAS_EYE, true)
+					)),
+					Stream.of(new ProcessorRule(new BlockMatchTest(DECORATED_POT), AlwaysTrueTest.INSTANCE, PosAlwaysTrueTest.INSTANCE, from(DECORATED_POT), new AppendLoot(StellarityLootTables.STRONGHOLD_JUNK)))
+				)
+			).toList())
+		)));
 	}
 
 	private static ResourceKey<StructureProcessorList> id(String id) {

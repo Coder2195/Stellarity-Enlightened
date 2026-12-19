@@ -1,0 +1,41 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stellarity:stronghold/portal_room_nether_portal/1",
+        "processors": "stellarity:stronghold",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stellarity:stronghold/portal_room_nether_portal/2",
+        "processors": "stellarity:stronghold",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stellarity:stronghold/portal_room_nether_portal/3",
+        "processors": "stellarity:stronghold",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stellarity:stronghold/portal_room_nether_portal/4",
+        "processors": "stellarity:stronghold",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "stellarity:stronghold/fallback_end"
+}
