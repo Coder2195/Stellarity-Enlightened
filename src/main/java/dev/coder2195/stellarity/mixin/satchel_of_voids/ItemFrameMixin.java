@@ -27,9 +27,9 @@ public abstract class ItemFrameMixin extends HangingEntity {
 	}
 
 	@Inject(method = "onItemChanged", at = @At("HEAD"), cancellable = true)
-	private void convertIntoAltar(ItemStack itemStack, CallbackInfo ci) {
+	private void convertIntoAltar(ItemStack item, CallbackInfo ci) {
 
-		if (!(level() instanceof ServerLevel level) || !itemStack.is(StellarityItems.SATCHEL_OF_VOIDS)) return;
+		if (!(level() instanceof ServerLevel level) || !item.is(StellarityItems.SATCHEL_OF_VOIDS)) return;
 
 		var targetPos = blockPosition().relative(getDirection().getOpposite(), 1);
 		if (!level.getBlockState(targetPos).is(Blocks.CRYING_OBSIDIAN)) return;

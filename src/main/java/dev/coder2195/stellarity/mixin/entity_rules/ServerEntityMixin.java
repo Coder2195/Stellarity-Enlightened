@@ -23,7 +23,7 @@ public class ServerEntityMixin {
 	@Definition(id = "shouldSendPosition", local = @Local(type = boolean.class, name = "shouldSendPosition"))
 	@Expression("shouldSendPosition = ?")
 	@Inject(method = "sendChanges", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
-	private void sdffds(CallbackInfo ci, @Local(name = "shouldSendPosition") LocalBooleanRef positionChanged) {
+	private void noPosUpdateEntities(CallbackInfo ci, @Local(name = "shouldSendPosition") LocalBooleanRef positionChanged) {
 		if (entity instanceof DragonBreathCauldronIngredient) positionChanged.set(false);
 	}
 }

@@ -1,10 +1,9 @@
 package dev.coder2195.stellarity.mixin.starless_scythe;
 
-import net.minecraft.core.Holder;
+import dev.coder2195.stellarity.registry.StellarityItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -34,6 +33,8 @@ public abstract class LivingEntityMixin extends Entity {
 		var attacker = source.getDirectEntity();
 		if (!(attacker instanceof LivingEntity livingEntity)) return;
 		var weapon = attacker.getWeaponItem();
+		if (!weapon.is(StellarityItems.STARLESS_SCYTHE)) return;
+
 		var enchantments = level.holderLookup(Registries.ENCHANTMENT);
 		var efficiency = EnchantmentHelper.getItemEnchantmentLevel(enchantments.getOrThrow(Enchantments.EFFICIENCY), weapon);
 		var fortune = EnchantmentHelper.getItemEnchantmentLevel(enchantments.getOrThrow(Enchantments.FORTUNE), weapon);
@@ -48,6 +49,8 @@ public abstract class LivingEntityMixin extends Entity {
 		var attacker = source.getDirectEntity();
 		if (!(attacker instanceof LivingEntity livingEntity)) return;
 		var weapon = attacker.getWeaponItem();
+		if (!weapon.is(StellarityItems.STARLESS_SCYTHE)) return;
+
 		var enchantments = level.holderLookup(Registries.ENCHANTMENT);
 		var silkTouch = EnchantmentHelper.getItemEnchantmentLevel(enchantments.getOrThrow(Enchantments.SILK_TOUCH), weapon);
 		if (silkTouch > 0) {

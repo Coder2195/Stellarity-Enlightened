@@ -34,21 +34,21 @@ public abstract class PotionContentsMixin {
 
 
 	@WrapOperation(method = "getColorOr", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/alchemy/PotionContents;getColorOptional(Ljava/lang/Iterable;)Ljava/util/OptionalInt;"))
-	private OptionalInt getColorThis(Iterable<MobEffectInstance> iterable, Operation<OptionalInt> original) {
+	private OptionalInt getColorThis(Iterable<MobEffectInstance> effects, Operation<OptionalInt> original) {
 		if (potion.isPresent()) {
 			Integer color = StellarityPotions.COLORS.get(potion.get());
 			if (color != null) return OptionalInt.of(color);
 		}
 
-		return original.call(iterable);
+		return original.call(effects);
 	}
 
 
 	@WrapMethod(method = "addToTooltip")
-	private void removeRedTooltip(Item.TooltipContext tooltipContext, Consumer<Component> consumer, TooltipFlag tooltipFlag, DataComponentGetter dataComponentGetter, Operation<Void> original) {
+	private void removeRedTooltip(Item.TooltipContext context, Consumer<Component> consumer, TooltipFlag flag, DataComponentGetter components, Operation<Void> original) {
 		if (potion.map((p) -> p.is(Stellarity.id("red"))).orElse(false)) return;
 
-		original.call(tooltipContext, consumer, tooltipFlag, dataComponentGetter);
+		original.call(context, consumer, flag, components);
 	}
 
 

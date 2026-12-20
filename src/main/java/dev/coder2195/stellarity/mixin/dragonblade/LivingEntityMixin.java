@@ -22,11 +22,8 @@ public abstract class LivingEntityMixin extends Entity {
 		if (level.isClientSide()) return;
 
 		var dragonStacks = getAttached(StellarityDataAttachments.DRAGON_STACKS);
-		if (dragonStacks == null) return;
-		if (level.getGameTime() > dragonStacks.expiresAt()) {
+		if (dragonStacks != null && level.getGameTime() > dragonStacks.expiresAt()) this.removeAttached(StellarityDataAttachments.DRAGON_STACKS);
 
-			this.removeAttached(StellarityDataAttachments.DRAGON_STACKS);
-		}
 	}
 
 

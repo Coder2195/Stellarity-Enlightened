@@ -40,8 +40,8 @@ public abstract class LivingEntityMixin extends Entity implements AttachmentTarg
 	private boolean checkHurt(ServerLevel level, DamageSource source, float damage, Operation<Boolean> original) {
 		if (!original.call(level, source, damage)) return false;
 
-		if (random.nextBoolean() || source.is(StellarityDamageTypeTags.BLOCKS_SPIRIT_SUMMONING) || isDeadOrDying()) return true;
-		if (!(source.getEntity() instanceof LivingEntity attacker && attacker.isHolding(item -> item.is(StellarityItemTags.SPIRIT_DAGGERS)))) return true;
+		if (random.nextBoolean() || source.is(StellarityDamageTypeTags.BLOCKS_SPIRIT_SUMMONING) || isDeadOrDying() ||
+			!(source.getEntity() instanceof LivingEntity attacker && attacker.isHolding(item -> item.is(StellarityItemTags.SPIRIT_DAGGERS)))) return true;
 
 		long time = level.getGameTime();
 		if (getAttachedOrElse(StellarityDataAttachments.SPIRIT_ATTRACTABLE_AT, 0L) > time) return true;

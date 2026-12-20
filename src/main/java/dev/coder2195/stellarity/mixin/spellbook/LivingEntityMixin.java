@@ -27,6 +27,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -38,7 +39,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class LivingEntityMixin extends Entity {
 
 	@Unique
-	private Vec3 posOld;
+	private @Nullable Vec3 posOld;
 
 	@Shadow
 	protected abstract void updateFallFlying();
@@ -54,61 +55,8 @@ public abstract class LivingEntityMixin extends Entity {
 	}
 
 	@Unique
-	private Vec3 previousPos = null;
-	@Unique
-	private float rotation = 0;
+	private float returnSpellRotation = 0;
 
-	@Inject(method = "tick", at = @At("HEAD"))
-	private void returnSpellTick(CallbackInfo ci) {
-		var returnAt = getAttached(StellarityDataAttachments.RETURN_SPELL_AT);
-
-		var here = this.position();
-		if (returnAt == null) {
-			previousPos = here;
-			return;
-		}
-
-		var level = this.level();
-		long remainingTime = Math.max(0, returnAt - level.getGameTime());
-
-
-		rotation += 2f / (0.3f * remainingTime + 2.5f);
-
-		if (level.isClientSide()) {
-			for (Vec3 vec : BookOfReturn.PARTICLE_POSITIONS) {
-				var transformed = vec.yRot(rotation).add(here);
-				level.addParticle(BookOfReturn.RING_PARTICLE, transformed.x, transformed.y, transformed.z, 0, 0, 0);
-
-			}
-
-			double portalSpeed = 2.5 - remainingTime / (double) BookOfReturn.USE_DELAY;
-			for (int i = 0; i < remainingTime / 35d; i++) {
-				level.addParticle(ParticleTypes.PORTAL, here.x, here.y + 1.2, here.z, random.nextGaussian() * portalSpeed, random.nextGaussian() * portalSpeed, random.nextGaussian() * portalSpeed);
-				level.addParticle(ParticleTypes.ENCHANT, here.x, here.y + 1.2, here.z, random.nextGaussian() * portalSpeed, random.nextGaussian() * portalSpeed, random.nextGaussian() * portalSpeed);
-			}
-		}
-
-		if (remainingTime == 0) {
-			removeAttached(StellarityDataAttachments.RETURN_SPELL_AT);
-			if (((Object) this) instanceof Player player) {
-				player.getCooldowns().addCooldown(new ItemStack(StellarityItems.BOOK_OF_RETURN), BookOfReturn.RECHARGE_TIME);
-
-				if (player instanceof ServerPlayer serverPlayer) {
-					serverPlayer.teleport(serverPlayer.findRespawnPositionAndUseSpawnBlock(false, _ ->
-						serverPlayer.level().sendParticles(ColorParticleOption.create(ParticleTypes.FLASH, -1), serverPlayer.getX(), serverPlayer.getY() + 1.2, serverPlayer.getZ(), 1, 0, 0, 0, 0)
-					));
-				}
-			}
-		}
-
-		if (previousPos != null && previousPos.distanceTo(here) > 0.1) {
-
-			removeAttached(StellarityDataAttachments.RETURN_SPELL_AT);
-		}
-
-		previousPos = here;
-
-	}
 
 	@Definition(id = "hasEffect", method = "Lnet/minecraft/world/entity/LivingEntity;hasEffect(Lnet/minecraft/core/Holder;)Z")
 	@Definition(id = "LEVITATION", field = "Lnet/minecraft/world/effect/MobEffects;LEVITATION:Lnet/minecraft/core/Holder;")
@@ -142,7 +90,7 @@ public abstract class LivingEntityMixin extends Entity {
 
 	@Unique
 	private void drawTrail(Vec3 target, ParticleOptions particleOptions, double spacing) {
-
+		if (posOld == null) return;
 		var level = level();
 		var delta = target.subtract(posOld);
 		Stellarity.LOGGER.info("Trail drawn from {} to {} with delta {}", posOld, target, delta.length());
@@ -158,53 +106,48 @@ public abstract class LivingEntityMixin extends Entity {
 	}
 
 	@Unique
-	private void drawCloudCircle(Vec3 position){
+	private void drawCloudCircle(Vec3 position) {
 		var level = level();
-		for (int i=0; i<50; i++) {
+		for (int i = 0; i < 50; i++) {
 			var vec = position.add(new Vec3(2, 0, 0).yRot(i * Mth.TWO_PI / 50));
 			level.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, vec.x, vec.y, vec.z, 0, 0, 0);
 		}
 	}
 
 	@Inject(method = "tick", at = @At("HEAD"))
-	private void updraftSpellTick(CallbackInfo ci) {
+	private void spellTick(CallbackInfo ci) {
 		if (posOld == null) posOld = this.position();
 		var level = level();
 		var updraftGlidingUntil = getAttached(StellarityDataAttachments.UPDRAFT_GLIDING_UNTIL);
 		var updraftLevitationUntil = getAttached(StellarityDataAttachments.UPDRAFT_LEVITATION_UNTIL);
-		long gameTime = level.getGameTime();
-
-		boolean drawedTrail = false;
-
 		var updraftSlowFalling = getAttached(StellarityDataAttachments.UPDRAFT_SLOW_FALLING);
+		long gameTime = level.getGameTime();
+		boolean isClient = level.isClientSide();
+
 		if (updraftGlidingUntil != null) {
-			if (gameTime >= updraftGlidingUntil) {
+			if (!isClient && gameTime >= updraftGlidingUntil) {
 				removeAttached(StellarityDataAttachments.UPDRAFT_GLIDING_UNTIL);
 				setAttached(StellarityDataAttachments.UPDRAFT_SLOW_FALLING, Unit.INSTANCE);
-			} else if (level.isClientSide() && isFallFlying()) {
+			} else if (isClient && isFallFlying()) {
 				drawTrail(this.position(), ParticleTypes.END_ROD, 0.1);
-				drawedTrail = true;
 			}
 		}
 		if (updraftLevitationUntil != null) {
 			var timeLeft = updraftLevitationUntil - gameTime;
-			if (timeLeft <= 0) {
+			if (!isClient && timeLeft <= 0) {
 				removeAttached(StellarityDataAttachments.UPDRAFT_LEVITATION_UNTIL);
 				updateFallFlying();
 				// 7 is fall flying tag
 				setAttached(StellarityDataAttachments.UPDRAFT_GLIDING_UNTIL, gameTime + 7 * 20);
 				this.setSharedFlag(7, true);
-			} else if (level.isClientSide()) {
+			} else if (isClient) {
 				drawCloudCircle(this.position());
 			}
 		}
-
-
 		if (updraftSlowFalling != null) {
-			if (onGround()) removeAttached(StellarityDataAttachments.UPDRAFT_SLOW_FALLING);
-			else if (level.isClientSide()) {
+			if (!isClient && onGround()) removeAttached(StellarityDataAttachments.UPDRAFT_SLOW_FALLING);
+			else if (isClient) {
 				drawTrail(this.position(), ParticleTypes.CLOUD, 0.5);
-				drawedTrail = true;
 			}
 
 			if ((((LivingEntity) (Object) this) instanceof Player player) && !level.isClientSide()) {
@@ -214,9 +157,42 @@ public abstract class LivingEntityMixin extends Entity {
 				cooldowns.addCooldown(item, BookOfUpdraft.RECHARGE_TIME);
 			}
 		}
-		if (!drawedTrail) posOld = this.position();
-	}
 
+		var returnSpellAt = getAttached(StellarityDataAttachments.RETURN_SPELL_AT);
+		var here = this.position();
+		if (returnSpellAt != null) {
+			long remainingReturnTime = Math.max(0, returnSpellAt - level.getGameTime());
+			returnSpellRotation += 2f / (0.3f * remainingReturnTime + 2.5f);
+			if (isClient) {
+				for (Vec3 vec : BookOfReturn.PARTICLE_POSITIONS) {
+					var transformed = vec.yRot(returnSpellRotation).add(here);
+					level.addParticle(BookOfReturn.RING_PARTICLE, transformed.x, transformed.y, transformed.z, 0, 0, 0);
+				}
+
+				double portalSpeed = 2.5 - remainingReturnTime / (double) BookOfReturn.USE_DELAY;
+				for (int i = 0; i < remainingReturnTime / 35d; i++) {
+					level.addParticle(ParticleTypes.PORTAL, here.x, here.y + 1.2, here.z, random.nextGaussian() * portalSpeed, random.nextGaussian() * portalSpeed, random.nextGaussian() * portalSpeed);
+					level.addParticle(ParticleTypes.ENCHANT, here.x, here.y + 1.2, here.z, random.nextGaussian() * portalSpeed, random.nextGaussian() * portalSpeed, random.nextGaussian() * portalSpeed);
+				}
+			}
+
+			if (!isClient && remainingReturnTime == 0) {
+				removeAttached(StellarityDataAttachments.RETURN_SPELL_AT);
+				if (((Object) this) instanceof ServerPlayer player) {
+					player.getCooldowns().addCooldown(new ItemStack(StellarityItems.BOOK_OF_RETURN), BookOfReturn.RECHARGE_TIME);
+					player.teleport(player.findRespawnPositionAndUseSpawnBlock(false, _ ->
+						player.level().sendParticles(ColorParticleOption.create(ParticleTypes.FLASH, -1), player.getX(), player.getY() + 1.2, player.getZ(), 1, 0, 0, 0, 0)
+					));
+				}
+			}
+
+			if (posOld.distanceTo(here) > 0.01) removeAttached(StellarityDataAttachments.RETURN_SPELL_AT);
+		}
+
+		posOld = this.position();
+
+
+	}
 
 
 	@Unique
@@ -225,7 +201,7 @@ public abstract class LivingEntityMixin extends Entity {
 		return updraftGliding != null && level().getGameTime() < updraftGliding;
 	}
 
-	@ModifyExpressionValue(method = "canGlide", at= @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;canGlideUsing(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;)Z"))
+	@ModifyExpressionValue(method = "canGlide", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;canGlideUsing(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;)Z"))
 	private boolean addUpdraftGlide(boolean original) {
 		return original || canUpdraftGlide();
 	}
@@ -237,7 +213,7 @@ public abstract class LivingEntityMixin extends Entity {
 		return original && !canUpdraftGlide();
 	}
 
-	@ModifyExpressionValue(method = "getEffectiveGravity", at= @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;hasEffect(Lnet/minecraft/core/Holder;)Z"))
+	@ModifyExpressionValue(method = "getEffectiveGravity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;hasEffect(Lnet/minecraft/core/Holder;)Z"))
 	private boolean addUpdraftGravity(boolean original) {
 		return original || getAttached(StellarityDataAttachments.UPDRAFT_SLOW_FALLING) != null;
 	}

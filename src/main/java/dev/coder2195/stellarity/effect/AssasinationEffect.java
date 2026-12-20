@@ -8,8 +8,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
 public class AssasinationEffect extends MobEffect {
-	public AssasinationEffect(MobEffectCategory category, int color) {
-		super(category, color);
+	public AssasinationEffect() {
+		super(MobEffectCategory.BENEFICIAL, 0xff697fff);
 		this
 			.addAttributeModifier(Attributes.ATTACK_DAMAGE, Stellarity.id("effect.assasination"), 3, AttributeModifier.Operation.ADD_VALUE)
 			.addAttributeModifier(Attributes.MOVEMENT_SPEED, Stellarity.id("effect.assasination"), 0.35f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)

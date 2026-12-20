@@ -10,6 +10,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -31,7 +32,7 @@ public abstract class LivingEntityMixin extends Entity {
 	public abstract ItemStack getItemBySlot(EquipmentSlot slot);
 
 	@Unique
-	private Vec3 posOld;
+	private @Nullable Vec3 posOld;
 
 	@Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;updateSwimAmount()V"))
 	private void particles(CallbackInfo ci) {
@@ -52,6 +53,7 @@ public abstract class LivingEntityMixin extends Entity {
 	@Unique
 	@SuppressWarnings("DuplicatedCode")
 	private void drawTrail(Vec3 target, ParticleOptions options, Level level) {
+		if (posOld == null) return;
 		var delta = target.subtract(posOld);
 		var steps = delta.length() / 0.1;
 		var stepVec = delta.scale(1 / steps);
