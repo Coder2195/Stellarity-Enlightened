@@ -17,8 +17,7 @@ import dev.coder2195.stellarity.block.AltarOfTheAccursed;
 
 @Mixin(BlockBehaviour.BlockStateBase.class)
 public abstract class BlockStateBaseMixin extends StateHolder<Block, BlockState> {
-
-
+	@SuppressWarnings("NullableProblems")
 	protected BlockStateBaseMixin(Block owner, Property<?>[] propertyKeys, Comparable<?>[] propertyValues) {
 		super(owner, propertyKeys, propertyValues);
 	}
@@ -28,10 +27,10 @@ public abstract class BlockStateBaseMixin extends StateHolder<Block, BlockState>
 
 
 	@WrapMethod(method = "getDestroySpeed")
-	private float dynamicDestroySpeed(BlockGetter blockGetter, BlockPos blockPos, Operation<Float> original) {
+	private float dynamicDestroySpeed(BlockGetter level, BlockPos pos, Operation<Float> original) {
 		if (getBlock().equals(StellarityBlocks.ALTAR_OF_THE_ACCURSED) && getValue(AltarOfTheAccursed.PLACE_TYPE) == AltarOfTheAccursed.PlaceType.SATCHEL)
 			return 50;
 
-		return original.call(blockGetter, blockPos);
+		return original.call(level, pos);
 	}
 }

@@ -510,8 +510,7 @@ public interface StellarityItems {
 
 	Item DRAGONBLADE = register(StellarityItemIds.DRAGONBLADE, Dragonblade::new, Dragonblade.PROPERTIES);
 	Item STARLESS_SCYTHE = register(StellarityItemIds.STARLESS_SCYTHE, StarlessScythe::new, StarlessScythe.PROPERTIES);
-	Item PRISMEMBER = register(StellarityItemIds.PRISMEMBER, new Item.Properties().sword(ToolMaterial.NETHERITE, 3.0F, -2.4F)
-	.delayedComponent(DataComponents.DAMAGE_TYPE, context -> context.getOrThrow(StellarityDamageTypes.PRISMEMBER)));
+	Item PRISMEMBER = register(StellarityItemIds.PRISMEMBER, Prismember::new, Prismember.PROPERTIES);
 
 
 

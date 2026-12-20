@@ -1,4 +1,4 @@
-package dev.coder2195.stellarity.mixin.bow_attributes;
+package dev.coder2195.stellarity.mixin.bow_use;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -24,10 +24,9 @@ public abstract class BowItemMixin extends ProjectileWeaponItem {
 	}
 
 	@WrapOperation(method = "releaseUsing", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"))
-	private void customBowSound(Level instance, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, Operation<Void> original, @Local(name = "projectile") ItemStack projectile, @Local(name = "itemStack") ItemStack itemStack, @Local(argsOnly = true, name = "level") Level level, @Local(argsOnly = true, name = "entity") LivingEntity entity) {
+	private void customBowSound(Level instance, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, Operation<Void> original, @Local(name = "projectile") ItemStack projectile, @Local(name = "itemStack", argsOnly = true) ItemStack itemStack, @Local(argsOnly = true, name = "level") Level level, @Local(argsOnly = true, name = "entity") LivingEntity entity) {
 		if (this instanceof StellarityBow bow) {
 			var shootSound = bow.shootSound(itemStack, projectile, level, entity);
-			if (shootSound == null) return;
 
 			sound = Objects.requireNonNullElse(shootSound._1(), sound);
 			volume = Objects.requireNonNullElse(shootSound._2(), volume);

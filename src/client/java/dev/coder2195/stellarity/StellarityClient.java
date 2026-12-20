@@ -1,9 +1,8 @@
 package dev.coder2195.stellarity;
 
+import dev.coder2195.stellarity.client.event.StellarityClientNetworking;
 import dev.coder2195.stellarity.client.registry.*;
 import net.fabricmc.api.ClientModInitializer;
-import dev.coder2195.stellarity.client.event.StellarityClientNetworking;
-import dev.coder2195.stellarity.client.event.StellarityClientTick;
 
 public class StellarityClient implements ClientModInitializer {
 	@Override
@@ -15,7 +14,6 @@ public class StellarityClient implements ClientModInitializer {
 		StellarityClientParticles.init();
 		StellarityEntityRenderers.init();
 		StellarityClientNetworking.init();
-		StellarityClientTick.init();
 		StellarityHUDs.init();
 	}
 }

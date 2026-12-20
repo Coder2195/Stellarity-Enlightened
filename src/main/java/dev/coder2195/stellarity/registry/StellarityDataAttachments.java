@@ -74,6 +74,8 @@ public interface StellarityDataAttachments {
 
 	AttachmentType<Long> PRISMEMBER_SPIN_AT = AttachmentRegistry.create(Stellarity.id("prismember_spin_at"), builder -> builder.persistent(Codec.LONG).syncWith(ByteBufCodecs.VAR_LONG, AttachmentSyncPredicate.targetOnly()));
 
+	AttachmentType<Long> TAMARIS_DISABLED_UNTIL = AttachmentRegistry.create(Stellarity.id("tamaris_disabled_until"), builder -> builder.persistent(Codec.LONG).syncWith(ByteBufCodecs.VAR_LONG, AttachmentSyncPredicate.targetOnly()));
+
 	static void init() {
 		Stellarity.LOGGER.info("Registering Stellarity Data Attachments");
 	}

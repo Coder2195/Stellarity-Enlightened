@@ -12,6 +12,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,13 +21,16 @@ import net.minecraft.util.Unit;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.DamageResistant;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -50,6 +54,29 @@ public class Dragonblade extends Item {
 	public static final ParticleOptions[] PARTICLES = {
 		new DustParticleOptions(0x2d004b, 1.5f), new DustParticleOptions(0x6500a9, 1.5f), new DustParticleOptions(0x9a00100, 1.5f)
 	};
+
+	@Override
+	public void stellarity$clientHeldTick(ItemStack itemStack, Level level, Player player, EquipmentSlot equipmentSlot) {
+		var nearbyEntities = level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(20), e -> e.hasAttached(StellarityDataAttachments.DRAGON_STACKS));
+		for (var nearbyEntity : nearbyEntities) {
+			var dragonStacks = nearbyEntity.getAttached(StellarityDataAttachments.DRAGON_STACKS);
+			if (dragonStacks == null) continue;
+			short stacks = dragonStacks.stacks();
+
+			var position = nearbyEntity.position();
+			var topHeadPos = position.y + nearbyEntity.getBbHeight() + 0.2;
+
+
+			if (dragonStacks.punched()) {
+				level.addAlwaysVisibleParticle(ParticleTypes.SMOKE, position.x, topHeadPos, position.z, 0, 0, 0);
+			} else {
+				for (int i = 0; i < Dragonblade.PARTICLES.length; i++) {
+					if (stacks <= i) break;
+					level.addAlwaysVisibleParticle(Dragonblade.PARTICLES[i], position.x, topHeadPos + 0.25 * i, position.z, 0, 0, 0);
+				}
+			}
+		}
+	}
 
 	@Override
 	public void postHurtEnemy(ItemStack itemStack, LivingEntity mob, LivingEntity attacker) {

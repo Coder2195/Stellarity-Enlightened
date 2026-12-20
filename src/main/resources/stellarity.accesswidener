@@ -8,6 +8,7 @@ inject-interface net/minecraft/world/entity/projectile/arrow/AbstractArrow dev/c
 inject-interface net/minecraft/world/level/levelgen/feature/EndSpikeFeature$EndSpike dev/coder2195/stellarity/interface_injection/ExtEndSpike
 inject-interface net/minecraft/world/level/dimension/end/EnderDragonFight dev/coder2195/stellarity/interface_injection/ExtEnderDragonFight
 inject-interface net/minecraft/world/damagesource/DamageType dev/coder2195/stellarity/interface_injection/ExtDamageType
+inject-interface net/minecraft/world/item/Item dev/coder2195/stellarity/interface_injection/ExtItem
 
 accessible class net/minecraft/world/effect/RegenerationMobEffect
 accessible class net/minecraft/server/commands/AdvancementCommands$Action

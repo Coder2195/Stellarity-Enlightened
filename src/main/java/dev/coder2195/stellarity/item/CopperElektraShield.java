@@ -5,6 +5,7 @@ import dev.coder2195.stellarity.networking.ClientboundElectricDashPayload;
 import dev.coder2195.stellarity.registry.StellarityCriteriaTriggers;
 import dev.coder2195.stellarity.registry.StellarityDamageTypes;
 import dev.coder2195.stellarity.registry.StellarityDataComponents;
+import dev.coder2195.stellarity.registry.StellarityItems;
 import dev.coder2195.stellarity.util.NetworkingUtil;
 import dev.coder2195.stellarity.util.tuple.Tuple2;
 import net.minecraft.core.component.DataComponents;
@@ -22,6 +23,7 @@ import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.component.BlocksAttacks;
@@ -46,6 +48,20 @@ public class CopperElektraShield extends ShieldItem {
 
 	public CopperElektraShield(Properties properties) {
 		super(properties);
+	}
+
+	@Override
+	public void stellarity$clientHeldTick(ItemStack itemStack, Level level, Player player, EquipmentSlot equipmentSlot) {
+		var mainHand = player.getMainHandItem();
+		var offHand = player.getOffhandItem();
+
+		var gameTime = level.getGameTime();
+
+		var target = mainHand.is(StellarityItems.COPPER_ELEKTRA_SHIELD) ? mainHand : offHand;
+		long rechargesAt = target.getOrDefault(StellarityDataComponents.RECHARGES_AT, gameTime);
+
+		if ((rechargesAt - gameTime) % CopperElektraShield.DASH_CHARGE_TIME == 1)
+			player.playSound(SoundEvents.NOTE_BLOCK_BELL.value(), 1.0f, 0f);
 	}
 
 	public static final Properties PROPERTIES = new Properties().stacksTo(1).durability(336).rarity(Rarity.UNCOMMON)

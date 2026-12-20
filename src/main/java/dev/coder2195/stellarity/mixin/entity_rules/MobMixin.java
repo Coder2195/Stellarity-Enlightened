@@ -1,4 +1,4 @@
-package dev.coder2195.stellarity.mixin.entity_goals;
+package dev.coder2195.stellarity.mixin.entity_rules;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;

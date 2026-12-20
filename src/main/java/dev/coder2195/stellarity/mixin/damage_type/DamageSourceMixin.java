@@ -1,4 +1,4 @@
-package dev.coder2195.stellarity.mixin.death_messages;
+package dev.coder2195.stellarity.mixin.damage_type;
 
 import com.google.common.collect.ImmutableMap;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
