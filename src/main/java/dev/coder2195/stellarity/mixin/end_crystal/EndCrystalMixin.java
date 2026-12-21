@@ -4,10 +4,12 @@ import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import dev.coder2195.stellarity.Stellarity;
+import dev.coder2195.stellarity.StellarityConfig;
+import dev.coder2195.stellarity.interface_injection.ExtEndCrystal;
 import dev.coder2195.stellarity.mixin.accessor.EnderDragonFightAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
@@ -28,9 +30,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import dev.coder2195.stellarity.Stellarity;
-import dev.coder2195.stellarity.StellarityConfig;
-import dev.coder2195.stellarity.interface_injection.ExtEndCrystal;
 
 @Mixin(EndCrystal.class)
 public abstract class EndCrystalMixin extends Entity implements ExtEndCrystal {
@@ -73,7 +72,7 @@ public abstract class EndCrystalMixin extends Entity implements ExtEndCrystal {
 	private boolean shouldDrop(DamageSource damageSource) {
 		var type = stellarity$getType();
 		if (type.equals(Type.RESPAWN)) return true;
-		if (!(damageSource.getEntity() instanceof Player player) || player.isCrouching()) return false;
+		if (!(damageSource.getEntity() instanceof Player player) || player.isShiftKeyDown()) return false;
 
 		return type.equals(Type.NORMAL) && level() instanceof ServerLevel serverLevel && StellarityConfig.get(serverLevel.getServer()).enableEndCrystalDrop();
 	}

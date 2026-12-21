@@ -35,7 +35,7 @@ public class Tamaris extends Item {
 	}
 
 	@Override
-	public void stellarity$clientHeldTick(ItemStack itemStack, Level level, Player player, EquipmentSlot equipmentSlot) {
+	public void stellarity$playerClientHeldTick(ItemStack itemStack, Level level, Player player, EquipmentSlot equipmentSlot) {
 		var nearbyEntities = level.getEntitiesOfClass(
 			LivingEntity.class, player.getBoundingBox().inflate(10),
 			e -> !e.equals(player) && e.isAlive() && e.getHealth() / e.getMaxHealth() < 0.25f

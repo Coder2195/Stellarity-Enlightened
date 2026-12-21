@@ -5,6 +5,7 @@ import dev.coder2195.stellarity.networking.ClientboundDragonbladePunchPayload;
 import dev.coder2195.stellarity.registry.*;
 import dev.coder2195.stellarity.tags.StellarityEntityTypeTags;
 import dev.coder2195.stellarity.util.DragonStacks;
+import dev.coder2195.stellarity.util.EntityUtil;
 import dev.coder2195.stellarity.util.NetworkingUtil;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -56,7 +57,7 @@ public class Dragonblade extends Item {
 	};
 
 	@Override
-	public void stellarity$clientHeldTick(ItemStack itemStack, Level level, Player player, EquipmentSlot equipmentSlot) {
+	public void stellarity$playerClientHeldTick(ItemStack itemStack, Level level, Player player, EquipmentSlot equipmentSlot) {
 		var nearbyEntities = level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(20), e -> e.hasAttached(StellarityDataAttachments.DRAGON_STACKS));
 		for (var nearbyEntity : nearbyEntities) {
 			var dragonStacks = nearbyEntity.getAttached(StellarityDataAttachments.DRAGON_STACKS);
@@ -83,13 +84,12 @@ public class Dragonblade extends Item {
 		super.postHurtEnemy(itemStack, mob, attacker);
 
 		var dragonStacks = mob.getAttachedOrElse(StellarityDataAttachments.DRAGON_STACKS, DragonStacks.EMPTY);
-		var player = attacker instanceof ServerPlayer p ? p : null;
 
-		if ((player != null ? player.isShiftKeyDown() : attacker.isCrouching()) && dragonStacks.stacks() >= 3) {
+		if (EntityUtil.isShifting(attacker) && dragonStacks.stacks() >= 3) {
 			dragonBladePunch(itemStack, mob, attacker);
 			return;
 		}
-		if (player != null && dragonStacks.stacks() == 2) player.connection.send(new ClientboundSoundPacket(Holder.direct(StellaritySoundEvents.DRAGONBLADE_PREPARE), SoundSource.PLAYERS, attacker.getX(), attacker.getY(), attacker.getZ(), 1f, 1f, player.level().getRandom().nextLong()));
+		if (attacker instanceof ServerPlayer player && dragonStacks.stacks() == 2) player.connection.send(new ClientboundSoundPacket(Holder.direct(StellaritySoundEvents.DRAGONBLADE_PREPARE), SoundSource.PLAYERS, attacker.getX(), attacker.getY(), attacker.getZ(), 1f, 1f, player.level().getRandom().nextLong()));
 		addDragonStack(mob);
 
 

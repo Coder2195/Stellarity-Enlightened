@@ -26,7 +26,9 @@ public abstract class ItemStackMixin {
 		var item = this.getItem();
 		var castedThis = (ItemStack) (Object) this;
 		if (level instanceof ServerLevel serverLevel) item.stellarity$serverHeldTick(castedThis, serverLevel, owner, slot);
-		else if (owner instanceof Player player) item.stellarity$clientHeldTick(castedThis, level, player, slot);
-
+		else {
+			item.stellarity$clientHeldTick(castedThis, level, owner, slot);
+			if (owner instanceof Player player) item.stellarity$playerClientHeldTick(castedThis, level, player, slot);
+		}
 	}
 }

@@ -15,6 +15,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -35,7 +36,7 @@ public abstract class LivingEntityMixin extends Entity {
 	}
 
 	@Unique
-	private Vec3 prevPos;
+	private @Nullable Vec3 prevPos;
 
 
 	@Inject(method = "tick", at = @At("HEAD"))

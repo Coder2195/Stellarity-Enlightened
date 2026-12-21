@@ -51,7 +51,7 @@ public class CopperElektraShield extends ShieldItem {
 	}
 
 	@Override
-	public void stellarity$clientHeldTick(ItemStack itemStack, Level level, Player player, EquipmentSlot equipmentSlot) {
+	public void stellarity$playerClientHeldTick(ItemStack itemStack, Level level, Player player, EquipmentSlot equipmentSlot) {
 		var mainHand = player.getMainHandItem();
 		var offHand = player.getOffhandItem();
 

@@ -4,6 +4,7 @@ import dev.coder2195.stellarity.Stellarity;
 import dev.coder2195.stellarity.entity.StrikerStar;
 import dev.coder2195.stellarity.registry.StellarityDataComponents;
 import dev.coder2195.stellarity.util.RaycastUtil;
+import net.minecraft.core.particles.DustColorTransitionOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
@@ -70,6 +71,28 @@ public class StellarStriker extends Item {
 			stars++;
 		}
 		return stars;
+	}
+
+	@Override
+	public void stellarity$clientHeldTick(ItemStack itemStack, Level level, Entity entity, EquipmentSlot equipmentSlot) {
+		var gameTime = level.getGameTime();
+
+		if (itemStack.getOrDefault(StellarityDataComponents.ABILITY_DISABLED_UNTIL, 0L) > gameTime) return;
+		var rechargesAt = itemStack.get(StellarityDataComponents.RECHARGES_AT);
+		if (rechargesAt == null) return;
+		double chargePercent = (StellarStriker.TOTAL_CHARGE_TIME - (rechargesAt - gameTime)) / (double) StellarStriker.TOTAL_CHARGE_TIME;
+
+		int stars = StellarStriker.stars(chargePercent);
+
+		var position = entity.position();
+		var rotation = -Math.toRadians(entity.getYHeadRot());
+
+		stars = Math.min(stars, StellarStriker.STAR_POSITIONS.length);
+
+		for (int i=0; i<stars; i++) {
+			var starPosition = position.add(StellarStriker.STAR_POSITIONS[i].yRot((float) rotation));
+			level.addParticle(new DustColorTransitionOptions(0xffffa8, 0xec9a00, 0.7f), starPosition.x, starPosition.y, starPosition.z, 0, 0, 0);
+		}
 	}
 
 	@Override
